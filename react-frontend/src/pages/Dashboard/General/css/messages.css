@@ -13,6 +13,9 @@
   height: 100%;
   background-color: #fff;
 }
+.messages-sidebar ul {
+  list-style-type: none;
+}
 .messages-sidebar ul li {
   background-color: rebeccapurple;
 }

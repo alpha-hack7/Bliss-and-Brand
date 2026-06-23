@@ -6,7 +6,8 @@
   align-items: center;
   justify-content: center;
   color: white;
-  width: 100%;
+  width: 100dvw;
+  margin-top: 50px;
   height: calc(100vh - 50px);
   backdrop-filter: blur(4px);
   background-color: transparent;
