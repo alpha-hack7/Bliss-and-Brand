@@ -1,0 +1,167 @@
+.supplier-dashboard {
+  display: flex;
+  gap: 10px;
+}
+.supplier-dashboard div {
+  padding-top: 10px;
+}
+.main-content {
+  position: fixed;
+  left: 70px;
+  overflow-y: auto;
+  height: calc(100vh - 60px);
+  width: 80%;
+  scrollbar-width: none;
+}
+@media (width > 600px) {
+  .main-content {
+    margin-left: 20px;
+  }
+}
+
+/***** RFQS *****/
+
+.RFQs-container {
+  position: relative;
+}
+.rfqs-container {
+  width: 95%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rfqs {
+  display: flex;
+  gap: 10px;
+}
+.rfq {
+  font-size: 12px;
+  width: 250px;
+  flex-shrink: 0;
+  position: relative;
+  background-color: #333;
+  padding: 10px 10px 50px 10px;
+}
+.rfq .heading div {
+  display: flex;
+}
+.rfq .heading h3 {
+  font-size: 14px;
+}
+.rfq-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rfq .desc {
+  line-height: 24px;
+}
+.rfq .deadline {
+  color: red;
+}
+.rfq span#open,
+.rfq span#closed,
+.rfq span#cancelled {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #222;
+  padding: 2px 5px;
+}
+.rfq span#open {
+  background-color: #0f0;
+}
+.rfq span#closed {
+  background-color: #f00;
+}
+.rfq span#cancelled {
+  background-color: rgb(229, 245, 6);
+}
+.rfq .view-rfq {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.RFQs-container .next {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  border-radius: 50%;
+  padding: 0;
+  padding-inline: 2px;
+}
+/***** RECENT QUOTATIONS *****/
+
+.recent-quotations div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recent-quotations .view-all-quotations {
+  background-color: #444;
+  padding: 8px 16px;
+  width: fit-content;
+  margin: 0 auto;
+  color: #fff;
+}
+.quotation td {
+  text-transform: capitalize;
+}
+
+/***** ACTIVITY TIMELINE *****/
+
+.activities-container {
+  height: 300px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.activity-item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  padding: 0px 5px 10px 20px;
+  overflow: hidden;
+}
+
+.activity-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 100%;
+}
+
+.activity-content p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.activity-content span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.activity-icon.quotation {
+  background: blue;
+}
+
+.activity-icon.message {
+  background: orange;
+}
+
+.activity-icon.rfq-item {
+  background: green;
+}
+
+.activity-icon.award {
+  background: purple;
+}
+
+.activity-icon.upload {
+  background: gray;
+}

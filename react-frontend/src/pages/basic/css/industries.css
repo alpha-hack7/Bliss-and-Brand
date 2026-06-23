@@ -1,0 +1,20 @@
+.sector-info {
+  display: flex;
+  /* justify-content: space-between; */
+  gap: 20px;
+}
+.sector-image img,
+.sector-image {
+  background-color: #fff;
+  border-radius: 10px;
+}
+.sector-image img {
+  width: 100%;
+}
+.sectors {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* background-color: rebeccapurple; */
+}

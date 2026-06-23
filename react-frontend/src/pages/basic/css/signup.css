@@ -1,0 +1,56 @@
+.signup {
+  outline-width: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+h1 {
+  text-align: center;
+}
+.signup-form {
+  width: 70%;
+  max-width: 500px;
+  margin: 50px auto 0;
+}
+.signup-form input {
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 10px;
+}
+.signup-form p {
+  display: inline-block;
+}
+.signup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.signup-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.signup-form .buttons {
+  margin-block: 30px;
+}
+
+/***** ROLE SIGNUP *****/
+.signup-info .role-signup {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  gap: 5px;
+}
+.role-signup label {
+  display: flex;
+  gap: 10px;
+}
+
+/***** ERRORS *****/
+.error {
+  background-color: red;
+  color: white;
+  padding-inline: 10px;
+  border-radius: 10px;
+  width: fit-content;
+}

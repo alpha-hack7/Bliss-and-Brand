@@ -1,0 +1,22 @@
+.loader {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  width: 100%;
+  height: calc(100vh - 50px);
+  backdrop-filter: blur(4px);
+  background-color: transparent;
+  z-index: 9999;
+}
+.loader p {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

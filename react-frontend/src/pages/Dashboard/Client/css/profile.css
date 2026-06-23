@@ -1,0 +1,21 @@
+.logout {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  background-color: rebeccapurple;
+  padding: 10px;
+  border-radius: 10px;
+  width: max-content;
+}
+.logout:hover {
+  cursor: pointer;
+}
+.p_method {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+}
+.p_method div {
+  display: flex;
+  gap: 5px;
+}

@@ -1,0 +1,9 @@
+.theme-toggle {
+  background-color: var(--bg);
+  width: 30px;
+  height: 30px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

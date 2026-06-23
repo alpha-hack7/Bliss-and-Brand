@@ -1,0 +1,15 @@
+/***** DASHBOARD OVERVIEW CARDS *****/
+
+.overview-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.overview-cards div {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: rebeccapurple;
+}
+.overview-cards p {
+  text-transform: capitalize;
+}

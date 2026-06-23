@@ -1,0 +1,121 @@
+.messages {
+  height: calc(100dvh - 60px);
+  width: 90%;
+  position: fixed;
+}
+.message-container {
+  display: flex;
+  height: 100%;
+  width: 90%;
+}
+.messages-sidebar {
+  width: 120px;
+  height: 100%;
+  background-color: #fff;
+}
+.messages-sidebar ul li {
+  background-color: rebeccapurple;
+}
+.message-content-area {
+  background-color: rebeccapurple;
+  width: 100%;
+}
+.messages-content {
+  padding-left: 10px;
+  height: 100%;
+  position: relative;
+}
+
+/***** CHAT *****/
+.conv-messages {
+  padding-inline: 0.5rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.chat {
+  display: flex;
+}
+.chat.mine {
+  justify-content: flex-end;
+}
+.chat.not-mine {
+  justify-content: flex-start;
+}
+.chat.mine .bubble {
+  background-color: green;
+  border-top-right-radius: 0px;
+}
+.chat.not-mine .bubble {
+  background-color: black;
+  border-top-left-radius: 0px;
+}
+div.bubble {
+  border-radius: 10px;
+  padding: 0 5px;
+  width: fit-content;
+  max-width: 60%;
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+div.bubble span {
+  float: right;
+  font-size: 0.7rem;
+}
+.chat.mine .bubble::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 0;
+  border-top: 10px solid green;
+  border-right: 10px solid transparent;
+}
+.chat.not-mine .bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 0;
+  border-top: 10px solid black;
+  border-left: 10px solid transparent;
+}
+.messages-content .type-message {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0;
+  padding-right: 10px;
+  border-radius: 10px;
+  background-color: midnightblue;
+  width: 90%;
+}
+.type-message textarea {
+  border-radius: 10px;
+  width: 90%;
+  min-height: 30px;
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border: none;
+  padding: 5px;
+  resize: none;
+  background-color: midnightblue;
+}
+.type-message textarea:focus {
+  border: none;
+  outline: none;
+}
+.send-message {
+  width: fit-content;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  height: 100%;
+}
+.send-message:hover {
+  cursor: pointer;
+}
+.send-message svg {
+  transform: rotate(45deg);
+}

@@ -1,0 +1,15 @@
+.password-change {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.password-change input {
+  width: max-content;
+}
+.settings p {
+  text-transform: capitalize;
+}
+.settings-notifications div {
+  display: flex;
+  gap: 10px;
+}

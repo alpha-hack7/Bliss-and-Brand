@@ -1,0 +1,64 @@
+/* .client-dashboard {
+  display: flex;
+  gap: 10px;
+} */
+.client-dashboard div {
+  padding-top: 10px;
+}
+.client-dashboard .main-content {
+  position: fixed;
+  left: 70px;
+}
+@media (width > 700px) {
+  .client-dashboard .main-content {
+    position: static;
+  }
+  .client-dashboard {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+/***** REQUEST FOR QUOTATIONS *****/
+
+.new-RFQ {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: rebeccapurple;
+  margin-top: 15px;
+  float: right;
+  cursor: pointer;
+}
+.RFQ {
+  padding-bottom: 50px;
+}
+.rfq-table table td {
+  padding-inline: 5px;
+}
+.rfq-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.RFQ .rfq-table {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #ffffff;
+}
+
+/***** PROCUREMENT TRACKER *****/
+
+.procurement-tracker td {
+  padding-inline: 5px;
+}
+.procurement-tracker .procurement-table {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #fff;
+}
+.procurement-table table {
+  border-collapse: collapse;
+  width: 100%;
+}

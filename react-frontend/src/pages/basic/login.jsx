@@ -1,0 +1,97 @@
+import "./css/login.css";
+import { useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useState } from "react";
+import Loader from "../../api/loader";
+import { useAuth } from "../../context/useAuth";
+
+const Login = () => {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(false);
+  const [formdata, setFormdata] = useState({
+    username: "",
+    password: "",
+  });
+  const [errors, setErrors] = useState({
+    email: "",
+    password: "",
+    non_field_errors: "",
+  });
+
+  const handleChange = (e) => {
+    setFormdata({
+      ...formdata,
+      [e.target.name]: e.target.value,
+    });
+    setErrors({
+      ...errors,
+      [e.target.name]: "",
+      non_field_errors: "",
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await login(formdata.username, formdata.password);
+    } catch (error) {
+      setErrors(error.response?.data || {});
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="login">
+      <h1>Hi, Welcome back!</h1>
+      <form onSubmit={handleSubmit} className="login-form">
+        <div className="login-info">
+          <div>
+            <input
+              type="text"
+              name="username"
+              placeholder="Username"
+              onChange={handleChange}
+              value={formdata.username}
+            />
+            {errors?.username && <p className="error">{errors.username}</p>}
+          </div>
+
+          <div>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={formdata.password}
+              onChange={handleChange}
+            />
+            <div>
+              {errors.password ? (
+                <p className="error">{errors.password}</p>
+              ) : (
+                <p className="error">{errors.non_field_errors}</p>
+              )}
+            </div>
+          </div>
+        </div>
+        <Link className="forgot-password" to="/forgot-password">
+          Forgot Password
+        </Link>
+        <div className="buttons">
+          <button type="button" onClick={() => navigate("/home")}>
+            Home
+          </button>
+          <button type="submit">Sign In</button>
+        </div>
+        <p>Don't have an account, </p>
+        <Link to="/signup"> create account</Link>
+      </form>
+      {loading && <Loader />}
+    </div>
+  );
+};
+
+export default Login;

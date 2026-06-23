@@ -1,0 +1,31 @@
+.message-client {
+  width: 100vw;
+  padding-inline: 1rem;
+}
+.message-client form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.message-client form label input {
+  padding: 4px 0 4px 10px;
+  border-radius: 10px;
+  color: var(--text);
+}
+.message-client textarea {
+  padding: 5px 0 5px 10px;
+  border-radius: 10px;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.message-client textarea:focus {
+  outline: none;
+}
+.message-client form button {
+  width: fit-content;
+  border-radius: 10px;
+}

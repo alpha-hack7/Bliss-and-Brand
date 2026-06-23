@@ -1,0 +1,16 @@
+Welcome to Bliss and Brand Ltd
+
+Hi {{ user.username }},
+
+You're almost ready to get started.
+
+Please confirm your email by clicking the link below:
+
+{{ activate_url }}
+
+This helps us secure your account and keep your data safe.
+
+If you did not create this account, you can ignore this email.
+
+Regards,
+Bliss and Brand Ltd Team

@@ -1,0 +1,64 @@
+.categories {
+  margin-top: 10px;
+}
+.all-cat-contain {
+  margin-top: 20px;
+  position: relative;
+}
+.all-categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category {
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 2px 5px 5px grey;
+}
+.category p {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  background-color: cyan;
+  color: #000;
+  padding-inline: 4px;
+  border-radius: 5px;
+}
+.cat-image img {
+  border-radius: 10px;
+}
+
+.cat-button {
+  position: absolute;
+  bottom: -5%;
+  padding-inline: 10px;
+  border-radius: 50%;
+  background-color: transparent;
+  transform: translateY(-50%);
+  display: none;
+}
+.cat-button#prev {
+  left: 0;
+}
+.cat-button#next {
+  right: 0;
+}
+
+@media (width > 700px) {
+  .cat-button {
+    display: block;
+  }
+  .categories-container {
+    width: 80%;
+    margin: 0 auto;
+  }
+}

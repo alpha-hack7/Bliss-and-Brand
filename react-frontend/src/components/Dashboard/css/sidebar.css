@@ -1,0 +1,61 @@
+/***** DASHBOARD SIDEBAR *****/
+
+.dashboard-sidebar {
+  padding-top: 10px;
+  border-right: 2px solid cyan;
+  height: calc(100dvh - 50px);
+  width: fit-content;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #000;
+  z-index: 999;
+}
+
+.menu {
+  min-width: 50px;
+  max-width: max-content;
+  padding-block: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu div {
+  padding-inline: 20px;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+.menu div:hover {
+  background-color: #333;
+}
+.tag {
+  position: absolute;
+  bottom: 0;
+  left: 62px;
+  background-color: #fff;
+  color: #111;
+  border-radius: 5px;
+  padding-inline: 2px;
+  display: none;
+}
+.menu div:hover .tag {
+  display: inline;
+}
+/* .minimize-sidebar {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+} */
+@media (width > 700px) {
+  .dashboard-sidebar {
+    position: sticky;
+  }
+}

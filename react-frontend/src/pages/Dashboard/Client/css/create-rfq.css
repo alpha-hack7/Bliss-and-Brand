@@ -1,0 +1,74 @@
+.create-rfq {
+  width: 350px;
+  min-width: 200px;
+  height: calc(100dvh - 50px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin: 0 auto;
+}
+.urgency {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.request-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.request-info input {
+  font-size: 16px;
+  padding: 5px 10px;
+}
+.request-info textarea {
+  min-height: 100px;
+  width: 100%;
+  padding: 10px;
+}
+/* .request-info input:type[file] {
+  background-color: #fff;
+} */
+.add-item,
+.add-requirement {
+  width: fit-content;
+  background-color: blue;
+  margin-top: 10px 0;
+}
+.create-rfq label {
+  display: flex;
+  gap: 10px;
+}
+.budget-range div {
+  display: flex;
+  gap: 10px;
+}
+.budget-range div input {
+  width: 80px;
+  padding: 2px 5px;
+}
+.create-rfq .buttons {
+  justify-content: flex-start;
+  gap: 20px;
+}
+.requirements-container,
+.request-files-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.requirements-container li,
+.request-files-container li {
+  display: flex;
+  align-items: center;
+  background-color: #292828a9;
+  width: fit-content;
+  border-radius: 5px;
+  padding: 5px 10px;
+  gap: 10px;
+}
+input#files {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}

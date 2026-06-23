@@ -1,0 +1,38 @@
+.file-container {
+  height: 80vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.file {
+  width: 80vw;
+  height: 70vh;
+}
+iframe {
+  padding-top: 10px;
+}
+.orders h2 {
+  text-transform: capitalize;
+}
+.orders table {
+  border-collapse: collapse;
+}
+.orders table th {
+  padding-inline: 10px;
+  text-transform: capitalize;
+}
+.orders table td {
+  padding-inline: 5px;
+}
+.orders table caption {
+  margin-bottom: 5px;
+}
+
+@media (width > 500px) {
+  .file-container {
+    display: flex;
+    gap: 30px;
+  }
+  .file {
+    width: 60vw;
+  }
+}
