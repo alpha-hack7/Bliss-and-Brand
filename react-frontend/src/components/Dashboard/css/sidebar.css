@@ -2,10 +2,11 @@
 
 .dashboard-sidebar {
   padding-top: 10px;
-  border-right: 2px solid cyan;
+  border-right: 2px solid var(--accent-bg);
   height: calc(100dvh - 50px);
   width: fit-content;
   position: fixed;
+  left: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

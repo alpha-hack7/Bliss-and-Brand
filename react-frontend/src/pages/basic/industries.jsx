@@ -11,76 +11,126 @@ const Sectors = () => {
     {
       id: 1,
       title: "Manufacturing",
-      description: "Manufacturing industries are very nice. oh my soul, ",
+      description:
+        "Whether sourcing raw materials, components, or industrial equipment, Bliss & Brand helps manufacturers streamline procurement, collaborate with trusted suppliers, and maintain smooth production through efficient RFQ, ordering, and supplier management workflows.",
       image: HomeImage,
     },
     {
       id: 2,
-      title: "Manufacturing",
-      description: "Manufacturing industries are very nice. oh my soul, ",
-      image: FashionImage,
-    },
-    {
-      id: 3,
-      title: "Manufacturing",
-      description: "Manufacturing industries are very nice. oh my soul, ",
-      image: BeautyImage,
-    },
-    {
-      id: 4,
-      title: "Manufacturing",
-      description: "Manufacturing industries are very nice. oh my soul, ",
+      title: "Construction",
+      description:
+        "From building materials and tools to heavy equipment and subcontractor services, Bliss & Brand simplifies procurement for construction projects, ensuring timely sourcing and improved supplier coordination.",
       image: ElectronicsImage,
     },
     {
-      id: 5,
-      title: "Manufacturing",
-      description: "Manufacturing industries are very nice. oh my soul, ",
+      id: 3,
+      title: "Healthcare",
+      description:
+        "Support uninterrupted patient care with streamlined procurement of medical supplies, equipment, pharmaceuticals, and essential services through a reliable and efficient sourcing platform.",
       image: SportsImage,
+    },
+    {
+      id: 4,
+      title: "Retail & E-Commerce",
+      description:
+        "Optimize inventory replenishment and supplier relationships with a procurement solution designed to help retailers source products efficiently and respond quickly to changing customer demand.",
+      image: FashionImage,
+    },
+    {
+      id: 5,
+      title: "Hospitality",
+      description:
+        "Manage procurement of food supplies, furnishings, amenities, and operational essentials with ease, helping hotels, restaurants, and hospitality businesses deliver exceptional experiences.",
+      image: BeautyImage,
+    },
+    {
+      id: 6,
+      title: "Education",
+      description:
+        "Simplify the procurement of educational materials, technology, laboratory equipment, and facility supplies to support productive learning environments and institutional operations.",
+      image: BeautyImage,
+    },
+    {
+      id: 7,
+      title: "Agriculture",
+      description:
+        "Enable farmers and agribusinesses to efficiently source seeds, fertilizers, machinery, animal feed, and other agricultural inputs through trusted supplier networks.",
+      image: BeautyImage,
+    },
+    {
+      id: 8,
+      title: "Government & Public Sector",
+      description:
+        "Promote transparency and efficiency in public procurement through structured sourcing processes, supplier engagement, and streamlined purchasing workflows.",
+      image: BeautyImage,
+    },
+    {
+      id: 9,
+      title: "Logistics & Transportation",
+      description:
+        "Keep operations moving with efficient procurement of fleet parts, fuel-related supplies, maintenance services, and logistics equipment from dependable suppliers.",
+      image: BeautyImage,
+    },
+    {
+      id: 10,
+      title: "Energy & Utilities",
+      description:
+        "Support critical infrastructure with streamlined sourcing of equipment, maintenance materials, and specialized services needed to maintain reliable energy and utility operations.",
+      image: BeautyImage,
+    },
+    {
+      id: 11,
+      title: "Information Technology",
+      description:
+        "Simplify the acquisition of hardware, software, networking equipment, and IT services while improving supplier collaboration and procurement efficiency.",
+      image: BeautyImage,
+    },
+    {
+      id: 12,
+      title: "Professional Services",
+      description:
+        "From office supplies to outsourced services, Bliss & Brand helps professional firms manage purchasing processes and maintain productive supplier relationships.",
+      image: BeautyImage,
+    },
+    {
+      id: 13,
+      title: "Non-Profit Organizations",
+      description:
+        "Maximize impact by streamlining procurement processes, reducing administrative overhead, and ensuring cost-effective sourcing of essential goods and services.",
+      image: BeautyImage,
     },
   ];
   return (
     <div className="sectors">
       <h2>Some of the Industries</h2>
-      {sectors.map((sector) => (
-        <Sector key={sector.id} {...sector} />
-      ))}
+      <div className="all-sectors">
+        {sectors.map((sector) => (
+          <Sector key={sector.id} {...sector} />
+        ))}
+      </div>
     </div>
   );
 };
 
 const Sector = ({ id, image, description, title }) => {
-  const s_image = (
-    <div className="sector-image">
-      <img src={image} alt={title} />
-    </div>
-  );
-  const s_content = (
-    <div className="sector-content">
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
-  );
   return (
-    <div className="sector">
-      {id % 2 == 1 ? (
-        <div className="sector-info">
-          <div>{s_image}</div>
-          <div>{s_content}</div>
+    <div className={`sector ${id % 2 == 0 ? "reverse" : ""}`}>
+      <div className="sector-info">
+        <div className="sector-image">
+          <img src={image} alt={title} />
         </div>
-      ) : (
-        <div className="sector-info">
-          <div>{s_content}</div>
-          <div>{s_image}</div>
+        <div className="sector-content">
+          <h3>{title}</h3>
+          <p>{description}</p>
         </div>
-      )}
+      </div>
     </div>
   );
 };
 
 const Industries = () => {
   return (
-    <div>
+    <div className="industries">
       <Navbar />
       <h1>Who We Serve</h1>
       <p>

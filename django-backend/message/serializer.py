@@ -1,7 +1,7 @@
-from rest_framework import serializers
-from .models import Message, Conversation
 from procurement.rfq.models import RFQ
+from rest_framework import serializers
 
+from .models import Conversation, Message
 
 
 class ConversationSerializer(serializers.ModelSerializer):
@@ -10,40 +10,50 @@ class ConversationSerializer(serializers.ModelSerializer):
     client = serializers.CharField(source="client.username", read_only=True)
     client_id = serializers.CharField(source="client.id", read_only=True)
     rfq = serializers.CharField(source="rfq.index", read_only=True)
+
     class Meta:
         model = Conversation
-        fields = ["id","supplier","client","supplier_id","client_id","rfq","created_at"]
+        fields = [
+            "id",
+            "supplier",
+            "client",
+            "supplier_id",
+            "client_id",
+            "rfq",
+            "created_at",
+        ]
 
 
 class MessageSerializer(serializers.ModelSerializer):
     sender = serializers.CharField(source="sender.username", read_only=True)
     sender_id = serializers.CharField(source="sender.id", read_only=True)
+
     class Meta:
         model = Message
-        fields = ["id", "content","sender", "sender_id","created_at"]
+        fields = ["id", "content", "sender", "sender_id", "created_at"]
 
 
 class CreateConversationSerializer(serializers.ModelSerializer):
     rfq_id = serializers.IntegerField()
-    class Meta: 
+
+    class Meta:
         model = Message
-        fields = ["rfq_id","content"]
+        fields = ["rfq_id", "content"]
 
     def create(self, validated_data):
         request = self.context["request"]
         rfq = RFQ.objects.get(id=validated_data["rfq_id"])
 
-        rfq_id = validated_data.pop("rfq_id")
+        validated_data.pop("rfq_id")
         conversation, _ = Conversation.objects.get_or_create(
-            supplier = request.user,
-            client = rfq.client,
-            defaults= {"rfq":rfq}
+            supplier=request.user, client=rfq.client, defaults={"rfq": rfq}
         )
         return Message.objects.create(
-            conversation = conversation,
-            sender = request.user,
-            content = validated_data["content"]
+            conversation=conversation,
+            sender=request.user,
+            content=validated_data["content"],
         )
+
 
 class SendMessageSerializer(serializers.ModelSerializer):
     class Meta:
@@ -56,6 +66,6 @@ class SendMessageSerializer(serializers.ModelSerializer):
 
         return Message.objects.create(
             conversation=conversation,
-            sender = request.user,
-            content = validated_data["content"]
+            sender=request.user,
+            content=validated_data["content"],
         )

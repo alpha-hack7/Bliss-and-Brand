@@ -8,8 +8,7 @@
   margin-bottom: 16px;
 }
 .missions-container div {
-  width: 50%;
-  min-width: 200px;
+  width: 280px;
   min-height: 100px;
   border-radius: 10px;
   padding: 10px;
@@ -44,12 +43,10 @@
   padding-left: 30px;
 }
 @media (width > 700px) {
-  .missions-container {
-    flex-direction: row;
-    width: 60%;
+  .about {
+    width: clamp(700px, 80vw, 1000px);
+    border: 2px solid cyan;
     margin: 0 auto;
-  }
-  .missions-container div {
-    width: 30%;
+    padding: 1rem 2rem;
   }
 }
