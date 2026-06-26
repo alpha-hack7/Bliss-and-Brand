@@ -1,15 +1,14 @@
 .create-rfq {
-  width: 350px;
-  min-width: 200px;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 20px 20px 20px;
+  box-shadow: inset 0px 0px 10px #000000;
+  border-radius: 10px;
+  background-color: #1c1c1c;
   height: calc(100dvh - 50px);
   overflow-y: auto;
   scrollbar-width: none;
   margin: 0 auto;
-}
-.urgency {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 .request-info {
   display: flex;
@@ -25,9 +24,6 @@
   width: 100%;
   padding: 10px;
 }
-/* .request-info input:type[file] {
-  background-color: #fff;
-} */
 .add-item,
 .add-requirement {
   width: fit-content;
@@ -47,6 +43,7 @@
   padding: 2px 5px;
 }
 .create-rfq .buttons {
+  margin-top: 20px;
   justify-content: flex-start;
   gap: 20px;
 }

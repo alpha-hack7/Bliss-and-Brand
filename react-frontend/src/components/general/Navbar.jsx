@@ -1,7 +1,7 @@
-import { NavLink, useNavigate } from "react-router";
 import { useState } from "react";
+import { FiArrowLeftCircle, FiBell, FiMenu, FiUser, FiX } from "react-icons/fi";
+import { NavLink, useNavigate } from "react-router";
 import Logo from "../../assets/general/logo.png";
-import { FiMenu, FiX, FiBell, FiUser, FiArrowLeftCircle } from "react-icons/fi";
 import "./css/navbar.css";
 import { Theme } from "./theme";
 
@@ -9,7 +9,7 @@ export const BackArrow = () => {
   const navigate = useNavigate();
   return (
     <button className="back-arrow" onClick={() => navigate(-1)}>
-      <FiArrowLeftCircle size={25} color="black" />
+      <FiArrowLeftCircle size={25} color="var(--accent-bg)" />
     </button>
   );
 };

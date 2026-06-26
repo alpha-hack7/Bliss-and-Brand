@@ -1,8 +1,8 @@
-import "./css/how.css";
-import File from "../../assets/home/howItWorks/file.png";
-import Search from "../../assets/home/howItWorks/search.png";
-import Right from "../../assets/home/howItWorks/right.png";
 import Deliver from "../../assets/home/howItWorks/deliver.png";
+import File from "../../assets/home/howItWorks/file.png";
+import Right from "../../assets/home/howItWorks/right.png";
+import Search from "../../assets/home/howItWorks/search.png";
+import "./css/how.css";
 
 const HowItWorks = () => {
   const steps = [
@@ -49,10 +49,10 @@ const Step = ({ image, title, content }) => {
       <div className="step-image">
         <img src={image} alt={title} />
       </div>
-      <h3>
+      <h4 style={{ color: "#444" }}>
         <strong>{title}</strong>
-      </h3>
-      <p>{content}</p>
+      </h4>
+      <p style={{ color: "#667" }}>{content}</p>
     </div>
   );
 };

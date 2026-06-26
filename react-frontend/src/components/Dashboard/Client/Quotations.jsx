@@ -18,22 +18,22 @@ const Quotations_List = ({ quotations, setUrl }) => {
         <table>
           <thead>
             <tr>
-              <th>Title</th>
               <th>Index</th>
+              <th>Title</th>
+              <th>Supplier</th>
               <th>Status</th>
               <th>Valid Until</th>
-              <th>Supplier</th>
               <th>Items Count</th>
             </tr>
           </thead>
           <tbody>
             {quotations?.results.map((quotation) => (
               <tr key={quotation.id}>
-                <td>{quotation.title}</td>
                 <td>{quotation.index}</td>
+                <td>{quotation.title}</td>
+                <td>{quotation.supplier_name}</td>
                 <td>{quotation.status}</td>
                 <td>{quotation.valid_until}</td>
-                <td>{quotation.supplier_name}</td>
                 <td align="center">{quotation.items.length}</td>
                 <td>
                   <Link to={`/dashboard/client/quotations/${quotation.id}/`}>

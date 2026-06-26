@@ -139,10 +139,10 @@ const AllCategories = () => {
         </div>
       </div>
       <button className="cat-button" id="next" onClick={nextCategory}>
-        <FiChevronRight size={25} />
+        <FiChevronRight size={25} color="white" />
       </button>
       <button className="cat-button" id="prev" onClick={prevCategory}>
-        <FiChevronLeft size={25} />
+        <FiChevronLeft size={25} color="white" />
       </button>
     </div>
   );

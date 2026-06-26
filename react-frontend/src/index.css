@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 * {
   padding: 0;
   box-sizing: border-box;
@@ -5,57 +6,47 @@
 }
 
 :root {
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
+  --status-open: #0f0;
+  --status-closed: #f00;
+  --status-cancelled: rgb(229, 245, 6);
   letter-spacing: 0.18px;
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
+}
+html {
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: "Fira Sans", sans-serif;
+}
+@media (width > 768px) {
+  html {
     font-size: 16px;
   }
 }
 html[data-theme="light"] {
-  --heading: #1e3a8a;
   --bg: #fff;
   --text: #111;
   --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(39, 208, 250, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --nav-h: #1e3a8a;
+  --border: #c7c5ca;
+  --accent-bg: royalblue;
+  --card-bg: #6389d4;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 }
 html[data-theme="dark"] {
+  --bg: midnightblue;
   --text: #9ca3af;
   --text-h: #f3f4f6;
-  /* --nav-h: #1e3a8a; */
-  --nav-h: #000;
-  --bg: #16171d;
+  --nav-h: white;
+  --card-bg: #1e293b;
   --border: #2e303a;
-  --code-bg: #1f2028;
-  --accent: #c084fc;
-  --accent-bg: rgb(43, 156, 184);
-  --accent-border: rgba(192, 132, 252, 0.5);
-  --social-bg: rgba(47, 48, 58, 0.5);
+  --accent-bg: royalblue;
   --shadow:
-    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 }
 
 body {
@@ -64,46 +55,42 @@ body {
   margin-top: 50px;
   padding-inline: 8px;
   overflow-x: hidden;
-  /* margin-bottom: 1000px; */
 }
 
 #root {
   /* width: 1126px; */
   max-width: 100%;
   margin: 0 auto;
-  /* min-height: 100svh; */
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
 }
-
-h1,
+/* font size */
+h1 {
+  font-size: 2.986rem;
+}
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
+  font-size: 2.074rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+h4 {
+  font-size: 1.25rem;
+}
+h1,
+h2,
+h3,
+h4 {
   color: var(--text-h);
 }
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
-  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+small {
+  font-size: 0.833rem;
+  color: var(--text);
 }
 a {
   text-decoration: none;
@@ -112,7 +99,7 @@ a {
 table,
 th,
 td {
-  border: 1px solid #fff;
+  border: 1px solid var(--border);
 }
 table {
   border-collapse: collapse;
@@ -120,23 +107,13 @@ table {
 table td {
   padding-inline: 5px;
 }
-
-code {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
 button {
   padding: 8px 16px;
   background-color: var(--accent-bg);
-}
-button:hover {
   cursor: pointer;
+  border-radius: 5px;
+  font-size: 1rem;
+  color: #fff;
 }
 .buttons {
   display: flex;

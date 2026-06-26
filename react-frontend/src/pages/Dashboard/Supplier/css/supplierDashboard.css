@@ -38,7 +38,7 @@
   width: 250px;
   flex-shrink: 0;
   position: relative;
-  background-color: #333;
+  background-color: var(--card-bg);
   padding: 10px 10px 50px 10px;
 }
 .rfq .heading div {
@@ -68,18 +68,20 @@
   padding: 2px 5px;
 }
 .rfq span#open {
-  background-color: #0f0;
+  background-color: var(--status-open);
 }
 .rfq span#closed {
-  background-color: #f00;
+  background-color: var(--status-closed);
 }
 .rfq span#cancelled {
-  background-color: rgb(229, 245, 6);
+  background-color: var(--status-cancelled);
 }
 .rfq .view-rfq {
   position: absolute;
   bottom: 0;
   right: 0;
+  border: none;
+  padding: 3px 8px;
 }
 .RFQs-container .next {
   position: absolute;
@@ -164,4 +166,7 @@
 
 .activity-icon.upload {
   background: gray;
+}
+button {
+  border: none;
 }

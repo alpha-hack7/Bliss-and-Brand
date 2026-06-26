@@ -1,8 +1,8 @@
 // import { useOutletContext } from "react-router-dom";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { useSingleRfq } from "../../../api/procurement/rfqs";
-import Loader from "../../../api/loader";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useSingleRfq } from "../../../api/procurement/rfqs";
 import { formatDate } from "../../../components/general/format";
 
 const RFQ_Details = () => {
@@ -19,7 +19,7 @@ const RFQ_Details = () => {
   };
   return (
     <div>
-      <h2>RFQ Details / View RFQ</h2>
+      <h3>RFQ Details / View RFQ</h3>
       <div className="rfq-info">
         <p>
           <strong>Title: </strong> {rfq?.title}
@@ -39,7 +39,7 @@ const RFQ_Details = () => {
       </div>
       {rfq.items && rfq.items.length > 0 ? (
         <>
-          <h3>Items:</h3>
+          <h4>Items:</h4>
           <table>
             <thead>
               <tr>
@@ -63,7 +63,7 @@ const RFQ_Details = () => {
         <></>
       )}
       <div className="requirements">
-        <h3>Requirements</h3>
+        <h4>Requirements</h4>
         <ul>
           {rfq?.requirements.map((requirement) => (
             <li key={requirement}>{requirement}</li>
@@ -71,7 +71,7 @@ const RFQ_Details = () => {
         </ul>
       </div>
       <div className="attachments">
-        <h3>Attachments</h3>
+        <h4>Attachments</h4>
         <ul>
           {rfq?.attachments.map((attachment) => (
             <li key={attachment.id}>

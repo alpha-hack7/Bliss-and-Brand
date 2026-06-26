@@ -13,3 +13,62 @@
   display: flex;
   gap: 10px;
 }
+.settings {
+  padding-inline: 10px;
+  padding-top: 10px;
+}
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 20px;
+}
+.radio-group input[type="radio"] {
+  accent-color: var(--accent-bg);
+}
+.settings input[type="text"],
+.settings input[type="password"],
+.settings input[type="email"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 5px;
+  font-size: 1rem;
+  padding: 5px 10px;
+  outline: none;
+  border: 1px solid var(--text);
+  border-radius: 5px;
+  color: var(--text);
+  background-color: var(--bg);
+}
+.settings input[type="text"]:disabled,
+.settings input[type="email"]:disabled {
+  color: var(--accent-bg);
+}
+.settings input[type="text"]:focus,
+.settings input[type="password"]:focus,
+.settings input[type="email"]:focus {
+  outline: none;
+  border: 1px solid var(--accent-bg);
+}
+.business-settings input[type="text"] {
+  margin-top: 8px;
+}
+.save-changes {
+  margin-top: 20px;
+  padding: 10px 20px;
+  /* background-color: rebeccapurple; */
+  color: var(--text);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

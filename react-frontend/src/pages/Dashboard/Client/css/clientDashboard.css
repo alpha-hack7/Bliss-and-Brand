@@ -1,13 +1,7 @@
-/* .client-dashboard {
-  display: flex;
-  gap: 10px;
-} */
-.client-dashboard div {
-  padding-top: 10px;
-}
 .client-dashboard .main-content {
   position: fixed;
   left: 70px;
+  padding-top: 10px;
 }
 @media (width > 700px) {
   .client-dashboard .main-content {
@@ -25,7 +19,8 @@
   width: fit-content;
   padding: 5px 10px;
   border-radius: 10px;
-  background-color: rebeccapurple;
+  background-color: var(--accent-bg);
+  border: none;
   margin-top: 15px;
   float: right;
   cursor: pointer;

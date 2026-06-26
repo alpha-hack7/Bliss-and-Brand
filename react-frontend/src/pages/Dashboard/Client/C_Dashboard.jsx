@@ -1,26 +1,26 @@
-import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 import { RFQ_List } from "../../../components/Dashboard/Client/RFQ";
+import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 // import { ProcurementTracker } from "../../../components/Dashboard/Client/ProcurementTracker";
-import { useAuth } from "../../../context/useAuth";
-import Loader from "../../../api/loader";
 import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useAuth } from "../../../context/useAuth";
 
-import { useClientRfqs } from "../../../api/procurement/rfqs";
 import { useClientInvoices } from "../../../api/procurement/invoice";
-import { useClientQuotations } from "../../../api/procurement/quotations";
 import { useApprovedClientOrders } from "../../../api/procurement/orders";
+import { useClientQuotations } from "../../../api/procurement/quotations";
+import { useClientRfqs } from "../../../api/procurement/rfqs";
 
-import Invoices_List from "../../../components/Dashboard/Client/Invoices_List";
-import Quotations_List from "../../../components/Dashboard/Client/Quotations";
-import Orders_List from "../../../components/Dashboard/Client/Orders_List";
 import { useState } from "react";
+import Invoices_List from "../../../components/Dashboard/Client/Invoices_List";
+import Orders_List from "../../../components/Dashboard/Client/Orders_List";
+import Quotations_List from "../../../components/Dashboard/Client/Quotations";
 
 const Quotations = ({ quotations, setUrl }) => {
   return (
     <>
       {quotations?.count > 0 && (
         <>
-          <h2>Recent Quotations</h2>
+          <h3>Recent Quotations</h3>
           <Quotations_List {...{ quotations, setUrl }} />
         </>
       )}
@@ -39,7 +39,7 @@ const Orders = ({ orders, setUrl }) => {
     <>
       {orders.length > 0 && (
         <>
-          <h2>Recent Orders</h2>
+          <h3>Recent Orders</h3>
           <Orders_List {...{ orders, setUrl }} />
         </>
       )}
@@ -51,7 +51,7 @@ const Invoices = ({ invoices, setUrl }) => {
     <>
       {invoices?.length > 0 && (
         <>
-          <h2>Recent Invoices</h2>
+          <h3>Recent Invoices</h3>
           <Invoices_List {...{ invoices, setUrl }} />
         </>
       )}

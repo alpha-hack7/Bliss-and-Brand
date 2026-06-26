@@ -15,10 +15,19 @@
   margin-top: 50px;
   margin-bottom: 30px;
 }
+.login-form .buttons button {
+  border: none;
+}
 .login-info input {
   font-size: 16px;
   padding: 8px 16px;
   border-radius: 10px;
+  background-color: transparent;
+  color: var(--text);
+}
+.login-info input:focus {
+  outline: none;
+  border: 2px solid var(--accent-bg);
 }
 .login-info {
   display: flex;

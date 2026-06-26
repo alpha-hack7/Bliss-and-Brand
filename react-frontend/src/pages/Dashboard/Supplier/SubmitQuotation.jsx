@@ -1,12 +1,12 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { useMemo, useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useSingleRfq } from "../../../api/procurement/rfqs";
 import Loader from "../../../api/loader";
 import { submit_quotation } from "../../../api/procurement/quotations";
+import { useSingleRfq } from "../../../api/procurement/rfqs";
 import { formatDate } from "../../../components/general/format";
-import { useState, useMemo } from "react";
-import { FiTrash2 } from "react-icons/fi";
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import "./css/submit_quotation.css";
 
 const SubmitQuotation = () => {
@@ -143,18 +143,20 @@ const SubmitQuotation = () => {
 
   return (
     <div className="submit-quotation">
-      <h2 onClick={() => setOpen(true)}>Submit Quotation Page</h2>
-      <p>
-        <em>Deadline:</em> {formatDate(rfq?.deadline)}
-      </p>
-      <p>
-        <em>Status:</em> {rfq?.status}
-      </p>
+      <h3>Submit Quotation Page</h3>
+      <div className="rfq-info">
+        <p>
+          <em>Deadline:</em> {formatDate(rfq?.deadline)}
+        </p>
+        <p id={rfq?.status}>
+          <em>Status:</em> <span>{rfq?.status}</span>
+        </p>
+      </div>
 
       <form onSubmit={handleSubmit}>
         {/* TITLE */}
         <label>
-          Title
+          Title:{" "}
           <input
             type="text"
             name="title"
@@ -206,32 +208,36 @@ const SubmitQuotation = () => {
         ))}
 
         {/* VALID UNTIL */}
-        <label>
-          Valid Until
-          <input
-            type="date"
-            name="valid_until"
-            value={form_data.valid_until}
-            onChange={handleChange}
-          />
-        </label>
+        <div>
+          <label>
+            Valid Until:{" "}
+            <input
+              type="date"
+              name="valid_until"
+              value={form_data.valid_until}
+              onChange={handleChange}
+            />
+          </label>
+        </div>
 
         {/* DELIVERY TIME */}
-        <label>Delivery Time</label>
         <div className="delivery-time">
-          <input
-            type="number"
-            name="delivery_time_days"
-            placeholder="delivery time in days"
-            value={form_data.delivery_time_days}
-            onChange={handleChange}
-          />
-          <span>Days</span>
+          <label>Delivery Time: </label>
+          <div>
+            <input
+              type="number"
+              name="delivery_time_days"
+              placeholder="delivery time in days"
+              value={form_data.delivery_time_days}
+              onChange={handleChange}
+            />
+            <span>Days</span>
+          </div>
         </div>
 
         {/* VAT */}
         <label>
-          VAT %
+          VAT %{" "}
           <input
             type="number"
             name="vat_percentage"
@@ -241,14 +247,16 @@ const SubmitQuotation = () => {
         </label>
 
         {/* PAYMENT TERMS */}
-        <div>
-          <label htmlFor="payment-terms">Payment Terms:</label>
-          <input
-            id="payment-terms"
-            value={payment_term}
-            placeholder="e.g. 50% upfront, 50% on delivery"
-            onChange={(e) => setPaymentTerm(e.target.value)}
-          />
+        <div className="payment-term">
+          <div>
+            <label htmlFor="payment-terms">Payment Terms:</label>
+            <input
+              id="payment-terms"
+              value={payment_term}
+              placeholder="e.g. 50% upfront, 50% on delivery"
+              onChange={(e) => setPaymentTerm(e.target.value)}
+            />
+          </div>
           <button type="button" onClick={addPaymentTerm}>
             Add
           </button>
@@ -256,25 +264,26 @@ const SubmitQuotation = () => {
           <ul>
             {form_data.payment_terms.map((term, i) => (
               <li key={i}>
-                {term}
-                <FiTrash2 onClick={() => removePaymentTerm(i)} />
+                {term} <FiTrash2 onClick={() => removePaymentTerm(i)} />
               </li>
             ))}
           </ul>
         </div>
 
         {/* FILES */}
-        <label htmlFor="files">Supporting files:</label>
-        <input id="files" type="file" multiple onChange={handleFileChange} />
+        <div>
+          <label htmlFor="files">Supporting files:</label>
+          <input id="files" type="file" multiple onChange={handleFileChange} />
 
-        <ul>
-          {files.map((file, i) => (
-            <li key={i}>
-              {file.name}
-              <FiTrash2 onClick={() => removeFile(i)} />
-            </li>
-          ))}
-        </ul>
+          <ul>
+            {files.map((file, i) => (
+              <li key={i}>
+                {file.name}
+                <FiTrash2 onClick={() => removeFile(i)} />
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* BUTTONS */}
         <div className="buttons">

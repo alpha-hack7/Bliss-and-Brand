@@ -11,8 +11,8 @@ import RetailImage from "../../assets/industries/retail.jpg";
 import Navbar from "../../components/general/Navbar";
 import Categories from "../../components/home/categories";
 import HowItWorks from "../../components/home/HowitWorks";
+import { Home_vid } from "../../constants/media";
 import proc from "./../../assets/home/herosection/proc.jpg";
-import HomeVid from "./../../assets/videos/home_vid.mp4";
 import "./css/home.css";
 
 const Slideshow = () => {
@@ -125,7 +125,7 @@ const Slideshow = () => {
             <div className="all-slide-services">
               {services.map((service, index) => (
                 <div key={index} className="slide-service">
-                  <h3>{service.title}</h3>
+                  <h4>{service.title}</h4>
                   <p>{service.content}</p>
                   <p>{service.support}</p>
                 </div>
@@ -179,7 +179,7 @@ const Slideshow = () => {
                 controls={false}
                 className="operations-video"
               >
-                <source src={HomeVid} type="video/mp4" />
+                <source src={Home_vid} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -255,7 +255,7 @@ const CTA = () => {
   const navigate = useNavigate();
   return (
     <section className="CTA">
-      <h2>Smart Procurement Made Simple</h2>
+      <h3>Smart Procurement Made Simple</h3>
       <p>
         Smart procurement for organizations of all sizes &mdash; cost-effective,
         efficient and uncompromising on quality.
@@ -273,9 +273,11 @@ const Home = () => {
     <>
       <Navbar />
       <Slideshow />
-      <Categories />
-      <HowItWorks />
-      <CTA />
+      <div className="home-sections-container">
+        <Categories />
+        <HowItWorks />
+        <CTA />
+      </div>
     </>
   );
 };

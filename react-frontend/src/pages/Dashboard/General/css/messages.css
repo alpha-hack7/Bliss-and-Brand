@@ -11,16 +11,16 @@
 .messages-sidebar {
   width: 120px;
   height: 100%;
-  background-color: #fff;
+  background-color: var(--bg);
 }
 .messages-sidebar ul {
   list-style-type: none;
 }
 .messages-sidebar ul li {
-  background-color: rebeccapurple;
+  background-color: var(--accent-bg);
 }
 .message-content-area {
-  background-color: rebeccapurple;
+  background-color: var(--bg);
   width: 100%;
 }
 .messages-content {
@@ -34,9 +34,11 @@
   padding-inline: 0.5rem;
   overflow-y: auto;
   scrollbar-width: none;
+  padding-top: 1rem;
 }
 .chat {
   display: flex;
+  margin-bottom: 10px;
 }
 .chat.mine {
   justify-content: flex-end;
@@ -54,7 +56,7 @@
 }
 div.bubble {
   border-radius: 10px;
-  padding: 0 5px;
+  padding: 5px;
   width: fit-content;
   max-width: 60%;
   word-wrap: break-word;
@@ -85,40 +87,49 @@ div.bubble span {
   position: absolute;
   bottom: 10px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   padding-top: 0;
   padding-right: 10px;
   border-radius: 10px;
-  background-color: midnightblue;
   width: 90%;
 }
 .type-message textarea {
   border-radius: 10px;
   width: 90%;
+  font-size: 1rem;
   min-height: 30px;
   max-height: 150px;
   overflow-y: auto;
   scrollbar-width: none;
-  border: none;
+  border: 1px solid var(--accent-bg);
   padding: 5px;
   resize: none;
-  background-color: midnightblue;
+  background-color: var(--bg);
+}
+.type-message textarea::placeholder {
+  color: var(--text);
 }
 .type-message textarea:focus {
   border: none;
-  outline: none;
+  outline: 2px solid var(--accent-bg);
 }
 .send-message {
   width: fit-content;
   border: none;
-  background-color: transparent;
-  padding: 0;
   height: 100%;
+  background-color: var(--accent-bg);
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+  padding: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.send-message:hover {
-  cursor: pointer;
-}
+
 .send-message svg {
   transform: rotate(45deg);
 }

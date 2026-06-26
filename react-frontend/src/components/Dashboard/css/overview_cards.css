@@ -8,7 +8,7 @@
 .overview-cards div {
   padding: 5px 10px;
   border-radius: 10px;
-  background-color: rebeccapurple;
+  background-color: var(--accent-bg);
 }
 .overview-cards p {
   text-transform: capitalize;

@@ -13,6 +13,12 @@ const Settings = () => {
     email: "",
     role: "",
   });
+  const [notifications, setNotifications] = useState({
+    emailnotify: true,
+    rfqupdate: true,
+    invoicealert: true,
+  });
+  const [deliveryAddress, setDeliveryAddress] = useState("");
   useEffect(() => {
     const fetchUserInfo = async () => {
       const data = await fetchUser();
@@ -33,10 +39,14 @@ const Settings = () => {
     } catch (error) {
       console.log(error);
     }
+    console.log("Notifications: ", notifications);
+    console.log("Delivery Address: ", deliveryAddress);
+    console.log("User Info: ", userInfo);
   };
+
   return (
     <form className="settings" onSubmit={saveChanges}>
-      <div>
+      <div className="settings-container">
         <h2>Account Settings</h2>
         <p>Username</p>{" "}
         <input
@@ -63,7 +73,7 @@ const Settings = () => {
           <input type="password" placeholder="New Password" />
           <input type="password" placeholder="Confirm New Password" />
         </div>
-        <h3>profile picture</h3>
+        <h3>Profile Information</h3>
         <p>First name</p>
         <input
           type="text"
@@ -78,7 +88,7 @@ const Settings = () => {
           value={userInfo.last_name}
           onChange={handleChange}
         />
-        <p>phone</p>
+        <p>Phone</p>
         <input
           type="text"
           placeholder="Telephone Number"
@@ -86,43 +96,129 @@ const Settings = () => {
           value={userInfo.phone}
           onChange={handleChange}
         />
-        <h2>Notifications</h2>
         <div className="settings-notifications">
-          <div>
+          <h3>Notifications</h3>
+          <div className="input-group">
             <p>Email notifications</p>
-            <input type="radio" name="emailnotify" value="on" defaultChecked />
-            <span>ON</span>
-            <input type="radio" name="emailnotify" value="off" />
-            <span>OFF</span>
+            <div className="radio-group">
+              <div>
+                <input
+                  type="radio"
+                  name="emailnotify"
+                  value="true"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                  defaultChecked
+                />
+                <span>ON</span>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  name="emailnotify"
+                  value="false"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                />
+                <span>OFF</span>
+              </div>
+            </div>
           </div>
-          <div>
+          <div className="input-group">
             <p>RFQ Updates</p>
-            <input type="radio" name="rfqupdate" value="on" defaultChecked />
-            <span>ON</span>
-            <input type="radio" name="rfqupdate" value="off" />
-            <span>OFF</span>
+            <div className="radio-group">
+              <div>
+                <input
+                  type="radio"
+                  name="rfqupdate"
+                  value="true"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                  defaultChecked
+                />
+                <span>ON</span>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  name="rfqupdate"
+                  value="false"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                />
+                <span>OFF</span>
+              </div>
+            </div>
           </div>
-          <div>
+          <div className="input-group">
             <p>Invoice/order alerts</p>
-            <input type="radio" name="invoicealert" value="on" defaultChecked />
-            <span>ON</span>
-            <input type="radio" name="invoicealert" value="off" />
-            <span>OFF</span>
+            <div className="radio-group">
+              <div>
+                <input
+                  type="radio"
+                  name="invoicealert"
+                  value="true"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                  defaultChecked
+                />
+                <span>ON</span>
+              </div>
+              <div>
+                <input
+                  type="radio"
+                  name="invoicealert"
+                  value="false"
+                  onChange={(e) =>
+                    setNotifications((prev) => ({
+                      ...prev,
+                      [e.target.name]: e.target.value === "true",
+                    }))
+                  }
+                />
+                <span>OFF</span>
+              </div>
+            </div>
           </div>
         </div>
-        <h2>Business Settings</h2>
-        <p>delivery address</p>
-        <input
-          type="text"
-          placeholder="Set default delivery location. Can change in rfq"
-        />
+        <div className="business-settings">
+          <h3>Business Settings</h3>
+          <p>delivery address</p>
+          <input
+            type="text"
+            value={deliveryAddress}
+            onChange={(e) => setDeliveryAddress(e.target.value)}
+            placeholder="Set default delivery location. Can change in rfq"
+          />
+        </div>
       </div>
-      <div className="buttons">
-        <button type="reset">Discard Changes</button>
-        <button type="submit" disabled={update_user.isPending}>
-          {update_user.isPending ? "Saving..." : "Save Changes"}
-        </button>
-      </div>
+      <button
+        className="save-changes"
+        type="submit"
+        disabled={update_user.isPending}
+      >
+        {update_user.isPending ? "Saving..." : "Save Changes"}
+      </button>
     </form>
   );
 };

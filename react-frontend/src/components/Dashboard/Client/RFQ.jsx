@@ -1,5 +1,5 @@
-import { formatDate } from "../../general/format";
 import { Link, useNavigate } from "react-router-dom";
+import { formatDate } from "../../general/format";
 import Pagination from "./Pagination";
 
 export const RFQ_List = ({ clientRfqs, setUrl }) => {
@@ -16,7 +16,7 @@ export const RFQ_List = ({ clientRfqs, setUrl }) => {
   };
   return (
     <div className="RFQ">
-      <h2>Requests For Quotations</h2>
+      <h3>Requests For Quotations</h3>
       {clientRfqs.count > 0 ? (
         <div className="rfq-table">
           <table>

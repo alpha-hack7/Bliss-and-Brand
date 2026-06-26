@@ -1,12 +1,12 @@
-import { Link, useNavigate } from "react-router-dom";
-import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 import { FiArrowRight } from "react-icons/fi";
-import { useAuth } from "../../../context/useAuth";
-import { formatDate } from "../../../components/general/format";
-import { useRfqs } from "../../../api/procurement/rfqs";
+import { Link, useNavigate } from "react-router-dom";
 import Loader from "../../../api/loader";
-import { useSupplierQuotations } from "../../../api/procurement/quotations";
 import { useSupplierOrders } from "../../../api/procurement/orders";
+import { useSupplierQuotations } from "../../../api/procurement/quotations";
+import { useRfqs } from "../../../api/procurement/rfqs";
+import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
+import { formatDate } from "../../../components/general/format";
+import { useAuth } from "../../../context/useAuth";
 
 const RFQs = ({ rfqs, count }) => {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const RFQs = ({ rfqs, count }) => {
     <div>
       {count > 0 && (
         <>
-          <h2>RFQs</h2>
+          <h3>RFQs</h3>
           <div className="RFQs-container">
             <div className="rfqs-container">
               <div className="rfqs">
@@ -71,7 +71,7 @@ const Recent_Orders = ({ orders, count }) => {
     <div>
       {count > 0 && (
         <>
-          <h2>Recent Orders</h2>
+          <h3>Recent Orders</h3>
           <div>
             <table>
               <thead>
@@ -140,7 +140,7 @@ const Activity_Timeline = () => {
   ];
   return (
     <div className="activity-timeline">
-      <h2>Activity Timeline</h2>
+      <h3>Activity Timeline</h3>
       <div className="activities-container">
         <div className="activities">
           {recentActivities.map((activity) => (

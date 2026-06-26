@@ -10,7 +10,14 @@
 .quote table caption {
   margin-bottom: 5px;
 }
-
+select {
+  background-color: var(--bg);
+  color: var(--text);
+}
+input[type="search"] {
+  background-color: var(--bg);
+  color: var(--text);
+}
 ul#payment-terms {
   list-style-type: square;
   padding-left: 20px;

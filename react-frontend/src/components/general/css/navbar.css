@@ -1,7 +1,7 @@
 nav {
   height: 50px;
   width: 100vw;
-  background-color: #fff;
+  background-color: var(--bg);
   /* background-color: transparent; */
   position: fixed;
   top: 0;
@@ -23,7 +23,7 @@ nav div ul {
 }
 nav a:visited,
 nav a:link {
-  color: var(--nav-h);
+  color: var(--text);
   /* color: white; */
 }
 
@@ -72,7 +72,7 @@ nav a:link {
 }
 .lap-nav ul li a::after {
   content: "";
-  background-color: black;
+  background-color: var(--nav-h);
   position: absolute;
   left: 0;
   bottom: -6px;
@@ -82,7 +82,7 @@ nav a:link {
 }
 /* use not */
 .lap-nav ul li a:hover {
-  color: rebeccapurple;
+  color: var(--nav-h);
 }
 .lap-nav ul li a:hover::after {
   width: 100%;
@@ -97,7 +97,7 @@ nav a:link {
   right: 0;
   height: 50px;
   width: 100%;
-  background-color: #fff;
+  background-color: var(--bg);
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -110,7 +110,7 @@ nav a:link {
   height: 50px;
   width: 50px;
   border-radius: 50%;
-  background-color: rebeccapurple;
+  background-color: var(--accent-bg);
 }
 .notifications {
   position: relative;
@@ -134,7 +134,7 @@ nav a:link {
   font-weight: 600;
   border-radius: 50%;
   background-color: red;
-  color: #fff;
+  color: var(--text);
 }
 
 @media (width > 700px) {
@@ -157,18 +157,18 @@ nav a:link {
     padding: 4px 16px;
   }
   .signup-nav {
-    border: 2px solid black;
+    border: 2px solid var(--text);
   }
   .login-nav a:hover,
   .signup-nav a:hover {
     border: none;
   }
   .login-nav {
-    background-color: black;
-    border: 2px solid black;
+    background-color: var(--text);
+    border: 2px solid var(--text);
   }
   li.login-nav a {
-    color: white;
+    color: var(--bg);
   }
 }
 
