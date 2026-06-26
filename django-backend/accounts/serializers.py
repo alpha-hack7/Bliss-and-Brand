@@ -8,7 +8,7 @@ User = get_user_model()
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["username", "role", "email"]
+        fields = ["username", "role", "email", "first_name", "last_name"]
 
 
 class CustomRegisterSerializer(RegisterSerializer):
@@ -30,51 +30,13 @@ class CustomRegisterSerializer(RegisterSerializer):
         return user
 
 
-# class RegisterSerializer(serializers.Serializer):
-#     username = serializers.CharField()
-#     email = serializers.EmailField()
-#     password = serializers.CharField(write_only=True, min_length=6)
-#     role = serializers.ChoiceField(choices=["client", "supplier"])
-
-#     def validate_email(self, value):
-#         if User.objects.filter(email=value).exists():
-#             raise serializers.ValidationError("Email already exists")
-#         return value
-
-#     def validate_username(self, value):
-#         if User.objects.filter(username=value).exists():
-#             raise serializers.ValidationError("Username already exists")
-#         return value
-
-#     def create(self, validated_data):
-#         password = validated_data.pop("password")
-#         return User.objects.create_user(password=password,**validated_data)
-
-# class LoginSerializer(serializers.Serializer):
-#     username = serializers.CharField()
-#     password = serializers.CharField()
-
-#     def validate(self, data):
-#         user = authenticate(
-#             username=data["username"],
-#             password=data["password"]
-#         )
-
-#         if not user:
-#             raise serializers.ValidationError("Invalid Credentials")
-
-#         data["user"] = user
-#         return data
-
-
 class UpdateUserInfo_Serializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "username", "email"]
+        fields = ["email", "role", "first_name", "last_name", "username"]
+        read_only_fields = ["email", "role"]
 
-    def create(self, validated_data):
-        request = self.context["request"]
-
-        user = User.objects.filter(username=request.user)
-        user.first_name = validated_data["first_name"]
-        user.last_name = validated_data["last_name"]
+    def validate_username(self, value):
+        if User.objects.filter(username=value).exclude(pk=self.instance.pk).exists():
+            raise serializers.ValidationError("This username is already taken.")
+        return value

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { AuthContext } from "./AuthContext";
 import { fetchUser, loginUser } from "../api/auth/login";
 import { logOutUser } from "../api/auth/logout";
 import { registerUser } from "../api/auth/signup";
+import { AuthContext } from "./AuthContext";
 
 export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);

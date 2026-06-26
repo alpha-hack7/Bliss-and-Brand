@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
-import "./css/settings.css";
 import { fetchUser } from "../../../api/auth/login";
-import { useUserInfo } from "../../../api/auth/user";
+import { useUpdateUserInfo } from "../../../api/auth/user";
+import "./css/settings.css";
 
 const Settings = () => {
-  const user_info = useUserInfo();
-  const [userInfo, setUserInfo] = useState({});
-  const theme = "dark";
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+  const update_user = useUpdateUserInfo();
+  const [userInfo, setUserInfo] = useState({
+    username: "",
+    first_name: "",
+    last_name: "",
+    phone: "",
+    email: "",
+    role: "",
+  });
   useEffect(() => {
     const fetchUserInfo = async () => {
       const data = await fetchUser();
@@ -23,15 +26,16 @@ const Settings = () => {
       [e.target.name]: e.target.value,
     }));
   };
-  const saveChanges = async () => {
+  const saveChanges = async (e) => {
+    e.preventDefault();
     try {
-      await user_info.mutateAsync(userInfo);
+      await update_user.mutateAsync(userInfo);
     } catch (error) {
       console.log(error);
     }
   };
   return (
-    <form className="settings">
+    <form className="settings" onSubmit={saveChanges}>
       <div>
         <h2>Account Settings</h2>
         <p>Username</p>{" "}
@@ -39,17 +43,20 @@ const Settings = () => {
           type="text"
           name="username"
           placeholder="Username"
-          value={userInfo?.username}
-          onChange={(e) => handleChange(e)}
+          value={userInfo.username}
+          onChange={handleChange}
         />
         <p>email</p>{" "}
         <input
           type="email"
           name="email"
           placeholder="Email"
-          value={userInfo?.email}
-          onChange={(e) => handleChange(e)}
+          value={userInfo.email}
+          onChange={handleChange}
+          disabled
         />
+        <p>Role</p>
+        <input type="text" value={userInfo.role} disabled />
         <div className="password-change">
           <p>Password Change</p>
           <input type="password" placeholder="Old Password" />
@@ -58,11 +65,27 @@ const Settings = () => {
         </div>
         <h3>profile picture</h3>
         <p>First name</p>
-        <input type="text" name="first_name" />
+        <input
+          type="text"
+          name="first_name"
+          value={userInfo.first_name}
+          onChange={handleChange}
+        />
         <p>Last name</p>
-        <input type="text" name="last_name" />
+        <input
+          type="text"
+          name="last_name"
+          value={userInfo.last_name}
+          onChange={handleChange}
+        />
         <p>phone</p>
-        <input type="text" placeholder="Telephone Number" name="phone" />
+        <input
+          type="text"
+          placeholder="Telephone Number"
+          name="phone"
+          value={userInfo.phone}
+          onChange={handleChange}
+        />
         <h2>Notifications</h2>
         <div className="settings-notifications">
           <div>
@@ -96,7 +119,9 @@ const Settings = () => {
       </div>
       <div className="buttons">
         <button type="reset">Discard Changes</button>
-        <button onClick={saveChanges()}>Save Changes</button>
+        <button type="submit" disabled={update_user.isPending}>
+          {update_user.isPending ? "Saving..." : "Save Changes"}
+        </button>
       </div>
     </form>
   );

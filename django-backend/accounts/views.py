@@ -29,6 +29,17 @@ def me(request):
     return Response(serializer.data)
 
 
+@api_view(["PATCH"])
+@permission_classes([IsAuthenticated])
+def user_settings(request):
+    serializer = UpdateUserInfo_Serializer(
+        request.user, data=request.data, partial=True
+    )
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def resend_verification_email(request):

@@ -1,3 +1,6 @@
+import CoreValuesImage from "../../assets/about/core_values.jpg";
+import MissionImage from "../../assets/about/mission.jpg";
+import VisionImage from "../../assets/about/vision.jpg";
 import Navbar from "../../components/general/Navbar";
 import "./css/about.css";
 
@@ -14,21 +17,36 @@ const About = () => {
         </p>
       </section>
       <section className="missions-container">
-        <div>
+        <div
+          className="mission"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${MissionImage})`,
+          }}
+        >
           <h3>Mission</h3>
           <p>
             To provide dependable procurement solutions that help businesses
             operate smoothly.
           </p>
         </div>
-        <div>
+        <div
+          className="vision"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${VisionImage})`,
+          }}
+        >
           <h3>Vision</h3>
           <p>
             Promoting transparency and accountability in procurement through
             digital transformation
           </p>
         </div>
-        <div>
+        <div
+          className="core-values"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${CoreValuesImage})`,
+          }}
+        >
           <h3>Values</h3>
           <ul>
             <li>Transparency</li>

@@ -1,12 +1,19 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { useNavigate } from "react-router";
+import Logo from "../../assets/general/bliss.jpeg";
+import BankImage from "../../assets/industries/bank.jpg";
+import ConstructionImage from "../../assets/industries/construction.jpg";
+import EducationImage from "../../assets/industries/education.jpg";
+import HealthCareImage from "../../assets/industries/health.jpg";
+import EnterprisesImage from "../../assets/industries/manufacturing.jpg";
+import RetailImage from "../../assets/industries/retail.jpg";
 import Navbar from "../../components/general/Navbar";
 import Categories from "../../components/home/categories";
 import HowItWorks from "../../components/home/HowitWorks";
-import Image from "./../../assets/home/categories/Home.png";
 import proc from "./../../assets/home/herosection/proc.jpg";
+import HomeVid from "./../../assets/videos/home_vid.mp4";
 import "./css/home.css";
-import { useNavigate } from "react-router";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 const Slideshow = () => {
   const [current, setCurrent] = useState(0);
@@ -25,26 +32,32 @@ const Slideshow = () => {
     {
       id: 1,
       name: "Education",
+      image: EducationImage,
     },
     {
       id: 2,
       name: "HealthCare",
+      image: HealthCareImage,
     },
     {
       id: 3,
       name: "SMEs & Enterprises",
+      image: EnterprisesImage,
     },
     {
       id: 4,
       name: "Retail & WholeSale",
+      image: RetailImage,
     },
     {
       id: 5,
       name: "Construction",
+      image: ConstructionImage,
     },
     {
       id: 6,
       name: "Financial Institutions",
+      image: BankImage,
     },
   ];
   const services = [
@@ -106,7 +119,7 @@ const Slideshow = () => {
     {
       id: 2,
       content: (
-        <div className="slide">
+        <div className="slide services-flex">
           <h2>Services we offer</h2>
           <div className="slide-info">
             <div className="all-slide-services">
@@ -125,12 +138,16 @@ const Slideshow = () => {
     {
       id: 3,
       content: (
-        <div className="slide" id="slide3">
+        <div className="slide industries-flex" id="slide3">
           <h2>Industries / Sectors</h2>
-          <div className="slide-sectors">
+          <div className="slide-sectors slide-info">
             {sectors.map((sector) => (
-              <div className="slide-sector" key={sector.id}>
-                {sector.name}
+              <div
+                className="slide-sector"
+                key={sector.id}
+                style={{ backgroundImage: `url(${sector.image})` }}
+              >
+                <span>{sector.name}</span>
               </div>
             ))}
           </div>
@@ -141,9 +158,9 @@ const Slideshow = () => {
       id: 4,
       content: (
         <div className="slide" id="slide4">
-          <h2>What makes us operationally strong</h2>
           <section className="slide-flex">
             <div className="slide4-content">
+              <h2>What makes us operationally strong</h2>
               <p>
                 At Bliss and Brand Ltd, we simplify procurement so you can focus
                 on growing your business.
@@ -154,7 +171,17 @@ const Slideshow = () => {
               </p>
             </div>
             <div className="slide4-image">
-              <img src={Image} alt="Image" />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls={false}
+                className="operations-video"
+              >
+                <source src={HomeVid} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </section>
         </div>
@@ -164,15 +191,16 @@ const Slideshow = () => {
       id: 5,
       content: (
         <div className="slide" id="slide5">
-          <h2>What are you waiting for?</h2>
-          <section className="slide-flex">
+          <section className="slide5-flex">
             <div className="slide5-image ">
-              <img src={Image} alt="Image" />
+              <img src={Logo} alt="Image" />
             </div>
             <div className="slide5-content">
+              <h2>What are you waiting for?</h2>
               <p>
-                Start requesting quotes, compare suppliers, and make better
-                purchasing decisions today.
+                Stop wasting time with slow, manual sourcing. Start comparing
+                suppliers, requesting quotations, and managing procurement from
+                one powerful platform.
               </p>
               <div className="slide5-buttons">
                 <button onClick={() => navigate("/about")}>
@@ -186,11 +214,13 @@ const Slideshow = () => {
       ),
     },
   ];
-  useEffect(()=>{
-    setInterval(()=>{
-      
-    },3000)
-  },[])
+  // useEffect(() => {
+  //   const id = setInterval(() => {
+  //     setCurrent((prev) => (prev + 1) % slides.length);
+  //   }, 5000);
+
+  //   return () => clearInterval(id);
+  // }, [slides.length]);
   return (
     <div className="slideshow-container">
       <div

@@ -1,11 +1,24 @@
-import "./css/categories.css";
-import HomeImage from "../../assets/home/categories/Home.png";
-import FashionImage from "../../assets/home/categories/Fashion.png";
+import { useRef } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import BeautyImage from "../../assets/home/categories/Beauty.png";
 import ElectronicsImage from "../../assets/home/categories/Electronics.png";
+import FashionImage from "../../assets/home/categories/Fashion.png";
+import HomeImage from "../../assets/home/categories/Home.png";
 import SportsImage from "../../assets/home/categories/Sports.png";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useRef } from "react";
+import AgricultureImage from "../../assets/industries/agri.jpg";
+import ConstructionImage from "../../assets/industries/construction.jpg";
+import RetailImage from "../../assets/industries/ecommerce.jpg";
+import EducationImage from "../../assets/industries/education.jpg";
+import EnergyImage from "../../assets/industries/energy.jpg";
+import GovernmentImage from "../../assets/industries/govt.jpg";
+import HealthCareImage from "../../assets/industries/health.jpg";
+import HospitalityImage from "../../assets/industries/hospitality.jpg";
+import ITImage from "../../assets/industries/it.jpg";
+import ManufacturingImage from "../../assets/industries/manufacturing.jpg";
+import NGOSImage from "../../assets/industries/ngos.jpg";
+import ProfessionalServicesImage from "../../assets/industries/prof_services.jpg";
+import TransportImage from "../../assets/industries/van.jpg";
+import "./css/categories.css";
 
 const AllCategories = () => {
   const categories = [
@@ -33,6 +46,71 @@ const AllCategories = () => {
       id: 5,
       imgSrc: SportsImage,
       title: "Sports",
+    },
+    {
+      id: 6,
+      imgSrc: AgricultureImage,
+      title: "Agriculture",
+    },
+    {
+      id: 7,
+      imgSrc: ConstructionImage,
+      title: "Construction",
+    },
+    {
+      id: 8,
+      imgSrc: RetailImage,
+      title: "Retail & E-Commerce",
+    },
+    {
+      id: 9,
+      imgSrc: EducationImage,
+      title: "Education",
+    },
+    {
+      id: 10,
+      imgSrc: EnergyImage,
+      title: "Energy",
+    },
+    {
+      id: 11,
+      imgSrc: GovernmentImage,
+      title: "Government",
+    },
+    {
+      id: 12,
+      imgSrc: HealthCareImage,
+      title: "Healthcare",
+    },
+    {
+      id: 13,
+      imgSrc: HospitalityImage,
+      title: "Hospitality",
+    },
+    {
+      id: 14,
+      imgSrc: ITImage,
+      title: "IT & Technology",
+    },
+    {
+      id: 15,
+      imgSrc: ManufacturingImage,
+      title: "Manufacturing",
+    },
+    {
+      id: 16,
+      imgSrc: NGOSImage,
+      title: "NGOs",
+    },
+    {
+      id: 17,
+      imgSrc: ProfessionalServicesImage,
+      title: "Professional Services",
+    },
+    {
+      id: 18,
+      imgSrc: TransportImage,
+      title: "Transport & Logistics",
     },
   ];
   const cats = useRef(null);

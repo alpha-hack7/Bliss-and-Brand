@@ -1,20 +1,20 @@
-import { useNavigate } from "react-router";
 import { Fragment, useState } from "react";
 import {
-  FiSettings,
-  FiMessageCircle,
-  FiGrid,
-  FiFileText,
-  FiCreditCard,
   FiChevronsLeft,
   FiChevronsRight,
-  FiShoppingBag,
-  FiEdit,
+  FiCreditCard,
   FiDollarSign,
+  FiEdit,
+  FiFileText,
+  FiGrid,
+  FiMessageCircle,
+  FiSettings,
+  FiShoppingBag,
 } from "react-icons/fi";
+import { useNavigate } from "react-router";
 
-import "./css/sidebar.css";
 import { useAuth } from "../../context/useAuth";
+import "./css/sidebar.css";
 
 export const Sidebar = () => {
   const [open, setOpen] = useState(false);
