@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useNavigate } from "react-router";
 import Logo from "../../assets/general/bliss.jpeg";
@@ -214,13 +214,13 @@ const Slideshow = () => {
       ),
     },
   ];
-  // useEffect(() => {
-  //   const id = setInterval(() => {
-  //     setCurrent((prev) => (prev + 1) % slides.length);
-  //   }, 5000);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 7000);
 
-  //   return () => clearInterval(id);
-  // }, [slides.length]);
+    return () => clearInterval(id);
+  }, [slides.length]);
   return (
     <div className="slideshow-container">
       <div
