@@ -6,6 +6,7 @@ if (!API_URL) {
 }
 const API = axios.create({
   baseURL: API_URL,
+  timeout: 10000, // 10 seconds
 });
 
 // Attach token automatically
