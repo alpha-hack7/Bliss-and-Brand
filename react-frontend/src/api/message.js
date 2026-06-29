@@ -24,6 +24,9 @@ export const useSingleConversations = (id) => {
   return useQuery({
     queryKey: ["conversations", id],
     queryFn: () => single_conversations(id),
+    enabled: !!id,
+    refetchInterval: id ? 1000 : false,
+    refetchIntervalInBackground: false,
   });
 };
 export const useConversations = () => {

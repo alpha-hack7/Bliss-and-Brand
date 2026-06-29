@@ -1,10 +1,10 @@
-import { FiSend } from "react-icons/fi";
-import "./css/messages.css";
 import { useRef, useState } from "react";
-import { send_message, useSingleConversations } from "../../../api/message";
-import Loader from "../../../api/loader";
+import { FiSend } from "react-icons/fi";
 import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { send_message, useSingleConversations } from "../../../api/message";
 import { useAuth } from "../../../context/useAuth";
+import "./css/messages.css";
 
 const Sidebar = ({ conversations, select }) => {
   return (
@@ -23,6 +23,7 @@ const Sidebar = ({ conversations, select }) => {
 const Message_Content = ({ conversation }) => {
   const { user } = useAuth();
   const [value, setValue] = useState("");
+  const [sending, setSending] = useState(false);
   const textAreaRef = useRef(null);
   const handleChange = (e) => {
     setValue(e.target.value);
@@ -34,6 +35,7 @@ const Message_Content = ({ conversation }) => {
     data: messages,
     isLoading,
     error,
+    refetch,
   } = useSingleConversations(conversation.id);
   if (isLoading) return <Loader />;
   if (error) {
@@ -42,15 +44,27 @@ const Message_Content = ({ conversation }) => {
   if (!conversation) return null;
   const user_id = user.username;
   const sendMessage = async () => {
+    if (!value.trim()) return;
+    toast.info("Sending...");
+    setSending(true);
     const payload = {
       content: value,
     };
     try {
       await send_message(payload, conversation.id);
+      await refetch();
+      setValue("");
+      toast.success("Sent");
     } catch (error) {
       console.log(error);
     } finally {
-      setValue("");
+      setSending(false);
+    }
+  };
+  const handleKeyDown = async (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      await sendMessage();
     }
   };
   const formatDate = (c_date) => {
@@ -80,16 +94,23 @@ const Message_Content = ({ conversation }) => {
         </div>
       )}
       <div className="type-message">
-        <textarea
-          placeholder="Type your message here ..."
-          value={value}
-          rows={1}
-          onChange={(e) => handleChange(e)}
-          ref={textAreaRef}
-        ></textarea>
-        <button className="send-message" onClick={sendMessage}>
-          <FiSend color="white" />
-        </button>
+        <div>
+          <textarea
+            placeholder="Type your message here ..."
+            value={value}
+            rows={1}
+            onChange={(e) => handleChange(e)}
+            onKeyDown={handleKeyDown}
+            ref={textAreaRef}
+          ></textarea>
+          <button
+            className="send-message"
+            onClick={sendMessage}
+            disabled={sending}
+          >
+            <FiSend color="white" />
+          </button>
+        </div>
       </div>
     </div>
   );

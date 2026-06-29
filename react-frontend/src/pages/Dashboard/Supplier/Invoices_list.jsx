@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import Loader from "../../../api/loader";
 import { useSupplierInvoices } from "../../../api/procurement/invoice";
+import DataTable from "../../../components/Dashboard/DataTable";
 
 const SearchBar = () => {
   return (
@@ -39,37 +40,45 @@ const Invoice_List = () => {
   if (invoices.length <= 0) {
     return <p>You do not have any invoices</p>;
   }
+  const invoices_columns = [
+    {
+      accessorKey: "invoice_number",
+      header: "Invoice No:",
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+    },
+    {
+      accessorKey: "client_name",
+      header: "Client",
+    },
+    {
+      accessorKey: "items",
+      header: "Items Count",
+      cell: ({ getValue }) => (
+        <div style={{ textAlign: "right" }}>{getValue().length}</div>
+      ),
+    },
+    {
+      accessorKey: "subtotal",
+      header: "Subtotal",
+      cell: ({ getValue }) => (
+        <div style={{ textAlign: "right" }}>{getValue()}</div>
+      ),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => <Link to={`${row.original.id}`}>View</Link>,
+    },
+  ];
   return (
     <div className="Quote-List-page">
       <h2>My Invoices</h2>
       <p>Track and manage all sent invoices.</p>
       <SearchBar />
-      <table>
-        <thead>
-          <tr>
-            <th>Invoice No:</th>
-            <th>Status</th>
-            <th>Client</th>
-            <th>Items Count</th>
-            <th>Subtotal</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {invoices?.map((invoice) => (
-            <tr className="invoice" key={invoice.id}>
-              <td>{invoice.invoice_number}</td>
-              <td>{invoice.status}</td>
-              <td>{invoice.client_name}</td>
-              <td align="right">{invoice.items.length}</td>
-              <td align="right">{invoice.subtotal}</td>
-              <td>
-                <Link to={`${invoice.id}`}>View</Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable columns={invoices_columns} data={invoices} />
     </div>
   );
 };

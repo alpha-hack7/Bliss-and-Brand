@@ -1,5 +1,5 @@
 /***** PAGINATION *****/
-tr td div.pagination-container {
+div.pagination-container {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -7,8 +7,7 @@ tr td div.pagination-container {
 }
 .pagination {
   padding-right: 50px;
-  width: 120px;
-  float: right;
+  width: 180px;
   display: flex;
   border: 0;
   justify-content: space-evenly;

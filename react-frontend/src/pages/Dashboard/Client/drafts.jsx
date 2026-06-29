@@ -1,42 +1,45 @@
-import { useRfqDrafts } from "../../../api/procurement/rfqs";
-import { formatDate } from "../../../components/general/format";
 import { Link } from "react-router-dom";
+import { useRfqDrafts } from "../../../api/procurement/rfqs";
+import DataTable from "../../../components/Dashboard/DataTable";
+import { formatDate } from "../../../components/general/format";
 const Drafts = () => {
   const { data: rfqs } = useRfqDrafts();
+  const drafts_columns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "title",
+      header: "Title",
+    },
+    {
+      accessorKey: "category",
+      header: "Category",
+    },
+    {
+      accessorKey: "location",
+      header: "Location",
+    },
+    {
+      accessorKey: "deadline",
+      header: "Deadline",
+      cell: ({ getValue }) => formatDate(getValue()),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => <Link to={`${row.original.id}`}>View</Link>,
+    },
+  ];
+
   return (
     <div className="RFQ">
       {Object.keys(rfqs ?? {}).length > 0 ? (
         <>
           <h2>Your drafts: {Object.keys(rfqs).length}</h2>
           <div className="rfq-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Index</th>
-                  <th>Title</th>
-                  <th>Category</th>
-                  <th>Location</th>
-                  <th>Deadline</th>
-                  <th>Budget_max</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {rfqs.map((rfq) => (
-                  <tr key={rfq.id}>
-                    <td>{rfq.index}</td>
-                    <td>{rfq.title}</td>
-                    <td>{rfq.category}</td>
-                    <td>{rfq.location}</td>
-                    <td>{formatDate(rfq.deadline)}</td>
-                    <td>{rfq.budget_max}</td>
-                    <td>
-                      <Link to={`${rfq.id}`}>View</Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <DataTable columns={drafts_columns} data={rfqs} />
           </div>
         </>
       ) : (

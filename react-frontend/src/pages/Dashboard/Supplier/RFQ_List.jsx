@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
-import "./css/rfq_list.css";
 import { FiSearch } from "react-icons/fi";
-import { useRfqs } from "../../../api/procurement/rfqs";
-import Loader from "../../../api/loader";
-import { formatDate } from "../../../components/general/format";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useRfqs } from "../../../api/procurement/rfqs";
+import DataTable from "../../../components/Dashboard/DataTable";
+import { formatDate } from "../../../components/general/format";
+import "./css/rfq_list.css";
 
 const SearchBar = () => {
   return (
@@ -45,42 +46,47 @@ const RFQ_List = () => {
   if (!rfqs.results || rfqs.count === 0) {
     return <p>You do not have any requests for quotations</p>;
   }
+  const rfqcolumns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "title",
+      header: "Title",
+    },
+    {
+      accessorKey: "category",
+      header: "Category",
+    },
+    {
+      accessorKey: "location",
+      header: "Location",
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+    },
+    {
+      accessorKey: "deadline",
+      header: "Deadline",
+      cell: ({ getValue }) => formatDate(getValue()),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => (
+        <Link to={`/dashboard/supplier/rfqs/${row.original.id}`}>View</Link>
+      ),
+    },
+  ];
   return (
     <div className="RFQ-page">
       <h2>RFQs</h2>
       <p>Browse available procurement opportunities</p>
       <SearchBar />
       <div className="rfqs-list">
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Location</th>
-              <th>Status</th>
-              <th>Deadline</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rfqs?.results.map((rfq_item) => (
-              <tr className="rfq-item" key={rfq_item.id}>
-                <td>{rfq_item.index}</td>
-                <td>{rfq_item.title}</td>
-                <td>{rfq_item.category}</td>
-                <td>{rfq_item.location}</td>
-                <td>{rfq_item.status}</td>
-                <td>{formatDate(rfq_item.deadline)}</td>
-                <td>
-                  <Link to={`/dashboard/supplier/rfqs/${rfq_item.id}`}>
-                    View
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable columns={rfqcolumns} data={rfqs?.results ?? []} />
       </div>
     </div>
   );

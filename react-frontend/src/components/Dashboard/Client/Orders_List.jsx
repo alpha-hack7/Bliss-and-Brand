@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatDate } from "../../general/format";
+import DataTable from "../DataTable";
 import Pagination from "./Pagination";
 
 const Orders_List = ({ orders, setUrl }) => {
@@ -13,42 +14,48 @@ const Orders_List = ({ orders, setUrl }) => {
   const prevPage = async () => {
     setUrl(prev);
   };
+  const orders_columns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "delivery_status",
+      header: "Status",
+    },
+    {
+      accessorKey: "date_created",
+      header: "Date Created",
+      cell: ({ getValue }) => formatDate(getValue()),
+    },
+    {
+      accessorKey: "items",
+      header: "Items Count",
+      cell: ({ getValue }) => (
+        <div style={{ textAlign: "center" }}>{getValue().length}</div>
+      ),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => (
+        <Link to={`/dashboard/client/orders/${row.original.id}/`}>View</Link>
+      ),
+    },
+  ];
   return (
     <div className="RFQ">
       <div className="rfq-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>Status</th>
-              <th>Date Created</th>
-              <th>Items Count</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((order) => (
-              <tr key={order.id}>
-                <td>{order.index}</td>
-                <td>{order.delivery_status}</td>
-                <td>{formatDate(order.date_created)}</td>
-                <td align="center">{order.items.length}</td>
-                <td>
-                  <Link to={`/dashboard/client/orders/${order.id}/`}>View</Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          <Pagination
-            onNext={nextPage}
-            onPrev={prevPage}
-            next={next}
-            prev={prev}
-            col_no={7}
-            page_no={current_page}
-            total_pages={total_pages}
-          />
-        </table>
+        <DataTable columns={orders_columns} data={orders ?? []} />
+        <Pagination
+          onNext={nextPage}
+          onPrev={prevPage}
+          next={next}
+          prev={prev}
+          col_no={7}
+          page_no={current_page}
+          total_pages={total_pages}
+        />
       </div>
     </div>
   );

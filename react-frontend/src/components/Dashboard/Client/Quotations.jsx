@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import DataTable from "../DataTable";
 import Pagination from "./Pagination";
 
 const Quotations_List = ({ quotations, setUrl }) => {
@@ -12,47 +13,55 @@ const Quotations_List = ({ quotations, setUrl }) => {
   const prevPage = async () => {
     setUrl(prev);
   };
+  const quote_columns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "title",
+      header: "Title",
+    },
+    {
+      accessorKey: "supplier_name",
+      header: "Supplier",
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+    },
+    {
+      accessorKey: "valid_until",
+      header: "Valid Until",
+    },
+    {
+      accessorKey: "items",
+      header: "Items Count",
+      cell: ({ getValue }) => (
+        <div style={{ textAlign: "center" }}>{getValue().length}</div>
+      ),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => (
+        <Link to={`/dashboard/client/quotations/${row.original.id}`}>View</Link>
+      ),
+    },
+  ];
   return (
     <div className="RFQ">
       <div className="rfq-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>Title</th>
-              <th>Supplier</th>
-              <th>Status</th>
-              <th>Valid Until</th>
-              <th>Items Count</th>
-            </tr>
-          </thead>
-          <tbody>
-            {quotations?.results.map((quotation) => (
-              <tr key={quotation.id}>
-                <td>{quotation.index}</td>
-                <td>{quotation.title}</td>
-                <td>{quotation.supplier_name}</td>
-                <td>{quotation.status}</td>
-                <td>{quotation.valid_until}</td>
-                <td align="center">{quotation.items.length}</td>
-                <td>
-                  <Link to={`/dashboard/client/quotations/${quotation.id}/`}>
-                    View
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          <Pagination
-            onNext={nextPage}
-            onPrev={prevPage}
-            next={next}
-            prev={prev}
-            col_no={7}
-            page_no={current_page}
-            total_pages={total_pages}
-          />
-        </table>
+        <DataTable columns={quote_columns} data={quotations?.results ?? []} />
+        <Pagination
+          onNext={nextPage}
+          onPrev={prevPage}
+          next={next}
+          prev={prev}
+          col_no={7}
+          page_no={current_page}
+          total_pages={total_pages}
+        />
       </div>
     </div>
   );

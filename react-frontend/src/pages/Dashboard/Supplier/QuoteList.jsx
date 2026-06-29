@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
-import { useSupplierQuotations } from "../../../api/procurement/quotations";
-import Loader from "../../../api/loader";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useSupplierQuotations } from "../../../api/procurement/quotations";
+import DataTable from "../../../components/Dashboard/DataTable";
 
 const SearchBar = () => {
   return (
@@ -47,39 +48,43 @@ const Quote_List = () => {
   if (quotations.count === 0) {
     return <p>You have not made any quotations</p>;
   }
+  const quote_columns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "title",
+      header: "Title",
+    },
+    {
+      accessorKey: "client_name",
+      header: "Client",
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+    },
+    {
+      accessorKey: "valid_until",
+      header: "Deadline",
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => (
+        <Link to={`/dashboard/supplier/quotations/${row.original.id}`}>
+          View
+        </Link>
+      ),
+    },
+  ];
   return (
     <div className="Quote-List-page">
       <h2>My Quotations</h2>
       <p>Track and manage all submitted quotations.</p>
       <SearchBar />
-      <table>
-        <thead>
-          <tr>
-            <th>Index</th>
-            <th>Title</th>
-            <th>Client</th>
-            <th>Status</th>
-            <th>Deadline</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {quotations.results.map((quotation) => (
-            <tr className="quotation" key={quotation.id}>
-              <td>{quotation.index}</td>
-              <td>{quotation.title}</td>
-              <td>{quotation.client_name}</td>
-              <td>{quotation.status}</td>
-              <td>{quotation.valid_until}</td>
-              <td>
-                <Link to={`/dashboard/supplier/quotations/${quotation.id}`}>
-                  View
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable columns={quote_columns} data={quotations?.results ?? []} />
     </div>
   );
 };

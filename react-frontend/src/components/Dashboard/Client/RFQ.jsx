@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { formatDate } from "../../general/format";
+import DataTable from "../DataTable";
 import Pagination from "./Pagination";
 
 export const RFQ_List = ({ clientRfqs, setUrl }) => {
@@ -14,48 +15,51 @@ export const RFQ_List = ({ clientRfqs, setUrl }) => {
   const prevPage = async () => {
     setUrl(prev);
   };
+  const rfqcolumns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "title",
+      header: "Title",
+    },
+    {
+      accessorKey: "category",
+      header: "Category",
+    },
+    {
+      accessorKey: "status",
+      header: "Status",
+    },
+    {
+      accessorKey: "deadline",
+      header: "Deadline",
+      cell: ({ getValue }) => formatDate(getValue()),
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => (
+        <Link to={`/dashboard/client/rfq/${row.original.id}`}>View</Link>
+      ),
+    },
+  ];
   return (
     <div className="RFQ">
       <h3>Requests For Quotations</h3>
       {clientRfqs.count > 0 ? (
         <div className="rfq-table">
-          <table>
-            <thead>
-              <tr>
-                <th>Index</th>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Deadline</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {clientRfqs.results.map((request) => (
-                <tr className="request" key={request.id}>
-                  <td>{request.index}</td>
-                  <td>{request.title}</td>
-                  <td>{request.category}</td>
-                  <td>{request.status}</td>
-                  <td>{formatDate(request.deadline)}</td>
-                  <td>
-                    <Link to={`/dashboard/client/rfq/${request.id}/`}>
-                      View
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <Pagination
-              col_no={6}
-              onPrev={prevPage}
-              onNext={nextPage}
-              prev={prev}
-              next={next}
-              page_no={current_page}
-              total_pages={total_pages}
-            />
-          </table>
+          <DataTable columns={rfqcolumns} data={clientRfqs?.results ?? []} />
+          <Pagination
+            col_no={6}
+            onPrev={prevPage}
+            onNext={nextPage}
+            prev={prev}
+            next={next}
+            page_no={current_page}
+            total_pages={total_pages}
+          />
         </div>
       ) : (
         <div>You haven't requested for a quotation yet!</div>

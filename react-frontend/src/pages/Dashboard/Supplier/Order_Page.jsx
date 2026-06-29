@@ -1,9 +1,10 @@
-import { useSupplierOrders } from "../../../api/procurement/orders";
-import { Link } from "react-router-dom";
-import { formatDate } from "../../../components/general/format";
-import Loader from "../../../api/loader";
-import { toast } from "react-toastify";
 import { FiSearch } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useSupplierOrders } from "../../../api/procurement/orders";
+import DataTable from "../../../components/Dashboard/DataTable";
+import { formatDate } from "../../../components/general/format";
 
 const SearchBar = () => {
   return (
@@ -44,33 +45,33 @@ const Order_Page = () => {
   if (orders.length <= 0) {
     return <p>You do not have any orders.</p>;
   }
+  const order_columns = [
+    {
+      accessorKey: "index",
+      header: "Index",
+    },
+    {
+      accessorKey: "date_created",
+      header: "Date Created",
+      cell: ({ getValue }) => formatDate(getValue()),
+    },
+    {
+      accessorKey: "delivery_status",
+      header: "Status",
+    },
+    {
+      id: "action",
+      header: "Action",
+      cell: ({ row }) => <Link to={`${row.original.id}`}>View</Link>,
+    },
+  ];
   return (
     <div>
       <h2>Orders</h2>
       <p>Browse available orders</p>
       <SearchBar />
       <div>
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>Date Created</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders?.map((order) => (
-              <tr key={order.id}>
-                <td>{order.index}</td>
-                <td>{formatDate(order.date_created)}</td>
-                <td>{order.delivery_status}</td>
-                <td>
-                  <Link to={`${order.id}`}>View</Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable columns={order_columns} data={orders ?? []} />y
       </div>
     </div>
   );

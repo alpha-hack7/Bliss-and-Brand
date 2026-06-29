@@ -10,28 +10,21 @@ const Pagination = ({
   next,
   onNext,
 }) => {
+  console.log(col_no);
   return (
-    <>
-      <tfoot>
-        <tr>
-          <td colSpan={col_no}>
-            <div className="pagination-container">
-              <div className="pagination">
-                <button type="button" disabled={!prev} onClick={onPrev}>
-                  <FiChevronsLeft size={20} color="var(--accent-bg)" />
-                </button>
-                <span>
-                  {page_no}/{total_pages}
-                </span>
-                <button type="button" disabled={!next} onClick={onNext}>
-                  <FiChevronsRight size={20} color="var(--accent-bg)" />
-                </button>
-              </div>
-            </div>
-          </td>
-        </tr>
-      </tfoot>
-    </>
+    <div className="pagination-container">
+      <div className="pagination">
+        <button type="button" disabled={!prev} onClick={onPrev}>
+          <FiChevronsLeft size={20} color="var(--accent-bg)" />
+        </button>
+        <span>
+          {page_no}/{total_pages}
+        </span>
+        <button type="button" disabled={!next} onClick={onNext}>
+          <FiChevronsRight size={20} color="var(--accent-bg)" />
+        </button>
+      </div>
+    </div>
   );
 };
 

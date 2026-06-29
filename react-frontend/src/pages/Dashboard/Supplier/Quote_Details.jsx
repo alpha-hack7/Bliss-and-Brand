@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
-import { useSingleQuotation } from "../../../api/procurement/quotations";
 import Loader from "../../../api/loader";
+import { useSingleQuotation } from "../../../api/procurement/quotations";
 
 const Quote_Details = () => {
   const { fileid } = useParams();
