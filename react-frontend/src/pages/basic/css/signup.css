@@ -45,6 +45,9 @@ h1 {
   display: flex;
   gap: 10px;
 }
+.role-signup input[type="radio"] {
+  width: 20px;
+}
 
 /***** ERRORS *****/
 .error {

@@ -13,10 +13,14 @@
   border-radius: 10px;
   padding: 10px;
   margin: 0 auto;
-  background-color: #fff;
 }
 .missions-container div ul {
   margin-left: 20px;
+  color: #9ca3af;
+}
+.missions-container div h3,
+.missions-container div p {
+  color: #9ca3af;
 }
 
 .about section {
@@ -45,7 +49,7 @@
 @media (width > 700px) {
   .about {
     width: clamp(700px, 80vw, 1000px);
-    border: 2px solid cyan;
+    border: 2px solid var(--bg-border);
     margin: 0 auto;
     padding: 1rem 2rem;
   }

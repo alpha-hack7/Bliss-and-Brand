@@ -28,10 +28,12 @@ html {
 }
 html[data-theme="light"] {
   --bg: #fff;
+  --slide-box: #00f;
   --text: #111;
   --text-h: #08060d;
   --nav-h: #1e3a8a;
   --border: #c7c5ca;
+  --bg-border: rgba(25, 25, 112, 0.24);
   --accent-bg: royalblue;
   --card-bg: #6389d4;
   --shadow:
@@ -39,11 +41,13 @@ html[data-theme="light"] {
 }
 html[data-theme="dark"] {
   --bg: midnightblue;
+  --slide-box: cyan;
   --text: #9ca3af;
   --text-h: #f3f4f6;
   --nav-h: white;
   --card-bg: #1e293b;
   --border: #2e303a;
+  --bg-border: #ffffff41;
   --accent-bg: royalblue;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
@@ -106,6 +110,14 @@ table {
 }
 table td {
   padding-inline: 5px;
+}
+input {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+input[type="radio"] {
+  accent-color: var(--accent-bg);
 }
 button {
   padding: 8px 16px;

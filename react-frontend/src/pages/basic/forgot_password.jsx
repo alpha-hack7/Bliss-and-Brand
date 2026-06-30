@@ -1,9 +1,10 @@
-import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
-import { forgotPassword, resetPassword } from "../../api/auth/login";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-
+import { forgotPassword, resetPassword } from "../../api/auth/login";
+import "./css/forgot-password.css";
 export const ForgotPassword = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
 
   const handleSubmit = async (e) => {
@@ -17,18 +18,24 @@ export const ForgotPassword = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Forgot Password</h2>
+    <div className="forgot-password-container">
+      <form onSubmit={handleSubmit} className="forgot-password-form">
+        <h2>Forgot Password</h2>
 
-      <input
-        type="email"
-        placeholder="Enter email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-
-      <button type="submit">Send Reset Link</button>
-    </form>
+        <input
+          type="email"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <div className="buttons">
+          <button type="button" onClick={() => navigate("/login")}>
+            Back
+          </button>
+          <button type="submit">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
   );
 };
 

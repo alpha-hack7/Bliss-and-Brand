@@ -2,9 +2,9 @@
   width: 100%;
   max-width: 800px;
   padding: 0 20px 20px 20px;
-  box-shadow: inset 0px 0px 10px #000000;
+  box-shadow: inset 0px 0px 10px var(--accent-bg);
   border-radius: 10px;
-  background-color: #1c1c1c;
+  background-color: var(--bg);
   height: calc(100dvh - 50px);
   overflow-y: auto;
   scrollbar-width: none;
@@ -27,7 +27,7 @@
 .add-item,
 .add-requirement {
   width: fit-content;
-  background-color: blue;
+  background-color: var(--accent-bg);
   margin-top: 10px 0;
 }
 .create-rfq label {

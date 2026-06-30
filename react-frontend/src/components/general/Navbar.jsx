@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiArrowLeftCircle, FiBell, FiMenu, FiUser, FiX } from "react-icons/fi";
 import { NavLink, useNavigate } from "react-router";
-import Logo from "../../assets/general/logo.png";
+import Logo from "../../assets/general/bliss.png";
 import "./css/navbar.css";
 import { Theme } from "./theme";
 
@@ -78,9 +78,9 @@ const Navbar = () => {
       </div>
       <button className="menu-button" onClick={openSidebar}>
         {open ? (
-          <FiX size={20} color="black" />
+          <FiX size={20} color="var(--text)" />
         ) : (
-          <FiMenu size={20} color="black" />
+          <FiMenu size={20} color="var(--text)" />
         )}
       </button>
       <div className="lap-nav">

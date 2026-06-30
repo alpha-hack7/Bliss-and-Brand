@@ -34,7 +34,7 @@
 @media (width > 700px) {
   .industries {
     width: clamp(700px, 80vw, 1000px);
-    border: 2px solid cyan;
+    border: 2px solid var(--bg-border);
     margin: 0 auto;
     padding: 1rem 2rem;
   }

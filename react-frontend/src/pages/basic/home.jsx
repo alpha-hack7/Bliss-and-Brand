@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useNavigate } from "react-router";
-import Logo from "../../assets/general/bliss.jpeg";
+import Logo from "../../assets/general/bliss.png";
 import BankImage from "../../assets/industries/bank.jpg";
 import ConstructionImage from "../../assets/industries/construction.jpg";
 import EducationImage from "../../assets/industries/education.jpg";
@@ -95,7 +95,7 @@ const Slideshow = () => {
           <div>
             <img src={proc} alt="Image" />
           </div>
-          <div className="slide-info">
+          <div className="slide-info home-info">
             <h2>
               <em>
                 Your Trusted Procurement Partner for Smart Business Operations
@@ -214,13 +214,13 @@ const Slideshow = () => {
       ),
     },
   ];
-  useEffect(() => {
-    const id = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 7000);
+  // useEffect(() => {
+  //   const id = setInterval(() => {
+  //     setCurrent((prev) => (prev + 1) % slides.length);
+  //   }, 7000);
 
-    return () => clearInterval(id);
-  }, [slides.length]);
+  //   return () => clearInterval(id);
+  // }, [slides.length]);
   return (
     <div className="slideshow-container">
       <div
