@@ -1,7 +1,42 @@
+import { useState } from "react";
+import { toast } from "react-toastify";
+import { contact_form_message } from "../../api/contact";
 import Navbar from "../../components/general/Navbar";
 import "./css/contact.css";
 
 const Contact = () => {
+  const [loading, setLoading] = useState(false);
+  const [form_data, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const handleChange = (e) => {
+    setFormData({ ...form_data, [e.target.name]: e.target.value });
+  };
+  const validateForm = () => {
+    const { name, email, message } = form_data;
+    if (!name || !email || !message) {
+      alert("Please fill in all required fields.");
+      return false;
+    }
+    return true;
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    setLoading(true);
+    try {
+      const response = await contact_form_message(form_data);
+      toast.success(response.message || "Message sent successfully!");
+    } catch (error) {
+      toast.error("Error submitting contact form. Please try again.", error);
+    } finally {
+      setLoading(false);
+      setFormData({ name: "", email: "", message: "" });
+    }
+  };
+
   return (
     <section className="contact">
       <Navbar />
@@ -46,15 +81,39 @@ const Contact = () => {
             Fill out the form below, and we'll get back to you as soon as
             possible
           </p>
-          <form action="" className="contact-form">
-            <input type="text" id="name" placeholder="Name" />
-            <input type="email" id="email" placeholder="Email" />
-            <input type="text" id="Subject" placeholder="Subject(Optional)" />
+          <form onSubmit={handleSubmit} className="contact-form">
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Name"
+              value={form_data.name}
+              onChange={handleChange}
+            />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email"
+              value={form_data.email}
+              onChange={handleChange}
+            />
+
             <div>
-              <label htmlFor="Message">Message</label>
-              <textarea id="Message" cols="30" rows="10"></textarea>
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                cols="30"
+                rows="10"
+                name="message"
+                value={form_data.message}
+                onChange={handleChange}
+                placeholder="Type your message here..."
+              ></textarea>
             </div>
-            <button type="submit">Submit</button>
+            <button type="submit" disabled={loading}>
+              {loading ? "Submitting..." : "Submit"}
+            </button>
           </form>
         </div>
       </div>

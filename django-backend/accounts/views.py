@@ -4,7 +4,7 @@ from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage, send_mail
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework import status
@@ -151,3 +151,38 @@ def update_user_info(request):
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def contact_form_message(request):
+    name = request.data.get("name")
+    email = request.data.get("email")
+    message = request.data.get("message")
+
+    if not name or not email or not message:
+        return Response(
+            {"error": "Name, email, and message are required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    # Send the contact form message to the admin email
+    email_message = EmailMessage(
+        subject=f"Contact Form Message from {name}",
+        from_email=email,
+        to=[settings.DEFAULT_FROM_EMAIL],
+        reply_to=[email],
+    )
+    email_message.body = f"""
+    New contact form submission:
+
+    Name: {name}
+    Email: {email}
+    Message: {message}
+    """
+    email_message.send()
+
+    return Response(
+        {"message": "Your message has been sent successfully."},
+        status=status.HTTP_200_OK,
+    )

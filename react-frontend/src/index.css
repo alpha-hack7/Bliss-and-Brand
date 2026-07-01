@@ -119,6 +119,11 @@ input {
 input[type="radio"] {
   accent-color: var(--accent-bg);
 }
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-bg);
+  border: none;
+}
 button {
   padding: 8px 16px;
   background-color: var(--accent-bg);
