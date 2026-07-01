@@ -49,10 +49,10 @@
   display: none;
 }
 .cat-button#prev {
-  left: 0;
+  left: 5%;
 }
 .cat-button#next {
-  right: 0;
+  right: 5%;
 }
 
 @media (width > 700px) {

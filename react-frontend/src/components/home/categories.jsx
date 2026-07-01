@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import BeautyImage from "../../assets/home/categories/Beauty.png";
 import ElectronicsImage from "../../assets/home/categories/Electronics.png";
@@ -113,8 +113,37 @@ const AllCategories = () => {
       title: "Transport & Logistics",
     },
   ];
-  const cats = useRef(null);
   //cats short for categories
+  const cats = useRef(null);
+
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = () => {
+    const el = cats.current;
+
+    if (!el) return;
+
+    setCanScrollLeft(el.scrollLeft > 0);
+
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+
+    const el = cats.current;
+    if (!el) return;
+
+    el.addEventListener("scroll", updateScrollButtons);
+
+    window.addEventListener("resize", updateScrollButtons);
+
+    return () => {
+      el.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, []);
 
   const nextCategory = () => {
     cats.current.scrollBy({
@@ -128,6 +157,7 @@ const AllCategories = () => {
       behavior: "smooth",
     });
   };
+  // code for not showing the prev button when at the start of the categories and not showing the next button when at the end of the categories
 
   return (
     <div className="all-cat-contain">
@@ -138,12 +168,16 @@ const AllCategories = () => {
           ))}
         </div>
       </div>
-      <button className="cat-button" id="next" onClick={nextCategory}>
-        <FiChevronRight size={25} color="white" />
-      </button>
-      <button className="cat-button" id="prev" onClick={prevCategory}>
-        <FiChevronLeft size={25} color="white" />
-      </button>
+      {canScrollRight && (
+        <button className="cat-button" id="next" onClick={nextCategory}>
+          <FiChevronRight size={25} color="white" />
+        </button>
+      )}
+      {canScrollLeft && (
+        <button className="cat-button" id="prev" onClick={prevCategory}>
+          <FiChevronLeft size={25} color="white" />
+        </button>
+      )}
     </div>
   );
 };

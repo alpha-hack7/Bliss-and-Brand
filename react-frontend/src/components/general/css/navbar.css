@@ -19,12 +19,10 @@ nav div ul {
   justify-content: space-between;
 
   gap: 30px;
-  /* background-color: rebeccapurple; */
 }
 nav a:visited,
 nav a:link {
   color: var(--text);
-  /* color: white; */
 }
 
 /***** HAMBURGER MENU *****/
@@ -42,7 +40,6 @@ nav a:link {
   position: fixed;
   top: 50px;
   right: 10px;
-  /* transition: right 0.5s ease-in; */
   height: 100vh;
   background-color: rgba(147, 195, 228, 0.3);
   backdrop-filter: blur(10px);

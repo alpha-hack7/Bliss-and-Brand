@@ -9,26 +9,30 @@ const HowItWorks = () => {
     {
       id: 1,
       image: File,
-      title: "Submit your Request",
-      content: "Tell us what you need, and we'll get started immediately",
+      title: "Submit Your Request",
+      content:
+        "Describe the products you need and publish your request in minutes",
     },
     {
       id: 2,
       image: Right,
-      title: "We Source the Best Options",
-      content: "We find trusted suppliers and competitive prices for you",
+      title: "Receive Competitive Quotations",
+      content:
+        "Qualified suppliers review your RFQ and submit their best offers for your consideration",
     },
     {
       id: 3,
       image: Search,
-      title: "Review and Approve",
-      content: "You receive a detailed quote and approve before we proceed",
+      title: "Place Your Order",
+      content:
+        "Compare offers, negotiate through messaging and award the contract",
     },
     {
       id: 4,
       image: Deliver,
-      title: "We deliver",
-      content: "We handle procurement and logistics straight to your doorstep",
+      title: "Complete Procurement",
+      content:
+        "Track orders, invoices and supplier communication from one dashboard.",
     },
   ];
   return (

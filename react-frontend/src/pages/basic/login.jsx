@@ -1,9 +1,8 @@
-import "./css/login.css";
-import { useNavigate } from "react-router";
-import { Link } from "react-router";
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import Loader from "../../api/loader";
 import { useAuth } from "../../context/useAuth";
+import "./css/login.css";
 
 const Login = () => {
   const { login } = useAuth();
@@ -34,6 +33,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (validateForm()) return;
     setLoading(true);
     try {
       await login(formdata.username, formdata.password);
@@ -43,7 +43,17 @@ const Login = () => {
       setLoading(false);
     }
   };
-
+  const validateForm = () => {
+    const newErrors = {};
+    if (!formdata.username) {
+      newErrors.username = "Username is required";
+    }
+    if (!formdata.password) {
+      newErrors.password = "Password is required";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length > 0;
+  };
   return (
     <div className="login">
       <h1>Hi, Welcome back!</h1>

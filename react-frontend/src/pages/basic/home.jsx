@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useNavigate } from "react-router";
 import Logo from "../../assets/general/bliss.png";
@@ -18,16 +18,7 @@ import "./css/home.css";
 const Slideshow = () => {
   const [current, setCurrent] = useState(0);
   const navigate = useNavigate();
-  const prevSlide = () => {
-    if (current > 0) {
-      setCurrent(current - 1);
-    }
-  };
-  const nextSlide = () => {
-    if (current < slides.length - 1) {
-      setCurrent(current + 1);
-    }
-  };
+
   const sectors = [
     {
       id: 1,
@@ -214,13 +205,33 @@ const Slideshow = () => {
       ),
     },
   ];
-  // useEffect(() => {
-  //   const id = setInterval(() => {
-  //     setCurrent((prev) => (prev + 1) % slides.length);
-  //   }, 7000);
+  const intervalRef = useRef(null);
 
-  //   return () => clearInterval(id);
-  // }, [slides.length]);
+  const startAutoSlide = useCallback(() => {
+    intervalRef.current = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 7000);
+  }, [slides.length]);
+
+  const resetAutoSlide = useCallback(() => {
+    clearInterval(intervalRef.current);
+    startAutoSlide();
+  }, [startAutoSlide]);
+
+  const prevSlide = () => {
+    setCurrent((prev) => (prev > 0 ? prev - 1 : slides.length - 1));
+    resetAutoSlide();
+  };
+
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % slides.length);
+    resetAutoSlide();
+  };
+
+  useEffect(() => {
+    startAutoSlide();
+    return () => clearInterval(intervalRef.current);
+  }, [startAutoSlide]);
   return (
     <div className="slideshow-container">
       <div
