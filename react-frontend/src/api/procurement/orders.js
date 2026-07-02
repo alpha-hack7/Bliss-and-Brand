@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import API from "../api";
 import { toast } from "react-toastify";
 import { OrderKeys } from "../../queryKeys/orders_keys";
+import API from "../api";
 
 export const create_order = async (payload, id) => {
   const { data } = await API.post(
@@ -93,7 +93,7 @@ export const useApproveOrder = () => {
       queryClient.invalidateQueries(OrderKeys.clientDetail());
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "Failed to Reject Order"));
+      toast.error(getErrorMessage(error, "Failed to Approve Order"));
     },
   });
 };

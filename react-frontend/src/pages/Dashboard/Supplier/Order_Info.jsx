@@ -35,7 +35,6 @@ const Order_Info = () => {
       <p>Created date: {formatDate(order?.date_created)}</p>
       <p>Client_name: {order?.client_name}</p>
       <p>Quotation ID: {order?.quotation_index}</p>
-      <p>view full quotation</p>
       {order?.items.length > 0 && (
         <>
           <h3>Ordered items</h3>

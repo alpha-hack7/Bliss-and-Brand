@@ -111,6 +111,7 @@ table {
 table td {
   padding-inline: 5px;
 }
+textarea,
 input {
   background-color: var(--bg);
   color: var(--text);
@@ -133,6 +134,8 @@ button {
   color: #fff;
 }
 .buttons {
+  margin-top: 1rem;
+  width: min(300px, 100%);
   display: flex;
   justify-content: space-between;
 }

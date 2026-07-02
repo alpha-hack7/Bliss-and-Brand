@@ -1,11 +1,11 @@
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useCreateOrder } from "../../../api/procurement/orders";
 import { useSingleQuotation } from "../../../api/procurement/quotations";
 import "./css/createorder.css";
-import Loader from "../../../api/loader";
-import { useState } from "react";
-import { toast } from "react-toastify";
-import { useCreateOrder } from "../../../api/procurement/orders";
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 
 const CreateOrder = () => {
   const createOrder = useCreateOrder();
@@ -46,8 +46,9 @@ const CreateOrder = () => {
     e.preventDefault();
     setLoad(true);
     const phone = form_data.contact_phone.trim();
-    if (!phone) {
-      toast.error("Contact Phone is required");
+    const delivery_address = form_data.delivery_address.trim();
+    if (!phone || !delivery_address) {
+      toast.error("Contact Phone and Delivery Address are required");
       setLoad(false);
       return;
     }

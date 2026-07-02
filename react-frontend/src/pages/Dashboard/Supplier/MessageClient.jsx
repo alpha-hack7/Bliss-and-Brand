@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
-import "./css/message-client.css";
-import { useLocation, useParams } from "react-router";
-import { create_conversation } from "../../../api/message";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
+import { create_conversation } from "../../../api/message";
+import "./css/message-client.css";
 
 const MessageClient = () => {
+  const navigate = useNavigate();
   const { fileid } = useParams();
   const location = useLocation();
   const client_name = location.state?.client_name ?? "Guest";
@@ -27,13 +28,14 @@ const MessageClient = () => {
     setLoading(true);
     try {
       await create_conversation(payload);
+      navigate(-1);
       toast.success("Message Sent Successfully!");
     } catch (error) {
       console.log(error);
     } finally {
       setLoading(false);
+      setMessage("");
     }
-    setMessage("");
   };
   return (
     <div className="message-client">

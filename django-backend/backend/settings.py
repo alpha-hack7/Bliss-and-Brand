@@ -50,8 +50,8 @@ EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "alphaindeje@gmail.com"
-EMAIL_HOST_PASSWORD = "hmaw efic kmbd uixg".replace("", "")
+EMAIL_HOST_USER = "blissandbrand@gmail.com"
+EMAIL_HOST_PASSWORD = "vrqj pwbj uctt vezy".replace("", "")
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
@@ -64,7 +64,6 @@ INSTALLED_APPS = [
     "accounts.apps.AccountsConfig",
     "message.apps.MessagesConfig",
     "corsheaders",
-    "silk",
     "rest_framework",
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
@@ -85,7 +84,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
-    # "silk.middleware.SilkyMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "allauth.account.middleware.AccountMiddleware",

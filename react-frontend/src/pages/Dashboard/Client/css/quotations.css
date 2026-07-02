@@ -22,3 +22,12 @@ ul#payment-terms {
   list-style-type: square;
   padding-left: 20px;
 }
+.awarded-message {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.awarded-message button {
+  width: fit-content;
+}

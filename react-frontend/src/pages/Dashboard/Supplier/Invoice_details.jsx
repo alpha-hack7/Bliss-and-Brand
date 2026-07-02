@@ -17,11 +17,11 @@ const Invoice_Details = () => {
         <p>
           <strong>Status:</strong> {invoice?.status}
         </p>
-        <p>
+        <ul>
           <strong>Contact:</strong>
-        </p>
-        <p>Tel: {invoice?.contact_phone}</p>
-        <p>Name: {invoice?.contact_person}</p>
+          <li>Tel: {invoice?.contact_phone}</li>
+          <li>Name: {invoice?.contact_person}</li>
+        </ul>
         <p>
           <strong>Delivery Address: </strong>
           {invoice?.delivery_address}

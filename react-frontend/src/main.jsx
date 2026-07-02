@@ -61,9 +61,12 @@ import Verify_email, {
   Check_Email,
   Resend_Email_Verification,
 } from "./pages/basic/verify_email";
-import Client_Messages from "./pages/Dashboard/Client/Client_Messages";
+import My_Messages from "./pages/Dashboard/General/My_messages";
 import MessageClient from "./pages/Dashboard/Supplier/MessageClient";
-import Supplier_Messages from "./pages/Dashboard/Supplier/Supplier_Messages";
+
+// Messages
+import { ChatWindow } from "./pages/Dashboard/General/ChatWindow";
+import { ConversationsList } from "./pages/Dashboard/General/ConversationsList";
 
 const router = createBrowserRouter([
   {
@@ -198,7 +201,17 @@ const router = createBrowserRouter([
           },
           {
             path: "messages",
-            element: <Client_Messages />,
+            element: <My_Messages />,
+            children: [
+              {
+                index: true,
+                element: <ConversationsList />,
+              },
+              {
+                path: ":conversation_id",
+                element: <ChatWindow />,
+              },
+            ],
           },
           {
             path: "settings",
@@ -301,7 +314,17 @@ const router = createBrowserRouter([
           },
           {
             path: "messages",
-            element: <Supplier_Messages />,
+            element: <My_Messages />,
+            children: [
+              {
+                index: true,
+                element: <ConversationsList />,
+              },
+              {
+                path: ":conversation_id",
+                element: <ChatWindow />,
+              },
+            ],
           },
           {
             path: "notifications",

@@ -21,6 +21,7 @@ def create_order(request, id):
         raise ValidationError({"detail": "Only accepted quotations are allowed"})
     if Order.objects.filter(quotation=quotation).exists():
         raise ValidationError({"detail": "An order already exists for this quotation."})
+
     serializer = OrderSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     with transaction.atomic():
@@ -39,7 +40,8 @@ def create_order(request, id):
             )
             for item in quotation.items.all()
         ]
-
+        quotation.status = QuotationStatus.AWARDED
+        quotation.save(update_fields=["status"])
         OrderItem.objects.bulk_create(order_items)
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -112,12 +114,12 @@ def supplier_orders(request):
 @api_view(["PATCH"])
 @permission_classes([IsAuthenticated, IsSupplier])
 def approve_order(request, id):
-    order = get_object_or_404(
-        Order.objects.filter(created_by=request.user)
-        .select_related("quotation", "quotation__rfq", "quotation__supplier")
-        .prefetch_related("items"),
-        id=id,
-    )
+    order = get_object_or_404(Order, id=id)
+    if order.delivery_status == OrderStatus.APPROVED:
+        return Response(
+            {"error": "Order is already approved."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
     order.delivery_status = OrderStatus.APPROVED
     order.save(update_fields=["delivery_status"])
     serializer = OrderSerializer(order)

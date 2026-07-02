@@ -12,6 +12,7 @@ class QuotationStatus(models.TextChoices):
     ACCEPTED = "accepted", "Accepted"
     REJECTED = "rejected", "Rejected"
     EXPIRED = "expired", "Expired"
+    AWARDED = "awarded", "Awarded"
 
 
 class Quotation(models.Model):

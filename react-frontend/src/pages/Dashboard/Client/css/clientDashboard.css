@@ -2,6 +2,7 @@
   position: fixed;
   left: 70px;
   padding-top: 10px;
+  height: calc(100dvh - 50px);
 }
 @media (width > 700px) {
   .client-dashboard .main-content {

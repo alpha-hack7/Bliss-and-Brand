@@ -32,9 +32,6 @@ def submit_quotation(request, id):
         QuotationAttachment.objects.bulk_create(
             [QuotationAttachment(file=file, quotation=quotation) for file in files]
         )
-        quotation = Quotation.objects.get(id=id).prefetch_related(
-            "items", "attachments"
-        )
         return Response(
             QuotationSerializer(quotation).data, status=status.HTTP_201_CREATED
         )
@@ -117,6 +114,16 @@ def reject_quotation(request, id):
     quotation = get_object_or_404(
         Quotation.objects.prefetch_related("items", "attachments"), id=id
     )
+    if quotation.status == QuotationStatus.AWARDED:
+        return Response(
+            {"error": "Cannot reject an awarded quotation."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if quotation.status == QuotationStatus.REJECTED:
+        return Response(
+            {"error": "Quotation is already rejected."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
     quotation.status = QuotationStatus.REJECTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)
@@ -129,6 +136,11 @@ def accept_quotation(request, id):
     quotation = get_object_or_404(
         Quotation.objects.prefetch_related("items", "attachments"), id=id
     )
+    if quotation.status == QuotationStatus.AWARDED:
+        return Response(
+            {"error": "Quotation is already awarded."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
     quotation.status = QuotationStatus.ACCEPTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)

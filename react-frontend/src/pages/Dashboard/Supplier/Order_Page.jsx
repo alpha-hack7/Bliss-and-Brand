@@ -71,7 +71,7 @@ const Order_Page = () => {
       <p>Browse available orders</p>
       <SearchBar />
       <div>
-        <DataTable columns={order_columns} data={orders ?? []} />y
+        <DataTable columns={order_columns} data={orders ?? []} />
       </div>
     </div>
   );
