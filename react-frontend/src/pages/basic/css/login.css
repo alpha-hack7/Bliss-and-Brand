@@ -46,7 +46,9 @@
   margin-top: 10px;
   float: right;
 }
-
+.buttons {
+  width: 100%;
+}
 @media (width > 700px) {
   .login {
     max-width: 800px;

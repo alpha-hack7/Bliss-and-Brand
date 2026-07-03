@@ -42,14 +42,16 @@ const Order_Details = () => {
                     <th>Total Price</th>
                   </tr>
                 </thead>
-                {order.items.map((item) => (
-                  <tr key={item.id}>
-                    <td>{item.item_name}</td>
-                    <td>{item.quantity}</td>
-                    <td>{item.unit_price}</td>
-                    <td>{item.total_price}</td>
-                  </tr>
-                ))}
+                <tbody>
+                  {order.items.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.item_name}</td>
+                      <td>{item.quantity}</td>
+                      <td>{item.unit_price}</td>
+                      <td>{item.total_price}</td>
+                    </tr>
+                  ))}
+                </tbody>
               </table>
             </>
           )}

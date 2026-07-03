@@ -14,7 +14,7 @@ export const mark_all_notification_read = async () => {
   return response.data;
 };
 export const delete_notification = async (id) => {
-  const response = await API.patch(`notifications/${id}/delete`);
+  const response = await API.delete(`notifications/${id}/delete/`);
   return response.data;
 };
 

@@ -1,5 +1,7 @@
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from notifications.models import NotificationType
+from notifications.services import create_notification
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -31,6 +33,13 @@ def submit_quotation(request, id):
         files = request.FILES.getlist("files")
         QuotationAttachment.objects.bulk_create(
             [QuotationAttachment(file=file, quotation=quotation) for file in files]
+        )
+        create_notification(
+            recipient=rfq.client,
+            title="New Quotation Received",
+            message=f"A new quotation has been submitted for your RFQ '{rfq.title}'.",
+            notification_type=NotificationType.QUOTATION_SUBMITTED,
+            link="/dashboard/client/",
         )
         return Response(
             QuotationSerializer(quotation).data, status=status.HTTP_201_CREATED
@@ -127,6 +136,13 @@ def reject_quotation(request, id):
     quotation.status = QuotationStatus.REJECTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)
+    create_notification(
+        recipient=quotation.supplier,
+        title="Quotation Rejected",
+        message=f"Your quotation for RFQ '{quotation.rfq.title}' has been rejected.",
+        notification_type=NotificationType.QUOTATION_REJECTED,
+        link="/dashboard/supplier/",
+    )
     return Response(serializer.data)
 
 
@@ -144,4 +160,11 @@ def accept_quotation(request, id):
     quotation.status = QuotationStatus.ACCEPTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)
+    create_notification(
+        recipient=quotation.supplier,
+        title="Quotation Accepted",
+        message=f"Your quotation for RFQ '{quotation.rfq.title}' has been accepted.",
+        notification_type=NotificationType.QUOTATION_ACCEPTED,
+        link="/dashboard/supplier/",
+    )
     return Response(serializer.data)

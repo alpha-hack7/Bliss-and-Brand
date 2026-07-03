@@ -1,25 +1,87 @@
-/* notification_type: 
-message
-new_rfq
-rfq_updated
-rfq_cancelled
-quotation_received
-quotation_accepted
-quotation_rejected
-invoice
-system */
+.all-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: calc(100dvh - 200px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-top: 1rem;
+}
 .notification {
   position: relative;
   padding: 0px 5px 10px 20px;
   border: 2px solid var(--text);
+  border-radius: 10px;
+}
+.delete-icon {
+  position: absolute;
+  top: 10px;
+  right: 5%;
+  cursor: pointer;
+}
+.mark-all-read {
+  cursor: pointer;
+  width: fit-content;
+}
+.mark-all-read:hover {
+  text-decoration: underline;
+  color: rgb(0, 140, 255);
 }
 .notification-icon {
-  background: orange;
   position: absolute;
   top: 0;
   left: 0;
   width: 12px;
   height: 100%;
+}
+
+.notification:has(> .new_rfq) {
+  border-color: green;
+}
+.notification:has(> .message) {
+  border-color: yellow;
+}
+.notification:has(> .quotation_submitted) {
+  border-color: orange;
+}
+.notification:has(> .quotation_accepted) {
+  border-color: lightgreen;
+}
+.notification:has(> .quotation_rejected) {
+  border-color: lightcoral;
+}
+.notification:has(> .invoice) {
+  border-color: lightblue;
+}
+.notification:has(> .system) {
+  border-color: blue;
+}
+.notification:has(> .quotation_awarded) {
+  border-color: var(--text);
+}
+.new_rfq {
+  background-color: green;
+}
+.message {
+  background-color: yellow;
+}
+.quotation_submitted {
+  background-color: orange;
+}
+.quotation_accepted {
+  background-color: lightgreen;
+}
+.quotation_rejected {
+  background-color: lightcoral;
+}
+.quotation_awarded {
+  background-color: var(--text);
+}
+.invoice {
+  background-color: lightblue;
+}
+.system {
+  background-color: blue;
 }
 .notification-info {
   display: flex;

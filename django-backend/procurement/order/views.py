@@ -1,5 +1,7 @@
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from notifications.models import NotificationType
+from notifications.services import create_notification
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import ValidationError
@@ -43,6 +45,13 @@ def create_order(request, id):
         quotation.status = QuotationStatus.AWARDED
         quotation.save(update_fields=["status"])
         OrderItem.objects.bulk_create(order_items)
+        create_notification(
+            recipient=quotation.supplier,
+            title="Order Created",
+            message=f"An order has been created for your quotation on RFQ '{quotation.rfq.title}'.",
+            notification_type=NotificationType.QUOTATION_AWARDED,
+            link="/dashboard/supplier/",
+        )
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -123,6 +132,13 @@ def approve_order(request, id):
     order.delivery_status = OrderStatus.APPROVED
     order.save(update_fields=["delivery_status"])
     serializer = OrderSerializer(order)
+    create_notification(
+        recipient=order.created_by,
+        title="Order Approved",
+        message=f"Your order for quotation '{order.quotation.index}' has been approved.",
+        notification_type=NotificationType.ORDER_APPROVED,
+        link="/dashboard/client/",
+    )
     return Response(serializer.data)
 
 
@@ -133,4 +149,11 @@ def decline_order(request, id):
     order.delivery_status = OrderStatus.DECLINED
     order.save(update_fields=["delivery_status"])
     serializer = OrderSerializer(order)
+    create_notification(
+        recipient=order.created_by,
+        title="Order Declined",
+        message=f"Your order for quotation '{order.quotation.index}' has been declined.",
+        notification_type=NotificationType.ORDER_DECLINED,
+        link="/dashboard/client/",
+    )
     return Response(serializer.data)

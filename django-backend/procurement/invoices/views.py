@@ -2,6 +2,8 @@ from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from notifications.models import NotificationType
+from notifications.services import create_notification
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import ValidationError
@@ -49,7 +51,13 @@ def create_invoice(request, id):
         ]
 
         InvoiceItem.objects.bulk_create(invoice_items)
-
+    create_notification(
+        recipient=order.created_by,
+        title="New Invoice Received",
+        message=f"A new invoice has been created for your order '{order.id}'.",
+        notification_type=NotificationType.INVOICE,
+        link="/dashboard/client/",
+    )
     return Response(InvoiceSerializer(invoice).data, status=status.HTTP_201_CREATED)
 
 

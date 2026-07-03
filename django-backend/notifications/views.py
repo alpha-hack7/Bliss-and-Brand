@@ -10,9 +10,8 @@ from .serializers import NotificationSerializer
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def notifications(request):
-    queryset = Notification.objects.filter(recipient=request.user)
-
-    count = queryset.filter(is_read=False).count()
+    queryset = Notification.objects.filter(recipient=request.user, is_read=False)
+    count = queryset.count()
     serializer = NotificationSerializer(queryset.order_by("-created_at"), many=True)
     return Response({"notifications": serializer.data, "notifications_count": count})
 

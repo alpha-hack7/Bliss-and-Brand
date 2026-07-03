@@ -57,3 +57,6 @@ h1 {
   border-radius: 10px;
   width: fit-content;
 }
+.buttons {
+  width: 100%;
+}
