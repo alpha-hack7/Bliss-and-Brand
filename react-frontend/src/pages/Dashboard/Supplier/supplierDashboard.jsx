@@ -1,15 +1,26 @@
+import { useEffect } from "react";
+import { Outlet } from "react-router-dom";
+import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useNotifications } from "../../../api/notifications";
 import { Sidebar } from "../../../components/Dashboard/Sidebar";
 import { D_Navbar } from "../../../components/general/Navbar";
-import { Outlet } from "react-router-dom";
 import "./css/supplierDashboard.css";
 
 const SupplierDashboard = () => {
-  const number_notifications = 12;
+  const { data, isLoading, error } = useNotifications();
+  useEffect(() => {
+    if (error) {
+      toast.error(error.message);
+    }
+  }, [error]);
+  if (isLoading) return <Loader />;
+  const count = data?.notifications_count ?? 0;
   const module = "supplier";
   return (
     <>
       <D_Navbar
-        number={number_notifications}
+        number={count}
         notification_link="/dashboard/supplier/notifications"
         profile_link="/dashboard/supplier/profile"
       />

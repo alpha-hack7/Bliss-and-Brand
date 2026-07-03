@@ -33,7 +33,6 @@ import Draft_details from "./pages/Dashboard/Client/draft_details";
 import Drafts from "./pages/Dashboard/Client/drafts";
 import Invoice_det from "./pages/Dashboard/Client/Invoice_det";
 import Invoice_list_page from "./pages/Dashboard/Client/Invoice_list_page";
-import Notifications from "./pages/Dashboard/Client/Notifications";
 import Order_Details from "./pages/Dashboard/Client/Order_Details";
 import Orders_list_page from "./pages/Dashboard/Client/orders_list_page";
 import Profile from "./pages/Dashboard/Client/Profile";
@@ -67,6 +66,7 @@ import MessageClient from "./pages/Dashboard/Supplier/MessageClient";
 // Messages
 import { ChatWindow } from "./pages/Dashboard/General/ChatWindow";
 import { ConversationsList } from "./pages/Dashboard/General/ConversationsList";
+import Notifications from "./pages/Dashboard/General/Notifications";
 
 const router = createBrowserRouter([
   {

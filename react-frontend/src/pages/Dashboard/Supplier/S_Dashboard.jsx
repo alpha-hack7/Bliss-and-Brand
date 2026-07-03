@@ -1,4 +1,5 @@
-import { FiArrowRight } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import Loader from "../../../api/loader";
 import { useSupplierOrders } from "../../../api/procurement/orders";
@@ -10,13 +11,57 @@ import { useAuth } from "../../../context/useAuth";
 
 const RFQs = ({ rfqs, count }) => {
   const navigate = useNavigate();
+  //cats short for categories
+  const cats = useRef(null);
+
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = () => {
+    const el = cats.current;
+
+    if (!el) return;
+
+    setCanScrollLeft(el.scrollLeft > 0);
+
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+
+    const el = cats.current;
+    if (!el) return;
+
+    el.addEventListener("scroll", updateScrollButtons);
+
+    window.addEventListener("resize", updateScrollButtons);
+
+    return () => {
+      el.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, []);
+
+  const nextCategory = () => {
+    cats.current.scrollBy({
+      left: cats.current.offsetWidth,
+      behavior: "smooth",
+    });
+  };
+  const prevCategory = () => {
+    cats.current.scrollBy({
+      left: -cats.current.offsetWidth,
+      behavior: "smooth",
+    });
+  };
   return (
     <div>
       {count > 0 && (
         <>
           <h3>RFQs</h3>
           <div className="RFQs-container">
-            <div className="rfqs-container">
+            <div className="rfqs-container" ref={cats}>
               <div className="rfqs">
                 {rfqs.map((rfq) => (
                   <div className="rfq" key={rfq.id}>
@@ -57,9 +102,16 @@ const RFQs = ({ rfqs, count }) => {
                 ))}
               </div>
             </div>
-            <button className="next">
-              <FiArrowRight size={25} />
-            </button>
+            {canScrollRight && (
+              <button className="rfq-button" id="next" onClick={nextCategory}>
+                <FiChevronRight size={25} color="white" />
+              </button>
+            )}
+            {canScrollLeft && (
+              <button className="rfq-button" id="prev" onClick={prevCategory}>
+                <FiChevronLeft size={25} color="white" />
+              </button>
+            )}
           </div>
         </>
       )}
@@ -101,63 +153,63 @@ const Recent_Orders = ({ orders, count }) => {
     </div>
   );
 };
-const Activity_Timeline = () => {
-  const recentActivities = [
-    {
-      id: 1,
-      type: "quotation",
-      message: "Quotation submitted for Office Furniture Supply",
-      time: "2 hours ago",
-    },
+// const Activity_Timeline = () => {
+//   const recentActivities = [
+//     {
+//       id: 1,
+//       type: "quotation",
+//       message: "Quotation submitted for Office Furniture Supply",
+//       time: "2 hours ago",
+//     },
 
-    {
-      id: 2,
-      type: "message",
-      message: "Buyer requested clarification on pricing",
-      time: "5 hours ago",
-    },
+//     {
+//       id: 2,
+//       type: "message",
+//       message: "Buyer requested clarification on pricing",
+//       time: "5 hours ago",
+//     },
 
-    {
-      id: 3,
-      type: "rfq-item",
-      message: "New RFQ posted in IT Equipment category",
-      time: "Yesterday",
-    },
+//     {
+//       id: 3,
+//       type: "rfq-item",
+//       message: "New RFQ posted in IT Equipment category",
+//       time: "Yesterday",
+//     },
 
-    {
-      id: 4,
-      type: "award",
-      message: "Quotation shortlisted for Cleaning Services Contract",
-      time: "Yesterday",
-    },
+//     {
+//       id: 4,
+//       type: "award",
+//       message: "Quotation shortlisted for Cleaning Services Contract",
+//       time: "Yesterday",
+//     },
 
-    {
-      id: 5,
-      type: "upload",
-      message: "Business license uploaded successfully",
-      time: "2 days ago",
-    },
-  ];
-  return (
-    <div className="activity-timeline">
-      <h3>Activity Timeline</h3>
-      <div className="activities-container">
-        <div className="activities">
-          {recentActivities.map((activity) => (
-            <div className="activity-item" key={activity.id}>
-              <div className={`activity-icon ${activity.type}`}></div>
+//     {
+//       id: 5,
+//       type: "upload",
+//       message: "Business license uploaded successfully",
+//       time: "2 days ago",
+//     },
+//   ];
+//   return (
+//     <div className="activity-timeline">
+//       <h3>Activity Timeline</h3>
+//       <div className="activities-container">
+//         <div className="activities">
+//           {recentActivities.map((activity) => (
+//             <div className="activity-item" key={activity.id}>
+//               <div className={`activity-icon ${activity.type}`}></div>
 
-              <div className="activity-content">
-                <p>{activity.message}</p>
-                <span>{activity.time}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+//               <div className="activity-content">
+//                 <p>{activity.message}</p>
+//                 <span>{activity.time}</span>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
 const Overview = ({
   open_RFQs,
   submitted_quotations,
@@ -204,7 +256,7 @@ const S_Dashboard = () => {
       <RFQs rfqs={rfqs} count={rfqs_count} />
       {/* <Recent_Quotations quotations={quotes} count={quotes.length} /> */}
       <Recent_Orders orders={supplier_orders} count={supplier_orders} />
-      <Activity_Timeline />
+      {/* <Activity_Timeline /> */}
     </div>
   );
 };

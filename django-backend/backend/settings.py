@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     "procurement.apps.ProcurementConfig",
     "accounts.apps.AccountsConfig",
     "message.apps.MessagesConfig",
+    "notifications.apps.NotificationsConfig",
     "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt",

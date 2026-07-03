@@ -21,12 +21,9 @@
 .messages-sidebar ul li:hover {
   opacity: 0.7;
 }
-.message-content-area {
-  background-color: var(--bg);
-  width: 100%;
-}
 .messages-content {
-  height: 100dvh;
+  height: calc(100dvh - 100px);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -39,6 +36,7 @@
   overflow-y: auto;
   scrollbar-width: none;
   padding-top: 1rem;
+  margin-bottom: 3rem;
 }
 .chat {
   display: flex;
@@ -143,11 +141,7 @@ div.bubble span {
 .send-message svg {
   transform: rotate(45deg);
 }
-@media (width > 700px) {
-  .conv-messages {
-    margin-bottom: 3rem;
-  }
-}
+
 @media (width > 768px) {
   .messages-layout {
     /* background-color: rebeccapurple; */

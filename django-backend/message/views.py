@@ -25,6 +25,7 @@ def create_conversation(request):
     serializer.is_valid(raise_exception=True)
     with transaction.atomic():
         message = serializer.save()
+
         return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
 
 

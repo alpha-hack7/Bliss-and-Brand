@@ -1,0 +1,31 @@
+from django.conf import settings
+from django.db import models
+
+
+class NotificationType(models.TextChoices):
+    MESSAGE = "message"
+    NEW_RFQ = "new_rfq"
+    RFQ_UPDATED = "rfq_updated"
+    RFQ_CANCELLED = "rfq_cancelled"
+    QUOTATION_RECEIVED = "quotation_received"
+    QUOTATION_ACCEPTED = "quotation_accepted"
+    QUOTATION_REJECTED = "quotation_rejected"
+    INVOICE = "invoice"
+    SYSTEM = "system"
+
+
+class Notification(models.Model):
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    title = models.CharField(max_length=100)
+    message = models.TextField()
+    notification_type = models.CharField(
+        max_length=50,
+        choices=NotificationType.choices,
+        default=NotificationType.MESSAGE,
+    )
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    link = models.CharField(max_length=255, blank=True)
+
+    def __str__(self):
+        return self.title

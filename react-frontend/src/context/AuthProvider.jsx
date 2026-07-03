@@ -58,6 +58,7 @@ export const AuthProvider = ({ children }) => {
       return response;
     } catch (error) {
       const message =
+        error.response?.data?.non_field_errors ||
         error.response?.data?.username ||
         error.response?.data?.email ||
         error.response?.data?.error;

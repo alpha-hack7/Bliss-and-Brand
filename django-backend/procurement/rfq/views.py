@@ -1,5 +1,8 @@
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from notifications.models import NotificationType
+from notifications.services import create_notification
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -10,6 +13,9 @@ from procurement.permissions import IsClient, IsSupplier
 
 from .models import RFQ, RFQAttachment, RFQItem
 from .serializers import RFQSerializer
+
+User = get_user_model()
+suppliers = User.objects.filter(role="supplier")
 
 
 @api_view(["POST"])
@@ -36,6 +42,14 @@ def create_rfq(request):
             .prefetch_related("items", "attachments")
             .get(id=rfq.id)
         )
+        for supplier in suppliers:
+            create_notification(
+                recipient=supplier,
+                title="New RFQ received",
+                message=f"A new RFQ '{rfq.title}' has been posted.",
+                notification_type=NotificationType.NEW_RFQ,
+                link="/dashboard/supplier/",
+            )
         return Response(
             RFQSerializer(rfq, context={"request": request}).data,
             status=status.HTTP_201_CREATED,

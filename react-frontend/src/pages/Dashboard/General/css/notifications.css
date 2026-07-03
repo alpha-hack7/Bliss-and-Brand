@@ -1,0 +1,28 @@
+/* notification_type: 
+message
+new_rfq
+rfq_updated
+rfq_cancelled
+quotation_received
+quotation_accepted
+quotation_rejected
+invoice
+system */
+.notification {
+  position: relative;
+  padding: 0px 5px 10px 20px;
+  border: 2px solid var(--text);
+}
+.notification-icon {
+  background: orange;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 100%;
+}
+.notification-info {
+  display: flex;
+  justify-content: space-between;
+  width: 95%;
+}

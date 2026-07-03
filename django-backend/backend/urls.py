@@ -52,6 +52,7 @@ urlpatterns = [
     path("api/auth/", include("dj_rest_auth.urls")),
     path("api/auth/registration/", include("dj_rest_auth.registration.urls")),
     path("procurement/", include("procurement.urls")),
+    path("notifications/", include("notifications.urls")),
     # JWT Authentication urls -> authenticates users same as login
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

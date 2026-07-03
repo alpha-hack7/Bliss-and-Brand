@@ -96,11 +96,16 @@ nav a:link {
   width: 100%;
   background-color: var(--bg);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
   padding-right: 10px;
   z-index: 999;
+}
+.user-clicks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .profile,
 .notifications {
@@ -131,7 +136,7 @@ nav a:link {
   font-weight: 600;
   border-radius: 50%;
   background-color: red;
-  color: var(--text);
+  color: aliceblue;
 }
 
 @media (width > 700px) {
@@ -166,6 +171,10 @@ nav a:link {
   }
   li.login-nav a {
     color: var(--bg);
+  }
+  .user-clicks {
+    gap: 2rem;
+    padding-right: 2rem;
   }
 }
 

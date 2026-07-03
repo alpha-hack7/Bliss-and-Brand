@@ -28,6 +28,7 @@
   width: 95%;
   overflow-x: auto;
   scrollbar-width: none;
+  margin: 0 auto;
 }
 .rfqs {
   display: flex;
@@ -83,15 +84,29 @@
   border: none;
   padding: 3px 8px;
 }
-.RFQs-container .next {
+.RFQs-container .rfq-button {
   position: absolute;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  background-color: transparent;
   border-radius: 50%;
   padding: 0;
   padding-inline: 2px;
+  /* bottom: -5%; */
+  height: 40px;
+  width: 40px;
+  display: none;
+}
+.rfq-button#prev {
+  left: 0;
+}
+.rfq-button#next {
+  right: 0;
+}
+@media (width > 768px) {
+  .RFQs-container .rfq-button {
+    display: block;
+  }
 }
 /***** RECENT QUOTATIONS *****/
 

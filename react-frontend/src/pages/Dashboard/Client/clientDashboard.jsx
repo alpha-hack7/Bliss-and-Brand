@@ -1,15 +1,26 @@
-import "./css/clientDashboard.css";
+import { useEffect } from "react";
+import { Outlet } from "react-router";
+import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
+import { useNotifications } from "../../../api/notifications";
 import { Sidebar } from "../../../components/Dashboard/Sidebar";
 import { D_Navbar } from "../../../components/general/Navbar";
-import { Outlet } from "react-router";
+import "./css/clientDashboard.css";
 
 const ClientDashboard = () => {
-  const number_notifications = 12;
+  const { data, isLoading, error } = useNotifications();
+  useEffect(() => {
+    if (error) {
+      toast.error(error.message);
+    }
+  }, [error]);
+  if (isLoading) return <Loader />;
+  const count = data?.notifications_count ?? 0;
   const module = "client";
   return (
     <>
       <D_Navbar
-        number={number_notifications}
+        number={count}
         notification_link="/dashboard/client/notifications"
         profile_link="/dashboard/client/profile"
       />

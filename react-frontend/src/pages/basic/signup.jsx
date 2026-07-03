@@ -1,10 +1,10 @@
-import "./css/signup.css";
-import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useAuth } from "../../context/useAuth";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import Loader from "../../api/loader";
 import { validateFormData } from "../../components/general/validate_form";
-import { toast } from "react-toastify";
+import { useAuth } from "../../context/useAuth";
+import "./css/signup.css";
 
 const Signup = () => {
   const { signup } = useAuth();
@@ -57,7 +57,7 @@ const Signup = () => {
       navigate("/check-email", { state: { email: form_info.email } });
     } catch (error) {
       const err = error.message;
-      toast.error(err);
+      toast.error(err || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }

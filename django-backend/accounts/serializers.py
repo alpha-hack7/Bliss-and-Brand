@@ -14,6 +14,13 @@ class UserSerializer(serializers.ModelSerializer):
 class CustomRegisterSerializer(RegisterSerializer):
     role = serializers.CharField(required=True)
 
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                "An account with this email already exists."
+            )
+        return value
+
     def get_cleaned_data(self):
         data = super().get_cleaned_data()
         data["role"] = self.validated_data.get("role", "")
