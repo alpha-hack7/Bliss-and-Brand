@@ -27,7 +27,7 @@ html {
   }
 }
 html[data-theme="light"] {
-  --bg: #fff;
+  --bg: #ffffffe8;
   --slide-box: #00f;
   --text: #111;
   --text-h: #08060d;
@@ -43,7 +43,7 @@ html[data-theme="dark"] {
   --bg: midnightblue;
   --slide-box: cyan;
   --text: #9ca3af;
-  --text-h: #f3f4f6;
+  --text-h: #f3f4f6d2;
   --nav-h: white;
   --card-bg: #1e293b;
   --border: #2e303a;
