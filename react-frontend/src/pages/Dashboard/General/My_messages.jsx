@@ -12,9 +12,7 @@ const My_Messages = () => {
   return (
     <div className="messages">
       {conversations?.length > 0 ? (
-        <section>
-          <Messages conversations={conversations} />
-        </section>
+        <Messages conversations={conversations} />
       ) : (
         <p>No Messages sent to you</p>
       )}

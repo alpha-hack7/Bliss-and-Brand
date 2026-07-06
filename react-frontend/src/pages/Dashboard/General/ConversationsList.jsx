@@ -7,16 +7,19 @@ export const ConversationsList = ({ conversations }) => {
   };
   return (
     <div className="messages-sidebar">
-      <ul>
-        {conversations.map((conversation) => (
-          <li
-            key={conversation.id}
-            onClick={() => setConversation(conversation.id)}
-          >
-            {conversation.client}
-          </li>
-        ))}
-      </ul>
+      <div>
+        <h4>My messages</h4>
+        <ul>
+          {conversations.map((conversation) => (
+            <li
+              key={conversation.id}
+              onClick={() => setConversation(conversation.id)}
+            >
+              {conversation.client}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };

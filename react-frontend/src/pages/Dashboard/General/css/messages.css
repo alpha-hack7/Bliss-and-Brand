@@ -1,28 +1,31 @@
 .messages {
-  height: calc(100dvh - 60px);
+  height: 100%;
 }
 .messages-layout {
-  height: 100dvh;
+  height: 100%;
   width: 100%;
   overflow: hidden;
 }
-
 .messages-sidebar {
-  height: 100dvh;
-  /* background-color: var(--bg); */
+  height: 100%;
+}
+.messages-sidebar div {
+  height: 100%;
+  border-radius: 5px;
 }
 .messages-sidebar ul {
   list-style-type: none;
 }
 .messages-sidebar ul li {
-  background-color: var(--accent-bg);
+  border-bottom: 2px solid var(--accent-bg);
+  padding: 20px;
   cursor: pointer;
 }
 .messages-sidebar ul li:hover {
   opacity: 0.7;
 }
 .messages-content {
-  height: calc(100dvh - 100px);
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -90,7 +93,7 @@ div.bubble span {
 .messages-content .type-message {
   width: 100%;
   position: absolute;
-  bottom: 10px;
+  bottom: 2%;
 }
 .messages-content .type-message div {
   display: flex;

@@ -1,17 +1,20 @@
-.supplier-dashboard {
-  display: flex;
-  gap: 10px;
-}
-.supplier-dashboard div {
-  padding-top: 10px;
-}
 .main-content {
   position: fixed;
   left: 70px;
   overflow-y: auto;
-  height: calc(100vh - 60px);
+  height: calc(100vh - 50px);
+  margin-top: 10px;
   width: 80%;
   scrollbar-width: none;
+}
+@media (width > 700px) {
+  .supplier-dashboard .main-content {
+    position: static;
+  }
+  .supplier-dashboard {
+    display: flex;
+    flex-direction: row;
+  }
 }
 @media (width > 600px) {
   .main-content {
@@ -181,7 +184,4 @@
 
 .activity-icon.upload {
   background: gray;
-}
-button {
-  border: none;
 }

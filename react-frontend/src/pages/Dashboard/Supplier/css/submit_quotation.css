@@ -1,3 +1,7 @@
+.submit-quotation {
+  height: 100dvh;
+}
+
 .submit-quotation p#open span {
   background-color: rgb(2, 255, 2);
   padding: 2px 5px;
