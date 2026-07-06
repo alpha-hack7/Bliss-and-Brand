@@ -1,4 +1,4 @@
-import { FiSearch } from "react-icons/fi";
+// import { FiSearch } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
@@ -6,35 +6,35 @@ import { useSupplierOrders } from "../../../api/procurement/orders";
 import DataTable from "../../../components/Dashboard/DataTable";
 import { formatDate } from "../../../components/general/format";
 
-const SearchBar = () => {
-  return (
-    <div className="search-and-filter">
-      <form action="">
-        <div className="searchbar">
-          <input type="search" placeholder="Search RFQs" />
-          <FiSearch size={25} />
-        </div>
-      </form>
-      <div className="filters">
-        <span>Filters</span>
-        <select>
-          <option value="">Category</option>
-          <option value="">1</option>
-          <option value="">2</option>
-          <option value="">3</option>
-          <option value="">4</option>
-          <option value="">5</option>
-        </select>
-        <select name="" id="">
-          <option value="">Status</option>
-          <option value="">Open</option>
-          <option value="">Closing Soon</option>
-          <option value="">Closed</option>
-        </select>
-      </div>
-    </div>
-  );
-};
+// const SearchBar = () => {
+//   return (
+//     <div className="search-and-filter">
+//       <form action="">
+//         <div className="searchbar">
+//           <input type="search" placeholder="Search RFQs" />
+//           <FiSearch size={25} />
+//         </div>
+//       </form>
+//       <div className="filters">
+//         <span>Filters</span>
+//         <select>
+//           <option value="">Category</option>
+//           <option value="">1</option>
+//           <option value="">2</option>
+//           <option value="">3</option>
+//           <option value="">4</option>
+//           <option value="">5</option>
+//         </select>
+//         <select name="" id="">
+//           <option value="">Status</option>
+//           <option value="">Open</option>
+//           <option value="">Closing Soon</option>
+//           <option value="">Closed</option>
+//         </select>
+//       </div>
+//     </div>
+//   );
+// };
 
 const Order_Page = () => {
   const { data: orders, isLoading, error } = useSupplierOrders();
@@ -69,7 +69,7 @@ const Order_Page = () => {
     <div>
       <h2>Orders</h2>
       <p>Browse available orders</p>
-      <SearchBar />
+      {/* <SearchBar /> */}
       <div>
         <DataTable columns={order_columns} data={orders ?? []} />
       </div>

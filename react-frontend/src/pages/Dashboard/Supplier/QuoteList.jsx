@@ -1,39 +1,39 @@
-import { FiSearch } from "react-icons/fi";
+// import { FiSearch } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
 import { useSupplierQuotations } from "../../../api/procurement/quotations";
 import DataTable from "../../../components/Dashboard/DataTable";
 
-const SearchBar = () => {
-  return (
-    <div className="search-and-filter">
-      <form action="">
-        <div className="searchbar">
-          <input type="search" placeholder="Search RFQs" />
-          <FiSearch size={25} />
-        </div>
-      </form>
-      <div className="filters">
-        <span>Filters</span>
-        <select>
-          <option value="">Category</option>
-          <option value="">1</option>
-          <option value="">2</option>
-          <option value="">3</option>
-          <option value="">4</option>
-          <option value="">5</option>
-        </select>
-        <select name="" id="">
-          <option value="">Status</option>
-          <option value="">Open</option>
-          <option value="">Closing Soon</option>
-          <option value="">Closed</option>
-        </select>
-      </div>
-    </div>
-  );
-};
+// const SearchBar = () => {
+//   return (
+//     <div className="search-and-filter">
+//       <form action="">
+//         <div className="searchbar">
+//           <input type="search" placeholder="Search RFQs" />
+//           <FiSearch size={25} />
+//         </div>
+//       </form>
+//       <div className="filters">
+//         <span>Filters</span>
+//         <select>
+//           <option value="">Category</option>
+//           <option value="">1</option>
+//           <option value="">2</option>
+//           <option value="">3</option>
+//           <option value="">4</option>
+//           <option value="">5</option>
+//         </select>
+//         <select name="" id="">
+//           <option value="">Status</option>
+//           <option value="">Open</option>
+//           <option value="">Closing Soon</option>
+//           <option value="">Closed</option>
+//         </select>
+//       </div>
+//     </div>
+//   );
+// };
 
 const Quote_List = () => {
   // const { quotations } = useOutletContext();
@@ -83,7 +83,7 @@ const Quote_List = () => {
     <div className="Quote-List-page">
       <h2>My Quotations</h2>
       <p>Track and manage all submitted quotations.</p>
-      <SearchBar />
+      {/* <SearchBar /> */}
       <DataTable columns={quote_columns} data={quotations?.results ?? []} />
     </div>
   );

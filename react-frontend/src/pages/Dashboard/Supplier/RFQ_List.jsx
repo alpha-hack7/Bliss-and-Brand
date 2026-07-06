@@ -1,4 +1,4 @@
-import { FiSearch } from "react-icons/fi";
+// import { FiSearch } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
@@ -7,35 +7,35 @@ import DataTable from "../../../components/Dashboard/DataTable";
 import { formatDate } from "../../../components/general/format";
 import "./css/rfq_list.css";
 
-const SearchBar = () => {
-  return (
-    <div className="search-and-filter">
-      <form action="">
-        <div className="searchbar">
-          <input type="search" placeholder="Search RFQs" />
-          <FiSearch size={25} />
-        </div>
-      </form>
-      <div className="filters">
-        <span>Filters</span>
-        <select>
-          <option value="">Category</option>
-          <option value="">1</option>
-          <option value="">2</option>
-          <option value="">3</option>
-          <option value="">4</option>
-          <option value="">5</option>
-        </select>
-        <select name="" id="">
-          <option value="">Status</option>
-          <option value="">Open</option>
-          <option value="">Closing Soon</option>
-          <option value="">Closed</option>
-        </select>
-      </div>
-    </div>
-  );
-};
+// const SearchBar = () => {
+//   return (
+//     <div className="search-and-filter">
+//       <form action="">
+//         <div className="searchbar">
+//           <input type="search" placeholder="Search RFQs" />
+//           <FiSearch size={25} />
+//         </div>
+//       </form>
+//       <div className="filters">
+//         <span>Filters</span>
+//         <select>
+//           <option value="">Category</option>
+//           <option value="">1</option>
+//           <option value="">2</option>
+//           <option value="">3</option>
+//           <option value="">4</option>
+//           <option value="">5</option>
+//         </select>
+//         <select name="" id="">
+//           <option value="">Status</option>
+//           <option value="">Open</option>
+//           <option value="">Closing Soon</option>
+//           <option value="">Closed</option>
+//         </select>
+//       </div>
+//     </div>
+//   );
+// };
 
 const RFQ_List = () => {
   const { data: rfqs, isLoading, error } = useRfqs();
@@ -84,7 +84,7 @@ const RFQ_List = () => {
     <div className="RFQ-page">
       <h2>RFQs</h2>
       <p>Browse available procurement opportunities</p>
-      <SearchBar />
+      {/* <SearchBar /> */}
       <div className="rfqs-list">
         <DataTable columns={rfqcolumns} data={rfqs?.results ?? []} />
       </div>

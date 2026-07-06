@@ -21,19 +21,6 @@ const Orders_list_page = () => {
           View orders status, review details, and stay updated from request to
           completion.
         </p>
-        <select>
-          {/* use status.map -- fetch from backend */}
-          <option>Pending</option>
-          <option>Processing</option>
-          <option>Completed</option>
-          <option>Cancelled</option>
-        </select>
-        <select>
-          <option>This week</option>
-          <option>This month</option>
-          <option>Custom</option>
-        </select>
-        <input type="search" placeholder="Order ID / product / vendor name" />
       </div>
       <Orders_List orders={orders} />
     </div>

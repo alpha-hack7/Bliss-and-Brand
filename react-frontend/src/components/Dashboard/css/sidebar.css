@@ -11,7 +11,7 @@
   flex-direction: column;
   justify-content: space-between;
   background-color: var(--bg);
-  z-index: 999;
+  z-index: 10000;
 }
 
 .menu {

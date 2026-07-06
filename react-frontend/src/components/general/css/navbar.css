@@ -2,7 +2,6 @@ nav {
   height: 50px;
   width: 100vw;
   background-color: var(--bg);
-  /* background-color: transparent; */
   position: fixed;
   top: 0;
   right: 0;
@@ -100,7 +99,7 @@ nav a:link {
   align-items: center;
   gap: 10px;
   padding-right: 10px;
-  z-index: 999;
+  z-index: 10000;
 }
 .user-clicks {
   display: flex;

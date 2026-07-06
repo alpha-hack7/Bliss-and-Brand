@@ -17,7 +17,7 @@ import C_Dashboard from "./pages/Dashboard/Client/C_Dashboard";
 import Invoices from "./pages/Dashboard/Client/Invoices";
 import Orders from "./pages/Dashboard/Client/Orders";
 import Quotations from "./pages/Dashboard/Client/Quotations";
-import Settings from "./pages/Dashboard/Client/Settings";
+import Settings from "./pages/Dashboard/General/Settings";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router";

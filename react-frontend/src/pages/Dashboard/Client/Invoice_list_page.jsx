@@ -12,6 +12,7 @@ const Invoice_list_page = () => {
   if (!invoices || invoices.length === 0) {
     return <p>You have not received any invoices.</p>;
   }
+  // const handleFilter = async () => {};
   return (
     <div>
       <div>
@@ -21,19 +22,15 @@ const Invoice_list_page = () => {
           View Invoices status, review details, and stay updated from request to
           completion.
         </p>
-        <select>
-          {/* use status.map -- fetch from backend */}
-          <option>Pending</option>
-          <option>Processing</option>
-          <option>Completed</option>
-          <option>Cancelled</option>
-        </select>
-        <select>
-          <option>This week</option>
-          <option>This month</option>
-          <option>Custom</option>
-        </select>
-        <input type="search" placeholder="Invoice ID / product / vendor name" />
+        {/* <div className="filter-search">
+          <input
+            type="search"
+            placeholder="Invoice ID / product / vendor name"
+          />
+          <button onClick={handleFilter}>
+            <FiSearch />
+          </button>
+        </div> */}
       </div>
       <Invoices_List invoices={invoices} />
     </div>

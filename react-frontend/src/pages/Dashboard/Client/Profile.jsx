@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiLogOut } from "react-icons/fi";
 import { useNavigate } from "react-router";
 import { fetchUser } from "../../../api/auth/login";
+import Loader from "../../../api/loader";
 import { useAuth } from "../../../context/useAuth";
 import "./css/profile.css";
 
@@ -9,7 +10,9 @@ const Profile = () => {
   const { logout } = useAuth();
   const navigate = useNavigate();
   const [userInfo, setUserInfo] = useState({});
+  const [loading, setLoading] = useState(false);
   const handleLogout = async () => {
+    setLoading(true);
     await logout();
     navigate("/", { replace: true });
   };
@@ -83,6 +86,7 @@ const Profile = () => {
         <FiLogOut size={20} />
         <span onClick={handleLogout}>Logout</span>
       </div>
+      {loading && <Loader />}
     </div>
   );
 };
