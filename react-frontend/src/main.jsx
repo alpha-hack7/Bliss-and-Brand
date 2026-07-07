@@ -64,6 +64,7 @@ import My_Messages from "./pages/Dashboard/General/My_messages";
 import MessageClient from "./pages/Dashboard/Supplier/MessageClient";
 
 // Messages
+import Blogs from "./pages/basic/blogs";
 import { ChatWindow } from "./pages/Dashboard/General/ChatWindow";
 import { ConversationsList } from "./pages/Dashboard/General/ConversationsList";
 import Notifications from "./pages/Dashboard/General/Notifications";
@@ -85,6 +86,10 @@ const router = createBrowserRouter([
   {
     path: "/industries",
     element: <Industries />,
+  },
+  {
+    path: "/blogs",
+    element: <Blogs />,
   },
   {
     path: "/contact",
