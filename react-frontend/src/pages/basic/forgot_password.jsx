@@ -9,6 +9,10 @@ export const ForgotPassword = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!email.trim()) {
+      toast.error("Please enter email:");
+      return;
+    }
     try {
       const message = await forgotPassword(email);
       toast.success(message.message);

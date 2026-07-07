@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /signup/
+Disallow: /forgot-password/
+Disallow: /check-email/
+Disallow: /verify-email/
+Disallow: /reset-password/
+
+Sitemap: https://bliss-and-brand.vercel.app/sitemap.xml
