@@ -1,18 +1,20 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useNavigate } from "react-router";
-import Logo from "../../assets/general/bliss.png";
-import BankImage from "../../assets/industries/bank.jpg";
-import ConstructionImage from "../../assets/industries/construction.jpg";
-import EducationImage from "../../assets/industries/education.jpg";
-import HealthCareImage from "../../assets/industries/health.jpg";
-import EnterprisesImage from "../../assets/industries/manufacturing.jpg";
-import RetailImage from "../../assets/industries/retail.jpg";
 import Navbar from "../../components/general/Navbar";
 import Categories from "../../components/home/categories";
 import HowItWorks from "../../components/home/HowitWorks";
-import { Home_vid } from "../../constants/media";
-import proc from "./../../assets/home/herosection/proc.jpg";
+import {
+  BankImage,
+  ConstructionImage,
+  EducationImage,
+  EnterprisesImage,
+  HealthCareImage,
+  Home_vid,
+  Logo,
+  RetailImage,
+  proc,
+} from "../../constants/media";
 import "./css/home.css";
 
 const Slideshow = () => {

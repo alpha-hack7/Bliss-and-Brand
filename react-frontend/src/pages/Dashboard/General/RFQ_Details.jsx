@@ -1,4 +1,3 @@
-// import { useOutletContext } from "react-router-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";

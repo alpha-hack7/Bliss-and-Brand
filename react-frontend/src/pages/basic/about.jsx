@@ -1,7 +1,9 @@
-import CoreValuesImage from "../../assets/about/core_values.jpg";
-import MissionImage from "../../assets/about/mission.jpg";
-import VisionImage from "../../assets/about/vision.jpg";
 import Navbar from "../../components/general/Navbar";
+import {
+  CoreValuesImage,
+  MissionImage,
+  VisionImage,
+} from "../../constants/media";
 import "./css/about.css";
 
 const About = () => {

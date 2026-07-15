@@ -1,7 +1,4 @@
-import Deliver from "../../assets/home/howItWorks/deliver.png";
-import File from "../../assets/home/howItWorks/file.png";
-import Right from "../../assets/home/howItWorks/right.png";
-import Search from "../../assets/home/howItWorks/search.png";
+import { Deliver, File, Right, Search } from "../../constants/media";
 import "./css/how.css";
 
 const HowItWorks = () => {

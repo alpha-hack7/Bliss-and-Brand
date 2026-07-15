@@ -1,7 +1,5 @@
 import { useParams } from "react-router";
 import { useSingleClientOrder } from "../../../api/procurement/orders";
-// import Loader from "../../../components/api/loader";
-// import { toast } from "react-toastify";
 import { formatDate } from "../../../components/general/format";
 
 const Order_Details = () => {

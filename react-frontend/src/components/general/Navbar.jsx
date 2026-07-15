@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiArrowLeftCircle, FiBell, FiMenu, FiUser, FiX } from "react-icons/fi";
 import { NavLink, useNavigate } from "react-router";
-import Logo from "../../assets/general/bliss.png";
+import Logo from "../../assets/logo/bliss.png";
 import "./css/navbar.css";
 import { Theme } from "./theme";
 

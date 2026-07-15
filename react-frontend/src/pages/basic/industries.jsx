@@ -1,16 +1,19 @@
-import AgricultureImage from "../../assets/industries/agri.jpg";
-import ConstructionImage from "../../assets/industries/construction.jpg";
-import RetailImage from "../../assets/industries/ecommerce.jpg";
-import EducationImage from "../../assets/industries/education.jpg";
-import EnergyImage from "../../assets/industries/energy.jpg";
-import GovernmentImage from "../../assets/industries/govt.jpg";
-import HealthCareImage from "../../assets/industries/health.jpg";
-import HospitalityImage from "../../assets/industries/hospitality.jpg";
-import ITImage from "../../assets/industries/it.jpg";
-import ManufacturingImage from "../../assets/industries/manufacturing.jpg";
-import NGOSImage from "../../assets/industries/ngos.jpg";
-import ProfessionalServicesImage from "../../assets/industries/prof_services.jpg";
-import TransportImage from "../../assets/industries/van.jpg";
+import {
+  AgricultureImage,
+  ConstructionImage,
+  EducationImage,
+  EnergyImage,
+  EnterprisesImage,
+  GovernmentImage,
+  HealthCareImage,
+  HospitalityImage,
+  ITImage,
+  NGOSImage,
+  ProfessionalServicesImage,
+  RetailImage,
+  TransportImage,
+} from "../../constants/media";
+
 import Navbar from "../../components/general/Navbar";
 import "./css/industries.css";
 const Sectors = () => {
@@ -20,7 +23,7 @@ const Sectors = () => {
       title: "Manufacturing",
       description:
         "Whether sourcing raw materials, components, or industrial equipment, Bliss & Brand helps manufacturers streamline procurement, collaborate with trusted suppliers, and maintain smooth production through efficient RFQ, ordering, and supplier management workflows.",
-      image: ManufacturingImage,
+      image: EnterprisesImage,
     },
     {
       id: 2,
