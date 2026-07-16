@@ -32,7 +32,7 @@ const Signup = () => {
   };
 
   // Send user signup form data to backend API
-  async function handleSubmit(e) {
+  const handleSubmit = async (e) => {
     const form_info = {
       username: formdata.username,
       email: formdata.email,
@@ -57,11 +57,11 @@ const Signup = () => {
       navigate("/check-email", { state: { email: form_info.email } });
     } catch (error) {
       const err = error.message;
-      toast.error(err || "Something went wrong. Please try again.");
+      toast.error(err);
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="signup">
