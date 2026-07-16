@@ -32,7 +32,9 @@ API.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    if (error.response.status === 401 && !originalRequest._retry) {
+    const token = localStorage.getItem("access");
+
+    if (error.response.status === 401 && token && !originalRequest._retry) {
       originalRequest._retry = true;
 
       const refresh = localStorage.getItem("refresh");

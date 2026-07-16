@@ -1,6 +1,9 @@
+from allauth.account.models import EmailAddress
 from dj_rest_auth.registration.serializers import RegisterSerializer
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
+from rest_framework.exceptions import AuthenticationFailed
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 User = get_user_model()
 
@@ -26,10 +29,6 @@ class CustomRegisterSerializer(RegisterSerializer):
         data["role"] = self.validated_data.get("role", "")
         return data
 
-    def custom_signup(self, request, user):
-        user.role = self.validated_data["role"]
-        user.save()
-
     def save(self, request):
         user = super().save(request)
         user.role = self.validated_data["role"]
@@ -47,3 +46,15 @@ class UpdateUserInfo_Serializer(serializers.ModelSerializer):
         if User.objects.filter(username=value).exclude(pk=self.instance.pk).exists():
             raise serializers.ValidationError("This username is already taken.")
         return value
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def validate(self, attrs):
+        data = super().validate(attrs)
+
+        verified = EmailAddress.objects.filter(user=self.user, verified=True).exists()
+
+        if not verified:
+            raise AuthenticationFailed("Please verify your email before logging in.")
+
+        return data

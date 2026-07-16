@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { resendVerificationEmail, verifyEmail } from "../../api/auth/signup";
 import { toast } from "react-toastify";
+import { resendVerificationEmail, verifyEmail } from "../../api/auth/signup";
 
 export const Check_Email = () => {
   const location = useLocation();
@@ -10,15 +10,22 @@ export const Check_Email = () => {
   return (
     <div>
       <h2>Check your email</h2>
-      <p>We have sent a verification email to: </p>
       {email && (
         <>
+          <p>We have sent a verification email to: </p>
           <strong>{email}</strong>
           <button
             onClick={() =>
               navigate("resend-verification", { state: { email } })
             }
           >
+            Resend Verification Email
+          </button>
+        </>
+      )}
+      {!email && (
+        <>
+          <button onClick={() => navigate("resend-verification")}>
             Resend Verification Email
           </button>
         </>
@@ -39,7 +46,7 @@ export const Resend_Email_Verification = () => {
       await resendVerificationEmail(userEmail);
       toast.success("Verification Email sent");
     } catch (error) {
-      console.log(error);
+      toast.error(error.response?.data?.message || "Something went wrong");
     }
   };
   return (

@@ -1,7 +1,6 @@
 import API from "../api";
-// import { useAuth } from "../../context/useAuth";
 
-// JWT only returns access and refresponseh tokens which i have stored in localStorage
+// JWT only returns access and refresh tokens which i have stored in localStorage
 export const loginUser = async (username, password) => {
   const response = await API.post("api/token/", {
     username,

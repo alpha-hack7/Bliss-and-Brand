@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { toast } from "react-toastify";
 import Loader from "../../api/loader";
 import { useAuth } from "../../context/useAuth";
 import "./css/login.css";
@@ -38,7 +39,8 @@ const Login = () => {
     try {
       await login(formdata.username, formdata.password);
     } catch (error) {
-      setErrors(error.response?.data || {});
+      toast.error(error.response?.data?.detail || "Login Failed");
+      navigate("/check-email");
     } finally {
       setLoading(false);
     }

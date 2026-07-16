@@ -16,6 +16,7 @@ Including another URLconf
 """
 
 from accounts.views import (
+    CustomTokenObtainPairView,
     request_password_reset,
     resend_verification_email,
     reset_password_confirm,
@@ -25,7 +26,6 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
     TokenRefreshView,
 )
 
@@ -54,7 +54,11 @@ urlpatterns = [
     path("procurement/", include("procurement.urls")),
     path("notifications/", include("notifications.urls")),
     # JWT Authentication urls -> authenticates users same as login
-    path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path(
+        "api/token/",
+        CustomTokenObtainPairView.as_view(),
+        name="token_obtain_pair",
+    ),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

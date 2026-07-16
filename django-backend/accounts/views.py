@@ -12,14 +12,23 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.views import TokenObtainPairView
 
-from .serializers import UpdateUserInfo_Serializer, UserSerializer
+from .serializers import (
+    CustomTokenObtainPairSerializer,
+    UpdateUserInfo_Serializer,
+    UserSerializer,
+)
 
 # from allauth.account.utils import send_email_confirmation
 from .services import deactivate_user
 
 User = get_user_model()
 frontend_url = os.getenv("FRONTEND_URL")
+
+
+class CustomTokenObtainPairView(TokenObtainPairView):
+    serializer_class = CustomTokenObtainPairSerializer
 
 
 @api_view(["GET"])
