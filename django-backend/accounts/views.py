@@ -1,3 +1,4 @@
+import logging
 import os
 
 from allauth.account.models import EmailAddress
@@ -26,6 +27,8 @@ from .services import deactivate_user
 User = get_user_model()
 frontend_url = os.getenv("FRONTEND_URL")
 
+logger = logging.getLogger(__name__)
+
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
@@ -52,6 +55,7 @@ def user_settings(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def resend_verification_email(request):
+    logger.info("Logging is working!")
     email = request.data.get("email")
     if not email:
         return Response(

@@ -1,3 +1,5 @@
+import logging
+
 from allauth.account.models import EmailAddress
 from dj_rest_auth.registration.serializers import RegisterSerializer
 from django.contrib.auth import get_user_model
@@ -5,6 +7,7 @@ from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+logger = logging.getLogger(__name__)
 User = get_user_model()
 
 
@@ -19,6 +22,7 @@ class CustomRegisterSerializer(RegisterSerializer):
 
     def validate_email(self, value):
         if User.objects.filter(email__iexact=value).exists():
+            logger.warning("Duplicate registration attempt for email '%s'.", value)
             raise serializers.ValidationError(
                 "An account with this email already exists."
             )
@@ -30,10 +34,27 @@ class CustomRegisterSerializer(RegisterSerializer):
         return data
 
     def save(self, request):
-        user = super().save(request)
-        user.role = self.validated_data["role"]
-        user.save()
-        return user
+        try:
+            user = super().save(request)
+
+            user.role = self.validated_data["role"]
+            user.save()
+
+            logger.info(
+                "User '%s' (%s) registered successfully as %s.",
+                user.username,
+                user.email,
+                user.role,
+            )
+
+            return user
+
+        except Exception:
+            logger.exception(
+                "Registration failed for email '%s'.",
+                self.validated_data.get("email"),
+            )
+            raise
 
 
 class UpdateUserInfo_Serializer(serializers.ModelSerializer):
@@ -44,6 +65,7 @@ class UpdateUserInfo_Serializer(serializers.ModelSerializer):
 
     def validate_username(self, value):
         if User.objects.filter(username=value).exclude(pk=self.instance.pk).exists():
+            logger.warning("Attempt to use existing Username by '%s'", value)
             raise serializers.ValidationError("This username is already taken.")
         return value
 
@@ -55,6 +77,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         verified = EmailAddress.objects.filter(user=self.user, verified=True).exists()
 
         if not verified:
+            logger.warning("Attempted Login by unverified email by '%s'", self.user)
             raise AuthenticationFailed("Please verify your email before logging in.")
 
         return data

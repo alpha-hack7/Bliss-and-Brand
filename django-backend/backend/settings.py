@@ -197,3 +197,38 @@ STATIC_URL = "static/"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    # formatters controls how the log looks
+    # time, level, backend file i.e., accounts.views: log message
+    "formatters": {
+        "standard": {
+            "format": "[{asctime}] {levelname} {name}: {message}",
+            "style": "{",
+        },
+    },
+    # handles where the logs are sent.
+    # 2 handlers made: console and file
+    # console -> prints logs into the terminal while Django is running
+    # file -> writes exactly the same logs into the file specified. even when the terminal is closed, the logs still remain in the file
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+        },
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": os.path.join(BASE_DIR, "logs", "app.log"),
+            "formatter": "standard",
+        },
+    },
+    # the default logger for the whole project
+    # default level set to INFO
+    "root": {
+        "handlers": ["console", "file"],
+        "level": "INFO",
+    },
+}
