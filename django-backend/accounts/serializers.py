@@ -20,41 +20,10 @@ class UserSerializer(serializers.ModelSerializer):
 class CustomRegisterSerializer(RegisterSerializer):
     role = serializers.CharField(required=True)
 
-    def validate_email(self, value):
-        if User.objects.filter(email__iexact=value).exists():
-            logger.warning("Duplicate registration attempt for email '%s'.", value)
-            raise serializers.ValidationError(
-                "An account with this email already exists."
-            )
-        return value
-
     def get_cleaned_data(self):
         data = super().get_cleaned_data()
         data["role"] = self.validated_data.get("role", "")
         return data
-
-    def save(self, request):
-        try:
-            user = super().save(request)
-
-            user.role = self.validated_data["role"]
-            user.save()
-
-            logger.info(
-                "User '%s' (%s) registered successfully as %s.",
-                user.username,
-                user.email,
-                user.role,
-            )
-
-            return user
-
-        except Exception:
-            logger.exception(
-                "Registration failed for email '%s'.",
-                self.validated_data.get("email"),
-            )
-            raise
 
 
 class UpdateUserInfo_Serializer(serializers.ModelSerializer):

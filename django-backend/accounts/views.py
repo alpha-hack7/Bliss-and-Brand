@@ -2,6 +2,7 @@ import logging
 import os
 
 from allauth.account.models import EmailAddress
+from dj_rest_auth.registration.views import RegisterView
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
@@ -10,6 +11,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -34,6 +36,67 @@ class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
 
 
+class CustomRegisterView(RegisterView):
+    def create(self, request, *args, **kwargs):
+        email = request.data.get("email")
+        username = request.data.get("username")
+        try:
+            logger.info(
+                "[AUTH] Registration attempt for email '%s'.",
+                email,
+            )
+        except ValidationError:
+            if User.objects.filter(email__iexact=email).exists():
+                logger.warning(
+                    "Duplicate (email) registration attempt for email '%s'.", email
+                )
+                raise ValidationError("An account with this email already exists.")
+            if User.objects.filter(username__iexact=username).exists():
+                logger.warning(
+                    "Duplicate (username) registration attempt for email '%s'.", email
+                )
+                raise ValidationError("An account with this email already exists.")
+
+            response = super().create(request, *args, **kwargs)
+
+            logger.info(
+                "[AUTH] Registration successful for email '%s'.",
+                email,
+            )
+
+            return response
+
+        except Exception:
+            logger.exception(
+                "[AUTH] Registration failed for email '%s'.",
+                request.data.get("email"),
+            )
+            raise
+
+    def save(self, request):
+        try:
+            user = super().save(request)
+
+            user.role = request.data.get("role")
+            user.save()
+
+            logger.info(
+                "User '%s' (%s) registered successfully as %s.",
+                user.username,
+                user.email,
+                user.role,
+            )
+
+            return user
+
+        except Exception:
+            logger.exception(
+                "Registration failed for email '%s'.",
+                self.validated_data.get("email"),
+            )
+            raise
+
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def me(request):
@@ -47,6 +110,7 @@ def user_settings(request):
     serializer = UpdateUserInfo_Serializer(
         request.user, data=request.data, partial=True
     )
+
     serializer.is_valid(raise_exception=True)
     serializer.save()
     return Response(serializer.data, status=status.HTTP_200_OK)
@@ -55,9 +119,9 @@ def user_settings(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def resend_verification_email(request):
-    logger.info("Logging is working!")
     email = request.data.get("email")
     if not email:
+        logger.warning("Wrong email '%s' entered for verification", email)
         return Response(
             {"error": "Email is required"}, status=status.HTTP_400_BAD_REQUEST
         )
@@ -69,11 +133,13 @@ def resend_verification_email(request):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         email_address.send_confirmation(request)
+        logger.info("Verification sent to email: '%s'", email)
         return Response(
             {"message": "Verification email sent successfully"},
             status=status.HTTP_200_OK,
         )
     except EmailAddress.DoesNotExist:
+        logger.warning("No account found for email: '%s'", email)
         return Response(
             {"error": "No account found with this email"},
             status=status.HTTP_404_NOT_FOUND,
@@ -87,8 +153,8 @@ def request_password_reset(request):
 
     try:
         user = User.objects.get(email=email)
-        print(user)
     except User.DoesNotExist:
+        logger.warning("User for email '%s' not found", email)
         return Response(
             {"message": "If an account exists, reset link has been sent."},
             status=status.HTTP_200_OK,
@@ -99,15 +165,13 @@ def request_password_reset(request):
 
     reset_link = f"{frontend_url}reset-password/{uid}/{token}"
 
-    print("ABOUT TO SEND EMAIL")
     send_mail(
         subject="Reset your password",
         message=f"Click here to reset your password: {reset_link}",
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[email],
     )
-    print("EMAIL SENT FUNCTION CALLED")
-
+    logger.info("If email '%s' exists, reset link has been sent", email)
     return Response(
         {"message": "If an account exists, reset link has been sent."},
         status=status.HTTP_200_OK,
@@ -142,8 +206,10 @@ def logout(request):
         refresh_token = request.data["refresh"]
         token = RefreshToken(refresh_token)
         token.blacklist()
+        logger.info("User '%s' logged out", request.user.username)
         return Response({"message": "Logged Out"})
     except Exception:
+        logger.error("User '%s' failed to logged out", request.user.username)
         return Response({"error": "Invalid token"}, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -151,6 +217,7 @@ def logout(request):
 @permission_classes([IsAuthenticated])
 def delete_account(request):
     deactivate_user(request.user)
+    logger.info("User '%s' deactivated their account", request.user.username)
     return Response({"message": "Account Deactivated"})
 
 
@@ -162,6 +229,7 @@ def update_user_info(request):
     )
     if serializer.is_valid(raise_exception=True):
         serializer.save()
+        logger.info("User '%s' updated their user info", request.user.username)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -174,12 +242,12 @@ def contact_form_message(request):
     message = request.data.get("message")
 
     if not name or not email or not message:
+        logger.warning("Contact email not sent: Lacking name, email or message")
         return Response(
             {"error": "Name, email, and message are required."},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    # Send the contact form message to the admin email
     email_message = EmailMessage(
         subject=f"Contact Form Message from {name}",
         from_email=email,
@@ -194,7 +262,7 @@ def contact_form_message(request):
     Message: {message}
     """
     email_message.send()
-
+    logger.info("Contact Form message sent successfully from '%s'", email)
     return Response(
         {"message": "Your message has been sent successfully."},
         status=status.HTTP_200_OK,

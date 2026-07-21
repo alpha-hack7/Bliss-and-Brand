@@ -1,3 +1,5 @@
+import logging
+
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -13,6 +15,8 @@ from procurement.permissions import IsClient, IsSupplier
 
 from .models import RFQ, RFQAttachment, RFQItem
 from .serializers import RFQSerializer
+
+logger = logging.getLogger(__name__)
 
 User = get_user_model()
 suppliers = User.objects.filter(role="supplier")
@@ -50,6 +54,8 @@ def create_rfq(request):
                 notification_type=NotificationType.NEW_RFQ,
                 link="/dashboard/supplier/",
             )
+            logger.info("Create RFQ Notification created")
+            logger.info("RFQ created")
         return Response(
             RFQSerializer(rfq, context={"request": request}).data,
             status=status.HTTP_201_CREATED,
@@ -99,6 +105,7 @@ def drafts(request):
         .prefetch_related("items", "attachments")
     )
     serializer = RFQSerializer(rfqs, many=True, context={"request": request})
+    logger.info("All user drafts fetched")
     return Response(serializer.data)
 
 
@@ -150,6 +157,7 @@ def close_rfq(request, id):
     )
     rfq.status = "closed"
     rfq.save(update_fields=["status"])
+    logger.info("RFQ '%s' closed", id)
     serializer = RFQSerializer(rfq, context={"request": request})
     return Response(serializer.data)
 
@@ -163,6 +171,7 @@ def cancel_rfq(request, id):
     )
     rfq.status = "cancelled"
     rfq.save(update_fields=["status"])
+    logger.info("RFQ '%s' cancelled", id)
     serializer = RFQSerializer(rfq, context={"request": request})
     return Response(serializer.data)
 
@@ -176,6 +185,7 @@ def open_rfq(request, id):
     )
     rfq.status = "open"
     rfq.save(update_fields=["status"])
+    logger.info("RFQ '%s' opened", id)
     serializer = RFQSerializer(rfq, context={"request": request})
     return Response(serializer.data)
 

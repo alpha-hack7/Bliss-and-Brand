@@ -50,7 +50,6 @@ urlpatterns = [
         name="reset-password-confirm",
     ),
     path("api/auth/", include("dj_rest_auth.urls")),
-    path("api/auth/registration/", include("dj_rest_auth.registration.urls")),
     path("procurement/", include("procurement.urls")),
     path("notifications/", include("notifications.urls")),
     # JWT Authentication urls -> authenticates users same as login

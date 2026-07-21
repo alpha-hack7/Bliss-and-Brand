@@ -1,3 +1,5 @@
+import logging
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from notifications.models import NotificationType
@@ -17,6 +19,8 @@ from .serializers import (
     QuotationSerializer,
     QuotationSupplierSerializer,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @api_view(["POST"])
@@ -41,6 +45,8 @@ def submit_quotation(request, id):
             notification_type=NotificationType.QUOTATION_SUBMITTED,
             link="/dashboard/client/",
         )
+        logger.info("Submit Quotation Notification Created")
+        logger.info("Quotation %s Submitted", id)
         return Response(
             QuotationSerializer(quotation).data, status=status.HTTP_201_CREATED
         )
@@ -64,6 +70,7 @@ def client_quotations(request):
         page_size=3,
     )
     results.data["open_count"] = quotations.count()
+    logger.info("All Client Quotations fetched")
     return results
 
 
@@ -80,6 +87,7 @@ def supplier_quotations(request):
     ).count()
     serializer = QuotationSupplierSerializer(quotations, many=True)
 
+    logger.info("All Supplier Quotations fetched")
     return Response(
         {
             "count": quotations.count(),
@@ -104,6 +112,7 @@ def single_quotation(request, id):
     is_client = quotation.rfq.client == user
 
     if not (is_supplier or is_client):
+        logger.warning("Forbidden view of quotation by '%s'", user)
         return Response(
             {"detail": "You do not have permission to view this quotation."},
             status=status.HTTP_403_FORBIDDEN,
@@ -124,11 +133,15 @@ def reject_quotation(request, id):
         Quotation.objects.prefetch_related("items", "attachments"), id=id
     )
     if quotation.status == QuotationStatus.AWARDED:
+        logger.warning(
+            "Attempted rejection of awarded quotation by '%s'", request.user.email
+        )
         return Response(
             {"error": "Cannot reject an awarded quotation."},
             status=status.HTTP_400_BAD_REQUEST,
         )
     if quotation.status == QuotationStatus.REJECTED:
+        logger.error("Attempted rejection of alread rejected quotation")
         return Response(
             {"error": "Quotation is already rejected."},
             status=status.HTTP_400_BAD_REQUEST,
@@ -136,6 +149,7 @@ def reject_quotation(request, id):
     quotation.status = QuotationStatus.REJECTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)
+    logger.info("Quotation %s Rejected by '%s'", id, request.user.email)
     create_notification(
         recipient=quotation.supplier,
         title="Quotation Rejected",
@@ -143,6 +157,7 @@ def reject_quotation(request, id):
         notification_type=NotificationType.QUOTATION_REJECTED,
         link="/dashboard/supplier/",
     )
+    logger.info("Reject Quotation Notification Created")
     return Response(serializer.data)
 
 
@@ -153,6 +168,7 @@ def accept_quotation(request, id):
         Quotation.objects.prefetch_related("items", "attachments"), id=id
     )
     if quotation.status == QuotationStatus.AWARDED:
+        logger.error("Attempted quotation acceptance for already awarded quotation")
         return Response(
             {"error": "Quotation is already awarded."},
             status=status.HTTP_400_BAD_REQUEST,
@@ -160,6 +176,7 @@ def accept_quotation(request, id):
     quotation.status = QuotationStatus.ACCEPTED
     quotation.save(update_fields=["status"])
     serializer = QuotationSerializer(quotation)
+    logger.info("Quotation %s Accepted by '%s'", id, request.user.email)
     create_notification(
         recipient=quotation.supplier,
         title="Quotation Accepted",
@@ -167,4 +184,5 @@ def accept_quotation(request, id):
         notification_type=NotificationType.QUOTATION_ACCEPTED,
         link="/dashboard/supplier/",
     )
+    logger.info("Accepted Quotation Notification Created")
     return Response(serializer.data)

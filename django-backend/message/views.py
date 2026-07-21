@@ -1,4 +1,5 @@
-from django.db import transaction
+import logging
+
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from procurement.permissions import IsSupplier
@@ -15,6 +16,8 @@ from .serializer import (
     SendMessageSerializer,
 )
 
+logger = logging.getLogger(__name__)
+
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated, IsSupplier])
@@ -23,10 +26,9 @@ def create_conversation(request):
         data=request.data, context={"request": request}
     )
     serializer.is_valid(raise_exception=True)
-    with transaction.atomic():
-        message = serializer.save()
-
-        return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
+    message = serializer.save()
+    logger.info("Conversation created")
+    return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
 
 
 @api_view(["POST"])
@@ -37,9 +39,9 @@ def send_message(request, id):
         data=request.data, context={"conversation": conversation, "request": request}
     )
     serializer.is_valid(raise_exception=True)
-    with transaction.atomic():
-        message = serializer.save()
-        return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
+    message = serializer.save()
+    logger.info("Message sent")
+    return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
 
 
 @api_view(["GET"])

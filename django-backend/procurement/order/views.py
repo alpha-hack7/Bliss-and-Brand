@@ -1,3 +1,5 @@
+import logging
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from notifications.models import NotificationType
@@ -14,14 +16,18 @@ from procurement.quotations.models import Quotation, QuotationStatus
 from .models import Order, OrderItem, OrderStatus
 from .serializers import OrderDetailSerializer, OrderSerializer
 
+logger = logging.getLogger(__name__)
+
 
 @api_view(["POST"])
 @permission_classes([IsClient, IsAuthenticated])
 def create_order(request, id):
     quotation = get_object_or_404(Quotation.objects.prefetch_related("items"), id=id)
     if quotation.status != QuotationStatus.ACCEPTED:
+        logger.error("Attempted Order Creation for not accepted quotation")
         raise ValidationError({"detail": "Only accepted quotations are allowed"})
     if Order.objects.filter(quotation=quotation).exists():
+        logger.error("Multiple orders for one quotation attempted")
         raise ValidationError({"detail": "An order already exists for this quotation."})
 
     serializer = OrderSerializer(data=request.data)
@@ -45,6 +51,7 @@ def create_order(request, id):
         quotation.status = QuotationStatus.AWARDED
         quotation.save(update_fields=["status"])
         OrderItem.objects.bulk_create(order_items)
+        logger.info("Order Created for Quotation: '%s'", id)
         create_notification(
             recipient=quotation.supplier,
             title="Order Created",
@@ -52,6 +59,7 @@ def create_order(request, id):
             notification_type=NotificationType.QUOTATION_AWARDED,
             link="/dashboard/supplier/",
         )
+        logger.info("Order Creation Notification Created")
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -65,6 +73,7 @@ def client_orders(request):
         .prefetch_related("items")
     )
     serializer = OrderSerializer(orders, many=True)
+    logger.info("All Client: %s Orders Fetched", request.user.email)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
@@ -79,6 +88,7 @@ def approved_client_orders(request):
         .prefetch_related("items")
     )
     serializer = OrderSerializer(orders, many=True)
+    logger.info("All Approved Client Orders for %s Fetched", request.user.email)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
@@ -92,6 +102,7 @@ def single_client_order(request, id):
         id=id,
     )
     serializer = OrderSerializer(order, many=False)
+    logger.info("Order %s Fetched", id)
     return Response(serializer.data)
 
 
@@ -105,6 +116,7 @@ def single_supplier_order(request, id):
         id=id,
     )
     serializer = OrderDetailSerializer(order, many=False)
+    logger.info("Order %s Fetched", id)
     return Response(serializer.data)
 
 
@@ -117,6 +129,7 @@ def supplier_orders(request):
         .prefetch_related("items")
     )
     serializer = OrderSerializer(orders, many=True)
+    logger.info("All Supplier: %s Orders Fetched", request.user.email)
     return Response(serializer.data)
 
 
@@ -125,6 +138,7 @@ def supplier_orders(request):
 def approve_order(request, id):
     order = get_object_or_404(Order, id=id)
     if order.delivery_status == OrderStatus.APPROVED:
+        logger.error("Attempted approval for order already approved")
         return Response(
             {"error": "Order is already approved."},
             status=status.HTTP_400_BAD_REQUEST,
@@ -132,6 +146,7 @@ def approve_order(request, id):
     order.delivery_status = OrderStatus.APPROVED
     order.save(update_fields=["delivery_status"])
     serializer = OrderSerializer(order)
+    logger.info("Order %s Approved", id)
     create_notification(
         recipient=order.created_by,
         title="Order Approved",
@@ -139,6 +154,7 @@ def approve_order(request, id):
         notification_type=NotificationType.ORDER_APPROVED,
         link="/dashboard/client/",
     )
+    logger.info("Approved Order Notification Created")
     return Response(serializer.data)
 
 
@@ -149,6 +165,7 @@ def decline_order(request, id):
     order.delivery_status = OrderStatus.DECLINED
     order.save(update_fields=["delivery_status"])
     serializer = OrderSerializer(order)
+    logger.info("Order %s Declined", id)
     create_notification(
         recipient=order.created_by,
         title="Order Declined",
@@ -156,4 +173,5 @@ def decline_order(request, id):
         notification_type=NotificationType.ORDER_DECLINED,
         link="/dashboard/client/",
     )
+    logger.info("Order Declined Notification Found")
     return Response(serializer.data)
