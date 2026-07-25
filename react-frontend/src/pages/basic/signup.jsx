@@ -56,7 +56,7 @@ const Signup = () => {
       }
       navigate("/check-email", { state: { email: form_info.email } });
     } catch (error) {
-      const err = error.message;
+      const err = error.message || "Something Went Wrong. Try again later.";
       toast.error(err);
     } finally {
       setLoading(false);

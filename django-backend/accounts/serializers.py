@@ -1,8 +1,8 @@
 import logging
 
 from allauth.account.models import EmailAddress
-from dj_rest_auth.registration.serializers import RegisterSerializer
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -17,13 +17,68 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ["username", "role", "email", "first_name", "last_name"]
 
 
-class CustomRegisterSerializer(RegisterSerializer):
-    role = serializers.CharField(required=True)
+class CustomRegisterSerializer(serializers.ModelSerializer):
+    password1 = serializers.CharField(
+        write_only=True,
+        required=True,
+    )
 
-    def get_cleaned_data(self):
-        data = super().get_cleaned_data()
-        data["role"] = self.validated_data.get("role", "")
-        return data
+    password2 = serializers.CharField(
+        write_only=True,
+        required=True,
+    )
+
+    class Meta:
+        model = User
+        fields = (
+            "username",
+            "email",
+            "role",
+            "password1",
+            "password2",
+        )
+
+    def validate_email(self, value):
+        if User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                "An account with this email already exists."
+            )
+        return value
+
+    def validate_role(self, value):
+        if value not in dict(User.ROLE_CHOICES):
+            raise serializers.ValidationError("Invalid role.")
+
+        return value
+
+    def validate_username(self, value):
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError("This username is already taken.")
+        return value
+
+    def validate(self, attrs):
+        if attrs["password1"] != attrs["password2"]:
+            raise serializers.ValidationError({"password2": "Passwords do not match."})
+
+        validate_password(attrs["password1"])
+
+        return attrs
+
+    def create(self, validated_data):
+        validated_data.pop("password2")
+
+        password = validated_data.pop("password1")
+        username = validated_data.pop("username")
+        email = validated_data.pop("email")
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            **validated_data,
+        )
+
+        return user
 
 
 class UpdateUserInfo_Serializer(serializers.ModelSerializer):
