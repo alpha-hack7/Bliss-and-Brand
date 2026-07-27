@@ -1,4 +1,4 @@
-import { RFQ_List } from "../../../components/Dashboard/Client/RFQ";
+import RFQ_List from "../../../components/Dashboard/Client/RFQ";
 import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 // import { ProcurementTracker } from "../../../components/Dashboard/Client/ProcurementTracker";
 import { toast } from "react-toastify";

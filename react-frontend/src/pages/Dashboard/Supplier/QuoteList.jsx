@@ -36,7 +36,6 @@ import DataTable from "../../../components/Dashboard/DataTable";
 // };
 
 const Quote_List = () => {
-  // const { quotations } = useOutletContext();
   const { data: quotations, isLoading, error } = useSupplierQuotations();
   if (isLoading) return <Loader />;
   if (error) {

@@ -43,7 +43,7 @@ const RFQ_List = () => {
   if (error) {
     toast.error("Something went wrong!");
   }
-  if (!rfqs.results || rfqs.count === 0) {
+  if (!rfqs || !rfqs.results || rfqs.count === 0) {
     return <p>You do not have any requests for quotations</p>;
   }
   const rfqcolumns = [

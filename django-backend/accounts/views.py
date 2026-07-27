@@ -4,14 +4,12 @@ import os
 from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import EmailMessage, send_mail
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -24,7 +22,7 @@ from .serializers import (
 )
 
 # from allauth.account.utils import send_email_confirmation
-from .services import deactivate_user, send_verification_email
+from .services import deactivate_user
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -36,45 +34,6 @@ class CustomTokenObtainPairView(TokenObtainPairView):
 
 
 User = get_user_model()
-
-
-@api_view(["POST"])
-@permission_classes([AllowAny])
-def register(request):
-    data = request.data
-
-    username = data.get("username")
-    email = data.get("email")
-    password = data.get("password1")
-    role = data.get("role")
-
-    if User.objects.filter(email__iexact=email).exists():
-        return Response(
-            {"email": ["An account with this email already exists."]},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    try:
-        validate_password(password)
-    except ValidationError as e:
-        return Response(
-            {"password": e.messages},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    user = User.objects.create_user(
-        username=username,
-        email=email,
-        password=password,
-        role=role,
-    )
-
-    send_verification_email(request, user)
-
-    return Response(
-        {"message": "Registration successful. Please verify your email."},
-        status=status.HTTP_201_CREATED,
-    )
 
 
 @api_view(["GET"])

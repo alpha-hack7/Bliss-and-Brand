@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../api/loader";
@@ -10,6 +11,8 @@ const Signup = () => {
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
   const [errors, setErrors] = useState({});
   const [formdata, setFormdata] = useState({
     username: "",
@@ -90,23 +93,39 @@ const Signup = () => {
             {errors?.email && <p className="error">{errors.email}</p>}
           </div>
           <div>
-            <input
-              type="password"
-              name="password"
-              placeholder="Password"
-              onChange={handleChange}
-              value={formdata.password}
-            />
+            <div className="div-password">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                onChange={handleChange}
+                value={formdata.password}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <FiEyeOff /> : <FiEye />}
+              </button>
+            </div>
             {errors?.password && <p className="error">{errors.password}</p>}
           </div>
           <div>
-            <input
-              type="password"
-              name="confirm_password"
-              placeholder="Confirm Password"
-              onChange={handleChange}
-              value={formdata.confirm_password}
-            />
+            <div className="div-password">
+              <input
+                type={showPassword2 ? "text" : "password"}
+                name="confirm_password"
+                placeholder="Confirm Password"
+                onChange={handleChange}
+                value={formdata.confirm_password}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword2(!showPassword2)}
+              >
+                {showPassword2 ? <FiEyeOff /> : <FiEye />}
+              </button>
+            </div>
             {errors?.confirm_password && (
               <p className="error">{errors.confirm_password}</p>
             )}

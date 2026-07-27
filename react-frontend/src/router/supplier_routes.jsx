@@ -1,9 +1,4 @@
 import { lazy } from "react";
-const { RFQ_List } = lazy(() =>
-  import("../components/Dashboard/Client/RFQ").then((module) => ({
-    default: module.RFQ_List,
-  })),
-);
 const Profile = lazy(() => import("../pages/Dashboard/Client/Profile"));
 const { ChatWindow } = lazy(() =>
   import("../pages/Dashboard/General/ChatWindow").then((module) => ({
@@ -46,6 +41,7 @@ const Quote_Details = lazy(
 const Quote_Page = lazy(() => import("../pages/Dashboard/Supplier/Quote_Page"));
 const Quote_List = lazy(() => import("../pages/Dashboard/Supplier/QuoteList"));
 const RFQ_Layout = lazy(() => import("../pages/Dashboard/Supplier/RFQ_Layout"));
+const RFQ_List = lazy(() => import("../pages/Dashboard/Supplier/RFQ_List"));
 const S_Dashboard = lazy(
   () => import("../pages/Dashboard/Supplier/S_Dashboard"),
 );

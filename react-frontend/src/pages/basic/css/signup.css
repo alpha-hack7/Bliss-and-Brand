@@ -33,7 +33,30 @@ h1 {
 .signup-form .buttons {
   margin-block: 30px;
 }
-
+div.div-password {
+  width: 100%;
+  position: relative;
+}
+.div-password input {
+  width: 100%;
+}
+.div-password button {
+  position: absolute;
+  right: 5px;
+  top: 10%;
+  border: none;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 50%;
+}
+.div-password button:hover {
+  background-color: var(--accent-bg);
+}
 /***** ROLE SIGNUP *****/
 .signup-info .role-signup {
   display: flex;

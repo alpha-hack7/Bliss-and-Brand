@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import Loader from "../../api/loader";
@@ -10,6 +11,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formdata, setFormdata] = useState({
     username: "",
     password: "",
@@ -73,13 +75,22 @@ const Login = () => {
           </div>
 
           <div>
-            <input
-              type="password"
-              name="password"
-              placeholder="Password"
-              value={formdata.password}
-              onChange={handleChange}
-            />
+            <div className="div-password">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                value={formdata.password}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <FiEyeOff /> : <FiEye />}
+              </button>
+            </div>
+
             <div>
               {errors.password ? (
                 <p className="error">{errors.password}</p>
