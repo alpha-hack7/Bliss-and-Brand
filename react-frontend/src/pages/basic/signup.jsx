@@ -51,8 +51,8 @@ const Signup = () => {
     setLoading(true);
     try {
       const data = await signup(form_info);
-      if (data.detail) {
-        toast.success(data.detail);
+      if (data.message) {
+        toast.success(data.message);
       }
       navigate("/check-email", { state: { email: form_info.email } });
     } catch (error) {

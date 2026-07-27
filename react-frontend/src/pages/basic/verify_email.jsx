@@ -5,6 +5,7 @@ import { resendVerificationEmail, verifyEmail } from "../../api/auth/signup";
 
 export const Check_Email = () => {
   const location = useLocation();
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const email = location.state?.email || "";
   return (
@@ -15,9 +16,11 @@ export const Check_Email = () => {
           <p>We have sent a verification email to: </p>
           <strong>{email}</strong>
           <button
-            onClick={() =>
-              navigate("resend-verification", { state: { email } })
-            }
+            onClick={() => {
+              setLoading(true);
+              navigate("resend-verification", { state: { email } });
+            }}
+            disabled={loading}
           >
             Resend Verification Email
           </button>
@@ -25,8 +28,14 @@ export const Check_Email = () => {
       )}
       {!email && (
         <>
-          <button onClick={() => navigate("resend-verification")}>
-            Resend Verification Email
+          <button
+            onClick={() => {
+              setLoading(true);
+              navigate("resend-verification", { state: { email } });
+            }}
+            disabled={loading}
+          >
+            {loading ? "Resend Verification Email" : "Resending..."}
           </button>
         </>
       )}
@@ -38,8 +47,8 @@ export const Resend_Email_Verification = () => {
   const location = useLocation();
   const email = location.state?.email || "";
   const [userEmail, setUserEmail] = useState(email);
+  const [loading, setLoading] = useState(false);
 
-  console.log(userEmail);
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -59,7 +68,13 @@ export const Resend_Email_Verification = () => {
           id="email"
           onChange={(e) => setUserEmail(e.target.value)}
         />
-        <button type="submit">Submit</button>
+        <button
+          type="submit"
+          onClick={() => setLoading(true)}
+          disabled={loading}
+        >
+          Submit
+        </button>
       </form>
     </div>
   );
