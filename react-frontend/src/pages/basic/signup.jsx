@@ -105,7 +105,11 @@ const Signup = () => {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <FiEyeOff /> : <FiEye />}
+                {showPassword ? (
+                  <FiEyeOff color="var(--text)" />
+                ) : (
+                  <FiEye color="var(--text)" />
+                )}
               </button>
             </div>
             {errors?.password && <p className="error">{errors.password}</p>}
@@ -123,7 +127,11 @@ const Signup = () => {
                 type="button"
                 onClick={() => setShowPassword2(!showPassword2)}
               >
-                {showPassword2 ? <FiEyeOff /> : <FiEye />}
+                {showPassword2 ? (
+                  <FiEyeOff color="var(--text)" />
+                ) : (
+                  <FiEye color="var(--text)" />
+                )}
               </button>
             </div>
             {errors?.confirm_password && (

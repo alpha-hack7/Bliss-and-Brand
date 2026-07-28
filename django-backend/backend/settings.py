@@ -232,3 +232,4 @@ LOGGING = {
         "level": "INFO",
     },
 }
+CONN_MAX_AGE = 0

@@ -3,7 +3,7 @@ import { formatDate } from "../../general/format";
 import DataTable from "../DataTable";
 import Pagination from "./Pagination";
 
-export const RFQ_List = ({ clientRfqs, setUrl }) => {
+const Dashboard_RFQ_List = ({ clientRfqs, setUrl }) => {
   const navigate = useNavigate();
   const next = clientRfqs?.next;
   const prev = clientRfqs?.previous;
@@ -70,3 +70,4 @@ export const RFQ_List = ({ clientRfqs, setUrl }) => {
     </div>
   );
 };
+export default Dashboard_RFQ_List;

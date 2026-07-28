@@ -1,4 +1,4 @@
-import RFQ_List from "../../../components/Dashboard/Client/RFQ";
+import Dashboard_RFQ_List from "../../../components/Dashboard/Client/RFQ";
 import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 // import { ProcurementTracker } from "../../../components/Dashboard/Client/ProcurementTracker";
 import { toast } from "react-toastify";
@@ -30,7 +30,7 @@ const Quotations = ({ quotations, setUrl }) => {
 const RFQs = ({ clientRfqs, setUrl }) => {
   return (
     <>
-      <RFQ_List {...{ clientRfqs, setUrl }} />
+      <Dashboard_RFQ_List {...{ clientRfqs, setUrl }} />
     </>
   );
 };

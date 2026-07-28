@@ -87,7 +87,11 @@ const Login = () => {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <FiEyeOff /> : <FiEye />}
+                {showPassword ? (
+                  <FiEyeOff color="var(--text)" />
+                ) : (
+                  <FiEye color="var(--text)" />
+                )}
               </button>
             </div>
 
