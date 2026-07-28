@@ -51,11 +51,12 @@ EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = "blissandbrand@gmail.com"
-EMAIL_HOST_PASSWORD = "vrqj pwbj uctt vezy".replace("", "")
+EMAIL_HOST_USER = env("EMAIL_HOST_USER")
+EMAIL_TIMEOUT = 15
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD").replace("", "")
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
+FRONTEND_URL = env("FRONTEND_URL")
 ACCOUNT_EMAIL_CONFIRMATION_HMAC = True
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE = False
 # Application definition
@@ -199,36 +200,38 @@ MEDIA_ROOT = BASE_DIR / "media"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
+handlers = {
+    "console": {
+        "class": "logging.StreamHandler",
+        "formatter": "standard",
+    }
+}
+
+root_handlers = ["console"]
+
+if DEBUG:
+    os.makedirs(os.path.join(BASE_DIR, "logs"), exist_ok=True)
+
+    handlers["file"] = {
+        "class": "logging.FileHandler",
+        "filename": os.path.join(BASE_DIR, "logs", "app.log"),
+        "formatter": "standard",
+    }
+
+    root_handlers.append("file")
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    # formatters controls how the log looks
-    # time, level, backend file i.e., accounts.views: log message
     "formatters": {
         "standard": {
             "format": "[{asctime}] {levelname} {name}: {message}",
             "style": "{",
         },
     },
-    # handles where the logs are sent.
-    # 2 handlers made: console and file
-    # console -> prints logs into the terminal while Django is running
-    # file -> writes exactly the same logs into the file specified. even when the terminal is closed, the logs still remain in the file
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-            "formatter": "standard",
-        },
-        "file": {
-            "class": "logging.FileHandler",
-            "filename": os.path.join(BASE_DIR, "logs", "app.log"),
-            "formatter": "standard",
-        },
-    },
-    # the default logger for the whole project
-    # default level set to INFO
+    "handlers": handlers,
     "root": {
-        "handlers": ["console", "file"],
+        "handlers": root_handlers,
         "level": "INFO",
     },
 }

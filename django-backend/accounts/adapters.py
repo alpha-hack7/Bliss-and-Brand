@@ -1,12 +1,15 @@
 from allauth.account.adapter import DefaultAccountAdapter
-from django.template.loader import render_to_string
+from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+
 
 class CustomAccountAdapter(DefaultAccountAdapter):
     def get_email_confirmation_url(self, request, emailconfirmation):
         key = emailconfirmation.key
-        url = f"http://localhost:5173/verify-email?key={key}"
+        url = f"{settings.FRONTEND_URL}/verify-email?key={key}"
         return url
+
     def send_mail(self, template_prefix, email, context):
         subject = render_to_string(f"{template_prefix}_subject.txt", context).strip()
         text_body = render_to_string(f"{template_prefix}_message.txt", context)
@@ -19,6 +22,7 @@ class CustomAccountAdapter(DefaultAccountAdapter):
         )
         msg.attach_alternative(html_body, "text/html")
         msg.send()
+
     def render_mail(self, template_prefix, email, context):
         msg = super().render_mail(template_prefix, email, context)
         if msg.alternatives:
