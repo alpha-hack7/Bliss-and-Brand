@@ -21,7 +21,12 @@ class CustomAccountAdapter(DefaultAccountAdapter):
             [email],
         )
         msg.attach_alternative(html_body, "text/html")
-        msg.send()
+        try:
+            msg.send()
+        except Exception as e:
+            import logging
+
+            logging.exception(e)
 
     def render_mail(self, template_prefix, email, context):
         msg = super().render_mail(template_prefix, email, context)
