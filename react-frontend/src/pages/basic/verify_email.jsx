@@ -22,7 +22,7 @@ export const Check_Email = () => {
             }}
             disabled={loading}
           >
-            Resend Verification Email
+            {loading ? "Resending..." : "Resend Verification Email"}
           </button>
         </>
       )}
@@ -35,7 +35,7 @@ export const Check_Email = () => {
             }}
             disabled={loading}
           >
-            {loading ? "Resend Verification Email" : "Resending..."}
+            {loading ? "Resending..." : "Resend Verification Email"}
           </button>
         </>
       )}
@@ -51,11 +51,14 @@ export const Resend_Email_Verification = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       await resendVerificationEmail(userEmail);
       toast.success("Verification Email sent");
     } catch (error) {
       toast.error(error.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -68,12 +71,8 @@ export const Resend_Email_Verification = () => {
           id="email"
           onChange={(e) => setUserEmail(e.target.value)}
         />
-        <button
-          type="submit"
-          onClick={() => setLoading(true)}
-          disabled={loading}
-        >
-          Submit
+        <button type="submit" disabled={loading}>
+          {loading ? "Submitting..." : "Submit"}
         </button>
       </form>
     </div>
@@ -83,7 +82,7 @@ export const Resend_Email_Verification = () => {
 const Verify_email = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const key = decodeURIComponent(searchParams.get("key") || "");
+  const key = searchParams.get("key") || "";
   const [status, setStatus] = useState("loading");
   console.log(key);
   useEffect(() => {
@@ -103,18 +102,21 @@ const Verify_email = () => {
     verifyemail();
   }, [key]);
 
+  useEffect(() => {
+    if (status === "success") {
+      navigate("/login");
+      toast.success("Email verified.");
+    }
+    if (status === "error") {
+      navigate("/check-email/resend-verification");
+      toast.error("Email Verification failed.");
+    }
+    console.log(status);
+  }, [status, navigate]);
   if (status === "loading") {
-    navigate("/check-email");
-    toast.info("Verifying email...");
+    return <p>Verifying your email ... </p>;
   }
-  if (status === "success") {
-    navigate("/login");
-    toast.success("Email verified.");
-  }
-  if (status === "error") {
-    navigate("/signup");
-    toast.error("Email Verification failed.");
-  }
+  return null;
 };
 
 export default Verify_email;

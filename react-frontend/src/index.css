@@ -139,3 +139,7 @@ button {
   display: flex;
   justify-content: space-between;
 }
+button:disabled {
+  background-color: rgb(104, 103, 103);
+  cursor: not-allowed;
+}

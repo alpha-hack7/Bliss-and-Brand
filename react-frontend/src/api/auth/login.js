@@ -1,8 +1,9 @@
 import API from "../api";
+import publicApi from "../publicApi";
 
 // JWT only returns access and refresh tokens which i have stored in localStorage
 export const loginUser = async (username, password) => {
-  const response = await API.post("api/token/", {
+  const response = await publicApi.post("api/token/", {
     username,
     password,
   });
@@ -16,11 +17,13 @@ export const fetchUser = async () => {
 };
 
 export const forgotPassword = async (email) => {
-  const response = await API.post("auth/request-password-reset/", { email });
+  const response = await publicApi.post("auth/request-password-reset/", {
+    email,
+  });
   return response.data;
 };
 export const resetPassword = async ({ uid, token, password }) => {
-  const response = await API.post("auth/reset-password-confirm/", {
+  const response = await publicApi.post("auth/reset-password-confirm/", {
     uid,
     token,
     password,

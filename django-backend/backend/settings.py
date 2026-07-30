@@ -36,6 +36,7 @@ SECRET_KEY = env("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG")
 
+
 # Use the User defined in accounts
 AUTH_USER_MODEL = "accounts.User"
 
@@ -52,10 +53,12 @@ EMAIL_HOST = "smtp-relay.brevo.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = env("EMAIL_HOST_USER")
+BREVO_API_KEY = env("BREVO_API_KEY")
 EMAIL_TIMEOUT = 15
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
 
-DEFAULT_FROM_EMAIL = "Bliss and Brand <blissandbrand@gmail.com>"
+DEFAULT_FROM_EMAIL = "blissandbrand@gmail.com"
+DEFAULT_FROM_NAME = "Bliss and Brand Ltd"
 FRONTEND_URL = env("FRONTEND_URL")
 ACCOUNT_EMAIL_CONFIRMATION_HMAC = True
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE = False
