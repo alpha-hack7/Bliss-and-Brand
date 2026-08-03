@@ -55,5 +55,6 @@
 @media (width > 700px) {
   .dashboard-sidebar {
     position: static;
+    overflow: hidden;
   }
 }

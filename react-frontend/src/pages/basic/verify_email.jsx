@@ -84,7 +84,6 @@ const Verify_email = () => {
   const [searchParams] = useSearchParams();
   const key = searchParams.get("key") || "";
   const [status, setStatus] = useState("loading");
-  console.log(key);
   useEffect(() => {
     const verifyemail = async () => {
       try {
@@ -95,7 +94,7 @@ const Verify_email = () => {
         await verifyEmail(key);
         setStatus("success");
       } catch (err) {
-        console.log(err);
+        console.error(err);
         setStatus("error");
       }
     };
@@ -111,7 +110,6 @@ const Verify_email = () => {
       navigate("/check-email/resend-verification");
       toast.error("Email Verification failed.");
     }
-    console.log(status);
   }, [status, navigate]);
   if (status === "loading") {
     return <p>Verifying your email ... </p>;

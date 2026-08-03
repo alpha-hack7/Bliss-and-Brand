@@ -1,13 +1,13 @@
-import "./css/create-rfq.css";
+import { useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import Loader from "../../../api/loader";
 import {
   create_rfq,
   upload_rfq_attachments,
 } from "../../../api/procurement/rfqs";
-import { useState } from "react";
-import Loader from "../../../api/loader";
-import { FiTrash2 } from "react-icons/fi";
-import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
+import "./css/create-rfq.css";
 
 const Create_RFQ = () => {
   const navigate = useNavigate();

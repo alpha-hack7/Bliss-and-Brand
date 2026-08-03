@@ -57,9 +57,9 @@ const RFQs = ({ rfqs, count }) => {
   };
   return (
     <div>
-      {count > 0 && (
+      <h3>RFQs</h3>
+      {count > 0 ? (
         <>
-          <h3>RFQs</h3>
           <div className="RFQs-container">
             <div className="rfqs-container" ref={cats}>
               <div className="rfqs">
@@ -114,10 +114,13 @@ const RFQs = ({ rfqs, count }) => {
             )}
           </div>
         </>
+      ) : (
+        <p>When Clients request for quotations, you will see them here.</p>
       )}
     </div>
   );
 };
+
 const Recent_Orders = ({ orders, count }) => {
   return (
     <div>
