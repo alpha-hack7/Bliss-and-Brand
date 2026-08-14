@@ -18,7 +18,7 @@ const ResetPassword = lazy(() =>
     default: module.ResetPassword,
   })),
 );
-const Verify_email = lazy(() => import("../pages/basic/verify_email"));
+const Verify_email = lazy(() => import("./../pages/basic/verify_email"));
 const Check_Email = lazy(() =>
   import("../pages/basic/verify_email").then((module) => ({
     default: module.Check_Email,

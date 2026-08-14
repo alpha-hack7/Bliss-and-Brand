@@ -42,7 +42,7 @@ const Login = () => {
       await login(formdata.username, formdata.password);
     } catch (error) {
       toast.error(error.response?.data?.detail || "Login Failed");
-      navigate("/check-email");
+      // navigate("/check-email");
     } finally {
       setLoading(false);
     }
