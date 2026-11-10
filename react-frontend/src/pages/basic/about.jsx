@@ -1,9 +1,6 @@
 import Navbar from "../../components/general/Navbar";
-import {
-  CoreValuesImage,
-  MissionImage,
-  VisionImage,
-} from "../../constants/media";
+import { whatwedo } from "../../data/about";
+import { about_assets } from "../../data/media";
 import "./css/about.css";
 
 const About = () => {
@@ -18,46 +15,7 @@ const About = () => {
           cost-effectively.
         </p>
       </section>
-      <section className="missions-container">
-        <div
-          className="mission"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${MissionImage})`,
-          }}
-        >
-          <h3>Mission</h3>
-          <p>
-            To provide dependable procurement solutions that help businesses
-            operate smoothly.
-          </p>
-        </div>
-        <div
-          className="vision"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${VisionImage})`,
-          }}
-        >
-          <h3>Vision</h3>
-          <p>
-            Promoting transparency and accountability in procurement through
-            digital transformation
-          </p>
-        </div>
-        <div
-          className="core-values"
-          style={{
-            backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${CoreValuesImage})`,
-          }}
-        >
-          <h3>Values</h3>
-          <ul>
-            <li>Transparency</li>
-            <li>Efficiency</li>
-            <li>Reliability</li>
-            <li>Fairness</li>
-          </ul>
-        </div>
-      </section>
+      <Missions_Container />
       <section>
         <h2>What We Do</h2>
         <WhatWeDo />
@@ -87,39 +45,51 @@ const About = () => {
     </div>
   );
 };
+const Missions_Container = () => {
+  return (
+    <section className="missions-container">
+      <div
+        className="mission"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${about_assets.MissionImage})`,
+        }}
+      >
+        <h3>Mission</h3>
+        <p>
+          To provide dependable procurement solutions that help businesses
+          operate smoothly.
+        </p>
+      </div>
+      <div
+        className="vision"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${about_assets.VisionImage})`,
+        }}
+      >
+        <h3>Vision</h3>
+        <p>
+          Promoting transparency and accountability in procurement through
+          digital transformation
+        </p>
+      </div>
+      <div
+        className="core-values"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0, 0.6), rgba(0,0,0, 0.6)),url(${about_assets.CoreValuesImage})`,
+        }}
+      >
+        <h3>Values</h3>
+        <ul>
+          <li>Transparency</li>
+          <li>Efficiency</li>
+          <li>Reliability</li>
+          <li>Fairness</li>
+        </ul>
+      </div>
+    </section>
+  );
+};
 const WhatWeDo = () => {
-  const whatwedo = [
-    {
-      id: 1,
-      title: "Bulk Purchasing",
-      description:
-        "We facilitate bulk purchasing solutions that help clients optimize costs and maintain steady supply levels.",
-    },
-    {
-      id: 2,
-      title: "Custom Business Orders",
-      description:
-        "We handle custom procurement requests tailored to meet unique operational and organizational needs.",
-    },
-    {
-      id: 3,
-      title: "Supplier Negotiations",
-      description:
-        "We manage supplier negotiations to secure competitive pricing, favorable terms, and consistent product quality.",
-    },
-    {
-      id: 4,
-      title: "Product Sourcing",
-      description:
-        "We identify and source quality products from reliable suppliers based on our clients specific requirements.",
-    },
-    {
-      id: 5,
-      title: "Delivery Coordination",
-      description:
-        "We coordinate logistics and delivery processes to ensure timely, efficient and reliable order fulfillment.",
-    },
-  ];
   return (
     <section className="what-we-do-container">
       {whatwedo.map((whatWeDo) => (

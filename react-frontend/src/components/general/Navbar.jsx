@@ -45,9 +45,7 @@ const Navbar = () => {
   const navigation = (
     <>
       <li>
-        <NavLink to="/home" end>
-          Home
-        </NavLink>
+        <NavLink to="/home">Home</NavLink>
       </li>
       <li>
         <NavLink to="/about">About</NavLink>

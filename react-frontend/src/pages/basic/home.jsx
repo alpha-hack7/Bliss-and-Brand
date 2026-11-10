@@ -4,89 +4,23 @@ import { useNavigate } from "react-router";
 import Navbar from "../../components/general/Navbar";
 import Categories from "../../components/home/categories";
 import HowItWorks from "../../components/home/HowitWorks";
-import {
-  BankImage,
-  ConstructionImage,
-  EducationImage,
-  EnterprisesImage,
-  HealthCareImage,
-  Home_vid,
-  Logo,
-  RetailImage,
-  proc,
-} from "../../constants/media";
+import { home_assets } from "../../data/media";
 import "./css/home.css";
 
 const Slideshow = () => {
   const [current, setCurrent] = useState(0);
   const navigate = useNavigate();
 
-  const sectors = [
-    {
-      id: 1,
-      name: "Education",
-      image: EducationImage,
-    },
-    {
-      id: 2,
-      name: "HealthCare",
-      image: HealthCareImage,
-    },
-    {
-      id: 3,
-      name: "SMEs & Enterprises",
-      image: EnterprisesImage,
-    },
-    {
-      id: 4,
-      name: "Retail & WholeSale",
-      image: RetailImage,
-    },
-    {
-      id: 5,
-      name: "Construction",
-      image: ConstructionImage,
-    },
-    {
-      id: 6,
-      name: "Financial Institutions",
-      image: BankImage,
-    },
-  ];
-  const services = [
-    {
-      id: 1,
-      title: "Request Quotes Easily",
-      content:
-        "Submit your requirements in minutes and reach multiple suppliers at once",
-      support: "Get competitive quotes from multiple suppliers",
-    },
-    {
-      id: 2,
-      title: "Compare Offers Side-by-Side",
-      content: "Evaluate pricing, timelines and terms in one place",
-      support: "Save time with a streamlined sourcing process",
-    },
-    {
-      id: 3,
-      title: "Verified Suppliers",
-      content: "Work only with trusted and vetted vendors",
-      support: "",
-    },
-    {
-      id: 4,
-      title: "Faster Procurement",
-      content: "Reduce delays and eliminate back-and-forth emails.",
-      support: "Make confident decisions with transparent pricing",
-    },
-  ];
+  const sectors = [...home_assets.images];
+  const services = [...home_assets.services];
+
   const slides = [
     {
       id: 1,
       content: (
         <div className="slide  slide-flex" id="slide1">
           <div>
-            <img src={proc} alt="Image" />
+            <img src={home_assets.proc} alt="Image" />
           </div>
           <div className="slide-info home-info">
             <h2>
@@ -172,7 +106,7 @@ const Slideshow = () => {
                 controls={false}
                 className="operations-video"
               >
-                <source src={Home_vid} type="video/mp4" />
+                <source src={home_assets.Home_vid} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -186,7 +120,7 @@ const Slideshow = () => {
         <div className="slide" id="slide5">
           <section className="slide5-flex">
             <div className="slide5-image ">
-              <img src={Logo} alt="Image" />
+              <img src={home_assets.Logo} alt="Image" />
             </div>
             <div className="slide5-content">
               <h2>What are you waiting for?</h2>

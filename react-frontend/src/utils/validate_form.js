@@ -41,8 +41,5 @@ export const validateFormData = (formdata) => {
     newErrors.confirm_password = confirm_password_error;
   }
 
-  if (!formdata.role) {
-    newErrors.role = "Select a role";
-  }
   return newErrors;
 };

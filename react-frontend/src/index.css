@@ -132,6 +132,7 @@ button {
   border-radius: 5px;
   font-size: 1rem;
   color: #fff;
+  width: fit-content;
 }
 .buttons {
   margin-top: 1rem;

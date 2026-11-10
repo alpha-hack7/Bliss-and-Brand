@@ -1,18 +1,167 @@
 import { useState } from "react";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate, useOutletContext } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../api/loader";
-import { validateFormData } from "../../components/general/validate_form";
 import { useAuth } from "../../context/useAuth";
+import { validateFormData } from "../../utils/validate_form";
 import "./css/signup.css";
 
+export const Choose_Role = () => {
+  const navigate = useNavigate();
+  const { formdata, handleChange } = useOutletContext();
+  const [role_error, setRoleError] = useState("");
+  const validateRole = () => {
+    if (!formdata.role) {
+      setRoleError("Please select one of the two roles");
+    } else {
+      navigate("user-info");
+    }
+  };
+
+  return (
+    <>
+      <h2 style={{ textAlign: "center", marginBottom: "1rem" }}>
+        Glad you're joining us!
+      </h2>
+      <h4 style={{ marginBottom: "1rem" }}>Choose your role: </h4>
+
+      <div className="role-signup-container">
+        <div className="role-signup">
+          <div className="client">
+            <section>
+              <h3>Client</h3>
+              <p>Looking for someone to supply my requested products</p>
+            </section>
+            <input
+              type="radio"
+              name="role"
+              value="client"
+              onChange={handleChange}
+              checked={formdata.role === "client"}
+            />
+          </div>
+          <div className="supplier">
+            <section>
+              <h3>Supplier</h3>
+              <p>Have access to products. Looking for a client to supply to.</p>
+            </section>
+            <input
+              type="radio"
+              name="role"
+              value="supplier"
+              onChange={handleChange}
+              checked={formdata.role === "supplier"}
+            />
+          </div>
+        </div>
+        {role_error && (
+          <p className="error" style={{}}>
+            {role_error}
+          </p>
+        )}
+        <div className="buttons">
+          <button type="button" onClick={() => navigate("/home")}>
+            Home
+          </button>
+          <button type="button" onClick={validateRole}>
+            Next
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+export const Enter_User_Info = () => {
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPassword2, setShowPassword2] = useState(false);
+  const { formdata, handleChange, errors } = useOutletContext();
+  return (
+    <div className="signup-info">
+      <h2>Personal Information</h2>
+      <div className="personal-info">
+        <div>
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            onChange={handleChange}
+            value={formdata.username}
+          />
+          {errors?.username && <p className="error">{errors.username}</p>}
+        </div>
+        <div>
+          <input
+            type="text"
+            name="email"
+            placeholder="Email"
+            onChange={handleChange}
+            value={formdata.email}
+          />
+          {errors?.email && <p className="error">{errors.email}</p>}
+        </div>
+        <div>
+          <div className="div-password">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Password"
+              onChange={handleChange}
+              value={formdata.password}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? (
+                <FiEyeOff color="var(--text)" />
+              ) : (
+                <FiEye color="var(--text)" />
+              )}
+            </button>
+          </div>
+          {errors?.password && <p className="error">{errors.password}</p>}
+        </div>
+        <div>
+          <div className="div-password">
+            <input
+              type={showPassword2 ? "text" : "password"}
+              name="confirm_password"
+              placeholder="Confirm Password"
+              onChange={handleChange}
+              value={formdata.confirm_password}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword2(!showPassword2)}
+            >
+              {showPassword2 ? (
+                <FiEyeOff color="var(--text)" />
+              ) : (
+                <FiEye color="var(--text)" />
+              )}
+            </button>
+          </div>
+          {errors?.confirm_password && (
+            <p className="error">{errors.confirm_password}</p>
+          )}
+        </div>
+      </div>
+      <div className="buttons">
+        <button type="button" onClick={() => navigate(-1)}>
+          Back
+        </button>
+        <button type="submit">Sign Up</button>
+      </div>
+    </div>
+  );
+};
 const Signup = () => {
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showPassword2, setShowPassword2] = useState(false);
+
   const [errors, setErrors] = useState({});
   const [formdata, setFormdata] = useState({
     username: "",
@@ -68,108 +217,15 @@ const Signup = () => {
 
   return (
     <div className="signup">
-      <h1>Hello,</h1>
-      <h1> Glad you're joining us!</h1>
       <form onSubmit={handleSubmit} className="signup-form">
-        <div className="signup-info">
-          <div>
-            <input
-              type="text"
-              name="username"
-              placeholder="Username"
-              onChange={handleChange}
-              value={formdata.username}
-            />
-            {errors?.username && <p className="error">{errors.username}</p>}
-          </div>
-          <div>
-            <input
-              type="text"
-              name="email"
-              placeholder="Email"
-              onChange={handleChange}
-              value={formdata.email}
-            />
-            {errors?.email && <p className="error">{errors.email}</p>}
-          </div>
-          <div>
-            <div className="div-password">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Password"
-                onChange={handleChange}
-                value={formdata.password}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <FiEyeOff color="var(--text)" />
-                ) : (
-                  <FiEye color="var(--text)" />
-                )}
-              </button>
-            </div>
-            {errors?.password && <p className="error">{errors.password}</p>}
-          </div>
-          <div>
-            <div className="div-password">
-              <input
-                type={showPassword2 ? "text" : "password"}
-                name="confirm_password"
-                placeholder="Confirm Password"
-                onChange={handleChange}
-                value={formdata.confirm_password}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword2(!showPassword2)}
-              >
-                {showPassword2 ? (
-                  <FiEyeOff color="var(--text)" />
-                ) : (
-                  <FiEye color="var(--text)" />
-                )}
-              </button>
-            </div>
-            {errors?.confirm_password && (
-              <p className="error">{errors.confirm_password}</p>
-            )}
-          </div>
-          <div className="role-signup-container">
-            <div className="role-signup">
-              <label htmlFor="client">
-                <input
-                  type="radio"
-                  name="role"
-                  value="client"
-                  onChange={handleChange}
-                  checked={formdata.role === "client"}
-                />
-                Client
-              </label>
-              <label htmlFor="supplier">
-                <input
-                  type="radio"
-                  name="role"
-                  value="supplier"
-                  onChange={handleChange}
-                  checked={formdata.role === "supplier"}
-                />
-                Supplier
-              </label>
-            </div>
-            {errors?.role && <p className="error">{errors.role}</p>}
-          </div>
-        </div>
-        <div className="buttons">
-          <button type="button" onClick={() => navigate("/home")}>
-            Home
-          </button>
-          <button type="submit">Sign Up</button>
-        </div>
+        <Outlet
+          context={{
+            formdata,
+            handleChange,
+            errors,
+          }}
+        />
+
         <p>Already have an account,</p>
         <Link to="/login"> Login</Link>
       </form>

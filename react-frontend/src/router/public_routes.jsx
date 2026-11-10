@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import PublicRoute from "../components/Dashboard/public_route";
+import { Choose_Role, Enter_User_Info } from "../pages/basic/signup";
 const Industries = lazy(() => import("../pages/basic/industries"));
 const Home = lazy(() => import("../pages/basic/home"));
 const About = lazy(() => import("../pages/basic/about"));
@@ -69,6 +70,16 @@ export const public_routes = [
         <Signup />
       </PublicRoute>
     ),
+    children: [
+      {
+        index: true,
+        element: <Choose_Role />,
+      },
+      {
+        path: "user-info",
+        element: <Enter_User_Info />,
+      },
+    ],
   },
   {
     path: "/check-email",

@@ -1,32 +1,32 @@
-import { Deliver, File, Right, Search } from "../../constants/media";
+import { how_it_works } from "../../data/media";
 import "./css/how.css";
 
 const HowItWorks = () => {
   const steps = [
     {
       id: 1,
-      image: File,
+      image: how_it_works.File,
       title: "Submit Your Request",
       content:
         "Describe the products you need and publish your request in minutes",
     },
     {
       id: 2,
-      image: Right,
+      image: how_it_works.Right,
       title: "Receive Competitive Quotations",
       content:
         "Qualified suppliers review your RFQ and submit their best offers for your consideration",
     },
     {
       id: 3,
-      image: Search,
+      image: how_it_works.Search,
       title: "Place Your Order",
       content:
         "Compare offers, negotiate through messaging and award the contract",
     },
     {
       id: 4,
-      image: Deliver,
+      image: how_it_works.Deliver,
       title: "Complete Procurement",
       content:
         "Track orders, invoices and supplier communication from one dashboard.",
