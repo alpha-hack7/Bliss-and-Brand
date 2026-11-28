@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useRfqDrafts } from "../../../api/procurement/rfqs";
 import DataTable from "../../../components/Dashboard/DataTable";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 const Drafts = () => {
   const { data: rfqs } = useRfqDrafts();
   const drafts_columns = [

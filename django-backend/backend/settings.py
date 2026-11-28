@@ -102,7 +102,11 @@ MIDDLEWARE = [
 ]
 
 CSRF_TRUSTED_ORIGINS = ["http://localhost:5173", "https://bliss-and-brand.vercel.app"]
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "https://bliss-and-brand.vercel.app"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://bliss-and-brand.vercel.app",
+]
 
 ROOT_URLCONF = "backend.urls"
 
@@ -175,7 +179,6 @@ REST_AUTH = {
     "USE_JWT": True,
     "JWT_AUTH_COOKIE": None,
     "TOKEN_MODEL": None,
-    "REGISTER_SERIALIZER": "accounts.serializers.CustomRegisterSerializer",
 }
 
 # Internationalization

@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
 import { useSupplierOrders } from "../../../api/procurement/orders";
 import DataTable from "../../../components/Dashboard/DataTable";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 
 // const SearchBar = () => {
 //   return (

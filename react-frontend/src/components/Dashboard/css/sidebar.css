@@ -51,6 +51,7 @@
 .minimize-sidebar {
   border: none;
   border-radius: 0;
+  width: 100%;
 }
 @media (width > 700px) {
   .dashboard-sidebar {

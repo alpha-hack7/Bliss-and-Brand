@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { formatDate } from "../../general/format";
+import { formatDate } from "../../../utils/format.js";
 import DataTable from "../DataTable";
 import Pagination from "./Pagination";
 

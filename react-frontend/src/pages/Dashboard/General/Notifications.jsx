@@ -9,7 +9,7 @@ import {
   mark_notification_read,
   useNotifications,
 } from "../../../api/notifications";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 import "./css/notifications.css";
 
 const Notifications = () => {

@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
 import { useRfqs } from "../../../api/procurement/rfqs";
 import DataTable from "../../../components/Dashboard/DataTable";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 import "./css/rfq_list.css";
 
 // const SearchBar = () => {

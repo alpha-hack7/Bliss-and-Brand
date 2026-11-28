@@ -4,7 +4,7 @@ import {
   useRejectOrder,
   useSingleSupplierOrder,
 } from "../../../api/procurement/orders";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 
 const Order_Info = () => {
   const rejectOrder = useRejectOrder();

@@ -3,7 +3,7 @@ import os
 
 from allauth.account.models import EmailAddress
 from django.conf import settings
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import EmailMessage, send_mail
 from django.utils.encoding import force_bytes
@@ -17,6 +17,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .serializers import (
     CustomTokenObtainPairSerializer,
+    LoginSerializer,
+    RegisterSerializer,
     UpdateUserInfo_Serializer,
     UserSerializer,
 )
@@ -137,6 +139,47 @@ def reset_password_confirm(request):
     user.set_password(password)
     user.save()
     return Response({"message": "Password reset successful"})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def login(request):
+    serializer = LoginSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+
+    user = authenticate(
+        request,
+        username=serializer.validated_data["username"],
+        password=serializer.validated_data["password"],
+    )
+    if user is None:
+        logger.warning("Login failed: Invalid username or password")
+        return Response(
+            {"error": "Invalid username or password."},
+            status=status.HTTP_401_UNAUTHORIZED,
+        )
+    refresh_token = RefreshToken.for_user(user)
+    access_token = str(refresh_token.access_token)
+    logger.info("User '%s' logged in successfully", user.username)
+    return Response(
+        {
+            "access": access_token,
+            "refresh": str(refresh_token),
+        },
+        status=status.HTTP_200_OK,
+    )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def register(request):
+    serializer = RegisterSerializer(data=request.data)
+    if serializer.is_valid(raise_exception=True):
+        user = serializer.save()
+        logger.info("User '%s' registered successfully", user.username)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    logger.warning("User registration failed: %s", serializer.errors)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(["POST"])

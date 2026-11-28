@@ -188,8 +188,7 @@ const Signup = () => {
     const form_info = {
       username: formdata.username,
       email: formdata.email,
-      password1: formdata.password,
-      password2: formdata.confirm_password,
+      password: formdata.password,
       role: formdata.role,
     };
     e.preventDefault();

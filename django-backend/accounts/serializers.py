@@ -1,7 +1,6 @@
 import logging
 
 from allauth.account.models import EmailAddress
-from dj_rest_auth.registration.serializers import RegisterSerializer
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
@@ -11,18 +10,26 @@ logger = logging.getLogger(__name__)
 User = get_user_model()
 
 
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ["username", "email", "password", "role"]
+
+    def create(self, validated_data):
+        return User.objects.create_user(**validated_data)
+
+
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["username", "role", "email", "first_name", "last_name"]
-
-
-class CustomRegisterSerializer(RegisterSerializer):
-    role = serializers.ChoiceField(choices=User.ROLE_CHOICES)
-
-    def custom_signup(self, request, user):
-        user.role = self.validated_data["role"]
-        user.save()
+        fields = ["username", "role", "email"]
 
 
 class UpdateUserInfo_Serializer(serializers.ModelSerializer):

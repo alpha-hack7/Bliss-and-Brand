@@ -6,8 +6,8 @@ import { useSupplierOrders } from "../../../api/procurement/orders";
 import { useSupplierQuotations } from "../../../api/procurement/quotations";
 import { useRfqs } from "../../../api/procurement/rfqs";
 import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
-import { formatDate } from "../../../components/general/format";
 import { useAuth } from "../../../context/useAuth";
+import { formatDate } from "../../../utils/format.js";
 
 const RFQs = ({ rfqs, count }) => {
   const navigate = useNavigate();

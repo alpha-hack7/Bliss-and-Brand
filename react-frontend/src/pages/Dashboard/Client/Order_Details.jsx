@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useSingleClientOrder } from "../../../api/procurement/orders";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 
 const Order_Details = () => {
   const { order_id } = useParams();

@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../api/loader";
 import { useSingleRfq } from "../../../api/procurement/rfqs";
-import { formatDate } from "../../../components/general/format";
+import { formatDate } from "../../../utils/format.js";
 
 const RFQ_Details = () => {
   const navigate = useNavigate();

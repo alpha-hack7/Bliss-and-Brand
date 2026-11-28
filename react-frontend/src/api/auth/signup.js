@@ -1,7 +1,7 @@
 import publicApi from "../publicApi";
 
 export const registerUser = async (data) => {
-  const response = await publicApi.post("api/auth/registration/", data);
+  const response = await publicApi.post("api/register/", data);
   return response.data;
 };
 
