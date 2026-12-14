@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { Link, Outlet, useNavigate, useOutletContext } from "react-router-dom";
+import { Link, Outlet, useNavigate, useOutletContext } from "react-router";
 import { toast } from "react-toastify";
-import Loader from "../../api/loader";
+import Loader from "../../components/general/loader";
 import { useAuth } from "../../context/useAuth";
 import { validateFormData } from "../../utils/validate_form";
 import "./css/signup.css";
@@ -157,13 +157,20 @@ export const Enter_User_Info = () => {
     </div>
   );
 };
+interface SignupProps {
+  username: string;
+  email: string;
+  password: string;
+  confirm_password: string;
+  role: string;
+}
 const Signup = () => {
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
   const [errors, setErrors] = useState({});
-  const [formdata, setFormdata] = useState({
+  const [formdata, setFormdata] = useState<SignupProps>({
     username: "",
     email: "",
     password: "",
@@ -172,7 +179,7 @@ const Signup = () => {
   });
 
   // Save value changes as the user types
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormdata((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -184,7 +191,7 @@ const Signup = () => {
   };
 
   // Send user signup form data to backend API
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     const form_info = {
       username: formdata.username,
       email: formdata.email,

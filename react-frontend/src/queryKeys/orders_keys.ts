@@ -9,6 +9,14 @@ export const OrderKeys = {
   clientList: () => [...OrderKeys.all, "client-list"],
   supplierList: () => [...OrderKeys.all, "supplier-list"],
 
-  clientDetail: (id) => [...OrderKeys.all, "client-detail", id],
-  supplierDetail: (id) => [...OrderKeys.all, "supplier-detail", id],
+  clientDetail: (id: string | number) => [
+    ...OrderKeys.all,
+    "client-detail",
+    id,
+  ],
+  supplierDetail: (id: string | number) => [
+    ...OrderKeys.all,
+    "supplier-detail",
+    id,
+  ],
 };

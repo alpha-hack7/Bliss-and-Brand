@@ -1,8 +1,8 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useCreateInvoice } from "../../../api/procurement/invoice";
-import Loader from "../../../api/loader";
-import { useState } from "react";
 import { useSingleSupplierOrder } from "../../../api/procurement/orders";
+import Loader from "../../../components/general/loader";
 
 const Create_invoice = () => {
   const [notes, setNotes] = useState("");

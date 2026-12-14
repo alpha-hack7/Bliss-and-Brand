@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router";
-import RFQ_Details from "../General/RFQ_Details";
 import { useSingleRfq } from "../../../api/procurement/rfqs";
-import Loader from "../../../api/loader";
+import Loader from "../../../components/general/loader";
+import RFQ_Details from "../General/RFQ_Details";
 
 const Apply_rfq = () => {
   const { fileid } = useParams();

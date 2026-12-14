@@ -1,10 +1,7 @@
 import logging
 
-from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
-from rest_framework.exceptions import AuthenticationFailed
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -45,14 +42,14 @@ class UpdateUserInfo_Serializer(serializers.ModelSerializer):
         return value
 
 
-class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
-    def validate(self, attrs):
-        data = super().validate(attrs)
+# class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+#     def validate(self, attrs):
+#         data = super().validate(attrs)
 
-        verified = EmailAddress.objects.filter(user=self.user, verified=True).exists()
+#         verified = EmailAddress.objects.filter(user=self.user, verified=True).exists()
 
-        if not verified:
-            logger.warning("Attempted Login by unverified email by '%s'", self.user)
-            raise AuthenticationFailed("Please verify your email before logging in.")
+#         if not verified:
+#             logger.warning("Attempted Login by unverified email by '%s'", self.user)
+#             raise AuthenticationFailed("Please verify your email before logging in.")
 
-        return data
+#         return data

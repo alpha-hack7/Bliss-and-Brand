@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Outlet } from "react-router";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useNotifications } from "../../../api/notifications";
 import { Sidebar } from "../../../components/Dashboard/Sidebar";
+import Loader from "../../../components/general/loader";
 import { D_Navbar } from "../../../components/general/Navbar";
 import "./css/clientDashboard.css";
 

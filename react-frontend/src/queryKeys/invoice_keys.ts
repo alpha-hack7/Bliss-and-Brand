@@ -3,5 +3,5 @@ export const InvoiceKeys = {
   supplier: () => [...InvoiceKeys.all, "supplier"],
   client: () => [...InvoiceKeys.all, "client"],
   list: () => [...InvoiceKeys.all, "list"],
-  detail: (id) => [...InvoiceKeys.all, "detail", id],
+  detail: (id: string | number) => [...InvoiceKeys.all, "detail", id],
 };

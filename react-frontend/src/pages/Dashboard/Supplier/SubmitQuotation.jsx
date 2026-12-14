@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import { FiTrash2 } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { submit_quotation } from "../../../api/procurement/quotations";
 import { useSingleRfq } from "../../../api/procurement/rfqs";
+import Loader from "../../../components/general/loader.jsx";
 import { formatDate } from "../../../utils/format.js";
 import "./css/submit_quotation.css";
 

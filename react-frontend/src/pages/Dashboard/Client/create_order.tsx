@@ -2,9 +2,9 @@ import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useCreateOrder } from "../../../api/procurement/orders";
 import { useSingleQuotation } from "../../../api/procurement/quotations";
+import Loader from "../../../components/general/loader";
 import "./css/createorder.css";
 
 const CreateOrder = () => {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { FiLogOut } from "react-icons/fi";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 import { fetchUser } from "../../../api/auth/login";
-import Loader from "../../../api/loader";
+import Loader from "../../../components/general/loader";
 import { useAuth } from "../../../context/useAuth";
 import "./css/profile.css";
 
@@ -13,7 +14,9 @@ const Profile = () => {
   const [loading, setLoading] = useState(false);
   const handleLogout = async () => {
     setLoading(true);
-    await logout();
+    const response = await logout();
+    console.log(response);
+    toast.success(response);
     navigate("/", { replace: true });
   };
   useEffect(() => {
@@ -23,7 +26,6 @@ const Profile = () => {
     };
     fetchUserInfo();
   }, []);
-  console.log(userInfo);
   const first_name = userInfo?.first_name ?? "";
   const last_name = userInfo?.last_name ?? "";
   const username = userInfo?.username ?? "Guest";

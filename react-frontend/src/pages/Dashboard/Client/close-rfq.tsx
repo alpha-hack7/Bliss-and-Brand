@@ -1,13 +1,13 @@
+import { useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
-import RFQ_Details from "../General/RFQ_Details";
 import {
   cancel_rfq,
   close_rfq,
   open_rfq,
   useSingleRfq,
 } from "../../../api/procurement/rfqs";
-import { useNavigate, useParams } from "react-router";
-import Loader from "../../../api/loader";
+import Loader from "../../../components/general/loader";
+import RFQ_Details from "../General/RFQ_Details";
 
 const Close_rfq = () => {
   const { fileid } = useParams();

@@ -1,6 +1,6 @@
 import { Navigate } from "react-router";
 import { useAuth } from "../../context/useAuth";
-import Loader from "../../api/loader";
+import Loader from "../general/loader";
 
 const PublicRoute = ({ children }) => {
   const { user, loading } = useAuth();

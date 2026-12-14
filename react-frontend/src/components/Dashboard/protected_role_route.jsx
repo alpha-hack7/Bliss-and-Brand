@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
-import Loader from "../../api/loader";
+import Loader from "../general/loader";
 
 const ProtectedRoleRoutes = ({ allowedRoles }) => {
   const { user, loading } = useAuth();

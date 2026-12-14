@@ -1,7 +1,7 @@
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useClientQuotations } from "../../../api/procurement/quotations";
 import Quotations_List from "../../../components/Dashboard/Client/Quotations";
+import Loader from "../../../components/general/loader";
 import "./css/quotations.css";
 const Quotations = () => {
   const { data: quotations, isLoading, error } = useClientQuotations();

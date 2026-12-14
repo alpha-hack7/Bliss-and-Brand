@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import { useSingleRfq } from "../../../api/procurement/rfqs";
+import { useSingleRfq } from "../../../api/procurement/rfqs.js";
 import { formatDate } from "../../../utils/format.js";
 
 const Draft_details = () => {

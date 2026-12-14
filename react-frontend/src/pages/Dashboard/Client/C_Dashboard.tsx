@@ -2,7 +2,7 @@ import Dashboard_RFQ_List from "../../../components/Dashboard/Client/RFQ";
 import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
 // import { ProcurementTracker } from "../../../components/Dashboard/Client/ProcurementTracker";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
+import Loader from "../../../components/general/loader";
 import { useAuth } from "../../../context/useAuth";
 
 import { useClientInvoices } from "../../../api/procurement/invoice";
@@ -14,8 +14,11 @@ import { useState } from "react";
 import Invoices_List from "../../../components/Dashboard/Client/Invoices_List";
 import Orders_List from "../../../components/Dashboard/Client/Orders_List";
 import Quotations_List from "../../../components/Dashboard/Client/Quotations";
-
-const Quotations = ({ quotations, setUrl }) => {
+interface QuotationsProps {
+  quotations: any;
+  setUrl: (url: string) => void;
+}
+const Quotations = ({ quotations, setUrl }: QuotationsProps) => {
   return (
     <>
       {quotations?.count > 0 && (
@@ -27,14 +30,22 @@ const Quotations = ({ quotations, setUrl }) => {
     </>
   );
 };
-const RFQs = ({ clientRfqs, setUrl }) => {
+interface RFQProps {
+  clientRfqs: any;
+  setUrl: (url: string) => void;
+}
+const RFQs = ({ clientRfqs, setUrl }: RFQProps) => {
   return (
     <>
       <Dashboard_RFQ_List {...{ clientRfqs, setUrl }} />
     </>
   );
 };
-const Orders = ({ orders, setUrl }) => {
+interface OrderProps {
+  orders: any;
+  setUrl: (url: string) => void;
+}
+const Orders = ({ orders, setUrl }: OrderProps) => {
   return (
     <>
       {orders.length > 0 && (
@@ -46,7 +57,11 @@ const Orders = ({ orders, setUrl }) => {
     </>
   );
 };
-const Invoices = ({ invoices, setUrl }) => {
+interface InvoicesProps {
+  invoices: any;
+  setUrl: (url: string) => void;
+}
+const Invoices = ({ invoices, setUrl }: InvoicesProps) => {
   return (
     <>
       {invoices?.length > 0 && (

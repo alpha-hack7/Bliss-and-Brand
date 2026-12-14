@@ -1,6 +1,11 @@
 import { blogs } from "../../data/blogs";
 
-const Blog = ({ title, content }) => {
+interface BlogProps {
+  title: string;
+  content: string;
+}
+
+const Blog = ({ title, content }: BlogProps) => {
   return (
     <div>
       <h2>{title}</h2>

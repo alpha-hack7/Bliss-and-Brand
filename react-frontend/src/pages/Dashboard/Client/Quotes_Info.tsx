@@ -1,11 +1,11 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import {
   accept_quotation,
   reject_quotation,
   useSingleQuotation,
 } from "../../../api/procurement/quotations";
+import Loader from "../../../components/general/loader";
 import "./css/quotations.css";
 
 const Quote_Info = () => {

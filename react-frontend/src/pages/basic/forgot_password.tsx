@@ -7,7 +7,7 @@ export const ForgotPassword = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email.trim()) {
       toast.error("Please enter email:");
@@ -47,7 +47,7 @@ export const ResetPassword = () => {
   const navigate = useNavigate();
   const { uid, token } = useParams();
   const [password, setPassword] = useState("");
-  const handleReset = async (e) => {
+  const handleReset = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await resetPassword({

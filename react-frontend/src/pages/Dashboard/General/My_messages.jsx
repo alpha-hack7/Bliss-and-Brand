@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useConversations } from "../../../api/message";
+import Loader from "../../../components/general/loader";
 import Messages from "../General/Messages";
 
 const My_Messages = () => {

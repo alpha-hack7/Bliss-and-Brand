@@ -2,27 +2,36 @@ import { useState } from "react";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
-import Loader from "../../api/loader";
+import Loader from "../../components/general/loader";
 import { useAuth } from "../../context/useAuth";
 import "./css/login.css";
 
+interface LoginFormData {
+  username: string;
+  password: string;
+}
+interface LoginFormErrors {
+  username?: string;
+  password?: string;
+  non_field_errors?: string;
+}
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [formdata, setFormdata] = useState({
+  const [formdata, setFormdata] = useState<LoginFormData>({
     username: "",
     password: "",
   });
-  const [errors, setErrors] = useState({
-    email: "",
+  const [errors, setErrors] = useState<LoginFormErrors>({
+    username: "",
     password: "",
     non_field_errors: "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormdata({
       ...formdata,
       [e.target.name]: e.target.value,
@@ -34,21 +43,25 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (validateForm()) return;
     setLoading(true);
     try {
       await login(formdata.username, formdata.password);
-    } catch (error) {
-      toast.error(error.response?.data?.detail || "Login Failed");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(error.message || "Login Failed");
+      } else {
+        toast.error("An unknown error occurred");
+      }
       // navigate("/check-email");
     } finally {
       setLoading(false);
     }
   };
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: LoginFormErrors = {};
     if (!formdata.username) {
       newErrors.username = "Username is required";
     }

@@ -1,7 +1,7 @@
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useClientOrders } from "../../../api/procurement/orders";
 import Orders_List from "../../../components/Dashboard/Client/Orders_List";
+import Loader from "../../../components/general/loader";
 
 const Orders_list_page = () => {
   const { data: orders, isLoading, error } = useClientOrders();

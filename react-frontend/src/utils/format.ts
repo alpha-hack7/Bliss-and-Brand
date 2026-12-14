@@ -1,4 +1,4 @@
-export const formatDate = (deadline) => {
+export const formatDate = (deadline: string | Date): string => {
   return new Date(deadline).toLocaleString("en-KE", {
     year: "numeric",
     month: "short",

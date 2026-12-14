@@ -1,6 +1,6 @@
-import { useParams } from "react-router-dom";
-import Loader from "../../../api/loader";
-import { useSingleInvoice } from "../../../api/procurement/invoice";
+import { useParams } from "react-router";
+import { useSingleInvoice } from "../../../api/procurement/invoice.js";
+import Loader from "../../../components/general/loader.jsx";
 import { formatDate } from "../../../utils/format.js";
 const Invoice_det = () => {
   const { invoice_id } = useParams();

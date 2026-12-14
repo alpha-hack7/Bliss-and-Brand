@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { toast } from "react-toastify";
 import { resendVerificationEmail, verifyEmail } from "../../api/auth/signup";
 
@@ -49,7 +49,7 @@ export const Resend_Email_Verification = () => {
   const [userEmail, setUserEmail] = useState(email);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     try {

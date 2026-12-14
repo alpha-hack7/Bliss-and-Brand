@@ -11,7 +11,9 @@ const Contact = () => {
     email: "",
     message: "",
   });
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({ ...form_data, [e.target.name]: e.target.value });
   };
   const validateForm = () => {
@@ -22,15 +24,21 @@ const Contact = () => {
     }
     return true;
   };
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateForm()) return;
     setLoading(true);
     try {
       const response = await contact_form_message(form_data);
       toast.success(response.message || "Message sent successfully!");
-    } catch (error) {
-      toast.error("Error submitting contact form. Please try again.", error);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(
+          error.message || "Error submitting contact form. Please try again.",
+        );
+      } else {
+        toast.error("An unknown error occurred");
+      }
     } finally {
       setLoading(false);
       setFormData({ name: "", email: "", message: "" });
@@ -103,8 +111,8 @@ const Contact = () => {
               <label htmlFor="message">Message</label>
               <textarea
                 id="message"
-                cols="30"
-                rows="10"
+                cols={30}
+                rows={10}
                 name="message"
                 value={form_data.message}
                 onChange={handleChange}

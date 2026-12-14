@@ -13,10 +13,8 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
-from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .serializers import (
-    CustomTokenObtainPairSerializer,
     LoginSerializer,
     RegisterSerializer,
     UpdateUserInfo_Serializer,
@@ -31,8 +29,8 @@ User = get_user_model()
 frontend_url = os.getenv("FRONTEND_URL")
 
 
-class CustomTokenObtainPairView(TokenObtainPairView):
-    serializer_class = CustomTokenObtainPairSerializer
+# class CustomTokenObtainPairView(TokenObtainPairView):
+#     serializer_class = CustomTokenObtainPairSerializer
 
 
 User = get_user_model()
@@ -189,10 +187,12 @@ def logout(request):
         token = RefreshToken(refresh_token)
         token.blacklist()
         logger.info("User '%s' logged out", request.user.username)
-        return Response({"message": "Logged Out"})
+        return Response({"message": "Successfully Logged Out"})
     except Exception:
         logger.error("User '%s' failed to logged out", request.user.username)
-        return Response({"error": "Invalid token"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(
+            {"error": "Failed to Log out"}, status=status.HTTP_400_BAD_REQUEST
+        )
 
 
 @api_view(["DELETE"])

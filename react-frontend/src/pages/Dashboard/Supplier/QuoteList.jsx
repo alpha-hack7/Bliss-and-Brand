@@ -1,9 +1,9 @@
 // import { FiSearch } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useSupplierQuotations } from "../../../api/procurement/quotations";
 import DataTable from "../../../components/Dashboard/DataTable";
+import Loader from "../../../components/general/loader";
 
 // const SearchBar = () => {
 //   return (

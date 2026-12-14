@@ -2,13 +2,13 @@ import { useEffect } from "react";
 import { FiCheckCircle, FiTrash2 } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import {
   delete_notification,
   mark_all_notification_read,
   mark_notification_read,
   useNotifications,
 } from "../../../api/notifications";
+import Loader from "../../../components/general/loader.jsx";
 import { formatDate } from "../../../utils/format.js";
 import "./css/notifications.css";
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
-import Loader from "../../../api/loader";
 import { useSupplierOrders } from "../../../api/procurement/orders";
 import { useSupplierQuotations } from "../../../api/procurement/quotations";
 import { useRfqs } from "../../../api/procurement/rfqs";
 import { Overview_Cards } from "../../../components/Dashboard/Overview_Cards";
+import Loader from "../../../components/general/loader.jsx";
 import { useAuth } from "../../../context/useAuth";
 import { formatDate } from "../../../utils/format.js";
 

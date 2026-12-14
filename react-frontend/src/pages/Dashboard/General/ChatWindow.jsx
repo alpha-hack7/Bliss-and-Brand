@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { FiSend } from "react-icons/fi";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { send_message, useSingleConversations } from "../../../api/message";
+import Loader from "../../../components/general/loader";
 import { useAuth } from "../../../context/useAuth";
 
 export const ChatWindow = () => {

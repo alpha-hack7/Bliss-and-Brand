@@ -13,8 +13,13 @@ const Sectors = () => {
     </div>
   );
 };
-
-const Sector = ({ id, image, description, title }) => {
+interface SectorProps {
+  id: number;
+  image: string;
+  description: string;
+  title: string;
+}
+const Sector = ({ id, image, description, title }: SectorProps) => {
   return (
     <div className={`sector ${id % 2 == 0 ? "reverse" : ""}`}>
       <div className="sector-info">

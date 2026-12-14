@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { create_conversation } from "../../../api/message";
+import Loader from "../../../components/general/loader";
 import "./css/message-client.css";
 
 const MessageClient = () => {

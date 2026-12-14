@@ -66,13 +66,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
   const logout = async () => {
-    await logOutUser();
-
+    const response = await logOutUser();
     setUser(null);
 
     localStorage.removeItem("access");
     localStorage.removeItem("refresh");
     localStorage.removeItem("role");
+    return response;
   };
 
   return (

@@ -1,7 +1,7 @@
 import { toast } from "react-toastify";
-import Loader from "../../../api/loader";
 import { useClientInvoices } from "../../../api/procurement/invoice";
 import Invoices_List from "../../../components/Dashboard/Client/Invoices_List";
+import Loader from "../../../components/general/loader";
 
 const Invoice_list_page = () => {
   const { data: invoices, isLoading, error } = useClientInvoices();

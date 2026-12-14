@@ -1,25 +1,38 @@
 // Validating Form data before sending to backend
-export const validateFormData = (formdata) => {
-  const validateEmail = (email) => {
+interface SignupFormData {
+  username: string;
+  email: string;
+  password: string;
+  confirm_password: string;
+  role: "client" | "supplier";
+}
+interface SignupFormErrors {
+  email?: string[];
+  username?: string[];
+  password?: string;
+  confirm_password?: string;
+}
+export const validateFormData = (formdata: SignupFormData) => {
+  const validateEmail = (email: string) => {
     return /\S+@\S+\.\S+/.test(email);
   };
-  const validateUsername = (username) => {
+  const validateUsername = (username: string) => {
     return username.trim().length > 0;
   };
-  const validatePasswordLength = (password) => {
+  const validatePasswordLength = (password: string) => {
     if (password.length < 8) {
-      return "Password must be over 8 characters";
+      return "Password must be at least 8 characters";
     }
     return null;
   };
-  const validatePassword = (password, confirm_password) => {
+  const validatePassword = (password: string, confirm_password: string) => {
     if (password !== confirm_password) {
       return "Passwords do not match";
     }
     return null;
   };
 
-  const newErrors = {};
+  const newErrors: SignupFormErrors = {};
 
   if (!validateEmail(formdata.email)) {
     newErrors.email = ["Enter a valid email"];
